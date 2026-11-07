@@ -7,11 +7,11 @@ For AI agents on a computer: follow these fixed steps to install GAGE and connec
 ## 1. Resolve the latest release tag
 
 ```sh
-curl -s https://api.github.com/repos/wangzan101/GAGE/releases/latest   # read tag_name
+curl -s https://api.github.com/repos/guoge/GAGE/releases/latest   # read tag_name
 ```
 
 ```powershell
-(Invoke-RestMethod https://api.github.com/repos/wangzan101/GAGE/releases/latest).tag_name
+(Invoke-RestMethod https://api.github.com/repos/guoge/GAGE/releases/latest).tag_name
 ```
 
 Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without the `v` (e.g. `0.1.31`).
@@ -19,7 +19,7 @@ Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without
 ## 2. CLI or Skill
 
 - Agent supports skills: **install the Skill by default**; it bundles the CLI script.
-- Otherwise install the CLI: `pipx install 'git+https://github.com/wangzan101/GAGE.git@<tag>#subdirectory=tools/gage'`.
+- Otherwise install the CLI: `pipx install 'git+https://github.com/guoge/GAGE.git@<tag>#subdirectory=tools/gage'`.
 
 ## 3. Install the Skill
 
@@ -28,7 +28,7 @@ Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without
 POSIX:
 
 ```sh
-curl -L -o gage.zip https://github.com/wangzan101/GAGE/archive/refs/tags/<tag>.zip
+curl -L -o gage.zip https://github.com/guoge/GAGE/archive/refs/tags/<tag>.zip
 unzip -q gage.zip -d gage-src
 mkdir -p <skills-directory> && cp -R gage-src/GAGE-<ver>/tools/gage <skills-directory>/gage
 python3 <skills-directory>/gage/scripts/gage_cli.py --version
@@ -37,7 +37,7 @@ python3 <skills-directory>/gage/scripts/gage_cli.py --version
 Windows PowerShell:
 
 ```powershell
-Invoke-WebRequest https://github.com/wangzan101/GAGE/archive/refs/tags/<tag>.zip -OutFile gage.zip
+Invoke-WebRequest https://github.com/guoge/GAGE/archive/refs/tags/<tag>.zip -OutFile gage.zip
 Expand-Archive gage.zip -DestinationPath gage-src
 New-Item -ItemType Directory -Force "<skills-directory>" | Out-Null
 Copy-Item -Recurse gage-src\GAGE-<ver>\tools\gage "<skills-directory>\gage"

@@ -1,58 +1,61 @@
-/*
- * GAGE — 模型层消息与类型。
- * SPDX-License-Identifier: Apache-2.0
- *
- * 消息形状借鉴 Mika（wangzan101/Mika, Apache-2.0）的 Part/Message 设计：
- * 一个 Part 列表承载文本、图像、工具调用与工具结果，四个协议适配器各自负责换线。
- */
 package com.gage.core.model
 
-import kotlinx.serialization.json.JsonObject
+import com.gage.core.observation.ReadTag
+import kotlinx.serialization.Serializable
 
-/** 角色只有三种：用户的、模型的、工具结果的。 */
-enum class Role { USER, MODEL, TOOL }
-
-/** 消息内的一段内容。 */
+@Serializable
 sealed interface Part {
+    @Serializable
     data class Text(val text: String) : Part
-
-    /** PNG base64 截图；screenshotId 供工具结果回指。 */
-    data class Image(val pngBase64: String, val width: Int, val height: Int, val screenshotId: String? = null) : Part
-
-    /** 模型发起的一次工具调用。 */
-    data class ToolCall(val id: String, val name: String, val argsJson: String) : Part
-
-    /** 工具执行结果，回填给模型。 */
-    data class ToolResult(val callId: String, val content: String, val isError: Boolean = false) : Part
+    /**
+     * [width]/[height]:编码后的像素尺寸,0 为不知道(只用于估算 token)。
+     * [screenshotId]:这张图是哪次读屏的画面(可用 view_past_screens 回看);不是屏幕画面(读到的图片文件)为 null。
+     */
+    @Serializable data class Image(
+        val pngBase64: String,
+        val mime: String = "image/png",
+        val width: Int = 0,
+        val height: Int = 0,
+        val screenshotId: Int? = null,
+    ) : Part
+    /**
+     * [opaque]: adapter-private data that the SAME adapter must send back unchanged when this call is
+     * replayed; other adapters ignore it.
+     */
+    @Serializable data class ToolCall(val id: String, val name: String, val argsJson: String, val opaque: String? = null) : Part
+    /**
+     * [reads]:这次结果里读到、记进证据账本的观察(编号与形态);只在 GAGE 内部用(裁剪按观察的形态定怎么缩短,缩短后指回编号),不发给服务商。
+     */
+    @Serializable data class ToolResult(val callId: String, val content: String, val isError: Boolean, val reads: List<ReadTag> = emptyList()) : Part
+    /**
+     * [opaque]:和 [ToolCall.opaque] 一样是适配器私有的,记下这段思考从哪来(例如兼容接口里收到它的地址和字段),
+     * 回放时只有认得它的那个适配器用;别的适配器不看。旧的历史和不需要回放的为 null。
+     */
+    @Serializable data class Thinking(val text: String, val opaque: String? = null) : Part
 }
 
-data class Message(val role: Role, val parts: List<Part>)
+@Serializable
+enum class Role { System, User, Assistant, Tool }
 
-/** 交给模型的工具声明；parametersJsonSchema 是真 JSON Schema。 */
-data class ToolSpec(val name: String, val description: String, val parametersJsonSchema: JsonObject)
+/** 消息是谁写的:[User] 是用户亲口说的(任务原话、任务中途补充的话与照片),[GAGE] 是 GAGE 生成的(附注、上下文、工具往返)。 */
+@Serializable
+enum class Author { User, GAGE }
 
-/** 一次完成调用的结束原因。 */
-enum class StopReason { END_TURN, TOOL_USE, MAX_TOKENS, OTHER }
+/**
+ * [author] 必须写明(没有默认值):新加的地方要是放进了用户的话或照片,不会被当成 GAGE 的附注裁掉。
+ * 只在 GAGE 内部用(压缩时保住用户的话),不发给服务商。
+ */
+@Serializable
+data class Message(val role: Role, val parts: List<Part>, val author: Author)
 
-/** 用量；inputTokens 用于锚定估算。 */
-data class Usage(val inputTokens: Int, val outputTokens: Int, val cachedInputTokens: Int = 0)
+data class ToolSpec(val name: String, val description: String, val parametersJsonSchema: String)
 
-data class ModelReply(val stopReason: StopReason, val parts: List<Part>, val usage: Usage? = null)
+enum class StopReason { EndTurn, ToolUse, MaxTokens, Other }
 
-/** 模型能力，供上下文管理与工具面裁剪参考。 */
-data class Capabilities(
-    val toolCalls: Boolean = true,
-    val vision: Boolean = true,
-    val contextTokens: Int = 128_000,
-)
+/**
+ * [inputTokens] 是总输入 token(含缓存命中部分,OpenAI prompt_tokens 口径)。[outputTokens] 含思考;
+ * [reasoningTokens] 是其中服务商单独报出的思考 token(没单独报的为 0,如 Anthropic)。
+ */
+data class Usage(val inputTokens: Int, val outputTokens: Int, val cachedInputTokens: Int = 0, val reasoningTokens: Int = 0)
 
-/** 模型异常：带面向用户的一句话。 */
-sealed class ModelError(message: String, cause: Throwable? = null) : Exception(message, cause) {
-    class Auth(message: String = "模型密钥无效或已过期") : ModelError(message)
-    class QuotaExceeded(message: String = "模型额度已用尽") : ModelError(message)
-    class ContextTooLong(message: String = "上下文超出模型窗口") : ModelError(message)
-    class RateLimited(message: String = "模型限流，稍后重试") : ModelError(message)
-    class Network(message: String, cause: Throwable? = null) : ModelError(message, cause)
-    class StreamCut(message: String, cause: Throwable? = null) : ModelError(message, cause)
-    class Unexpected(message: String, cause: Throwable? = null) : ModelError(message, cause)
-}
+data class ModelReply(val parts: List<Part>, val stopReason: StopReason, val usage: Usage?)

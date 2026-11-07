@@ -1,122 +1,112 @@
-/*
- * GAGE — 工具参数严格解析。
- * SPDX-License-Identifier: Apache-2.0
- *
- * 未知键直接报错（附解释），必填缺失报错，整数带范围检查。
- * 解析错误以 ArgError 抛出，调用方把它作为工具结果回给模型。
- */
 package com.gage.core.tool
 
-import kotlinx.serialization.json.Json
+import com.gage.core.prompt.Feedback
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlin.math.roundToInt
 
-/** 参数解析失败；message 会原样回给模型。 */
-class ArgError(message: String) : Exception(message)
+/** 参数校验失败;message 点名字段。 */
+internal class ArgError(val field: String, msg: String) : Exception("$field: $msg")
 
-class Args private constructor(private val obj: JsonObject) {
+private val REF_RE = Regex("^@[ev][1-9]\\d*$")
+internal val PAGE_REF_RE = Regex("^@e[1-9]\\d*$")
+internal val LOCATED_REF = Regex("^@v[1-9]\\d*$")
 
-    val reason: String? = (obj["reason"] as? JsonPrimitive)?.content
-
-    fun str(name: String, default: String? = null): String {
-        val v = obj[name]
-        if (v == null || v is kotlinx.serialization.json.JsonNull) {
-            if (default != null) return default
-            throw ArgError("缺少参数 `$name`")
+internal class Args(val tool: ToolDef, val o: JsonObject) {
+    init {
+        o.keys.firstOrNull { it !in tool.allowed }?.let {
+            // 说清楚能用哪些参数;能按元素操作的工具另说元素编号从哪来(按字找元素不是参数)
+            val unknown = Feedback.format("args.unknown", "tool" to tool.name, "allowed" to tool.allowed.filter { k -> k != "reason" }.joinToString())
+            throw ArgError(it, if ("ref" in tool.allowed) Feedback.format("args.unknown_ref", "unknown" to unknown) else unknown)
         }
-        return (v as? JsonPrimitive)?.content ?: throw ArgError("参数 `$name` 应为字符串")
+        tool.required.firstOrNull { o[it] == null || o[it] is JsonNull }?.let { throw ArgError(it, "required") }
     }
 
-    fun int(name: String, default: Int? = null, min: Int? = null, max: Int? = null): Int {
-        val v = obj[name]
-        if (v == null || v is kotlinx.serialization.json.JsonNull) {
-            if (default != null) return default
-            throw ArgError("缺少参数 `$name`")
+    private fun prim(k: String): JsonPrimitive? = when (val v = o[k]) {
+        null, is JsonNull -> null
+        is JsonPrimitive -> v
+        else -> throw ArgError(k, "must be a scalar")
+    }
+
+    fun str(k: String, min: Int = 1, max: Int = Int.MAX_VALUE): String? {
+        val p = prim(k) ?: return null
+        if (!p.isString) throw ArgError(k, "must be a string")
+        val s = p.content
+        if (s.trim().length < min) throw ArgError(k, "must not be blank")
+        if (s.length > max) throw ArgError(k, "must be at most $max characters")
+        return s
+    }
+
+    fun number(k: String): Double? {
+        val p = prim(k) ?: return null
+        return p.content.trim().toDoubleOrNull()?.takeIf { it.isFinite() } ?: throw ArgError(k, "must be a number")
+    }
+
+    fun int(k: String, min: Int, max: Int): Int? {
+        val d = number(k) ?: return null
+        if (d != Math.floor(d)) throw ArgError(k, "must be an integer")
+        if (d < min || d > max) throw ArgError(k, "must be between $min and $max")
+        return d.toInt()
+    }
+
+    /** 坐标容忍 [a,b](取中点)。 */
+    fun coord(k: String): Int? {
+        val v = o[k]
+        if (v is JsonArray && v.size == 2) {
+            val a = (v[0] as? JsonPrimitive)?.content?.toDoubleOrNull()
+            val b = (v[1] as? JsonPrimitive)?.content?.toDoubleOrNull()
+            if (a != null && b != null) {
+                val c = ((a + b) / 2).roundToInt()
+                if (c !in 0..999) throw ArgError(k, "must be between 0 and 999")
+                return c
+            }
         }
-        val n = (v as? JsonPrimitive)?.content?.toIntOrNull() ?: throw ArgError("参数 `$name` 应为整数")
-        if (min != null && n < min) throw ArgError("参数 `$name` 小于最小值 $min")
-        if (max != null && n > max) throw ArgError("参数 `$name` 大于最大值 $max")
-        return n
+        return int(k, 0, 999)
     }
 
-    /** 可缺省整数：缺省返回 null，给了就做范围检查。 */
-    fun intOrNull(name: String, min: Int? = null, max: Int? = null): Int? {
-        val v = obj[name] ?: return null
-        if (v is kotlinx.serialization.json.JsonNull) return null
-        return int(name, min = min, max = max)
-    }
-
-    fun bool(name: String, default: Boolean = false): Boolean {
-        val v = obj[name] ?: return default
-        if (v is kotlinx.serialization.json.JsonNull) return default
-        return (v as? JsonPrimitive)?.content?.toBooleanStrictOrNull() ?: throw ArgError("参数 `$name` 应为布尔值")
-    }
-
-    fun strList(name: String): List<String> {
-        val v = obj[name] ?: return emptyList()
-        val arr = v as? kotlinx.serialization.json.JsonArray ?: throw ArgError("参数 `$name` 应为字符串数组")
-        return arr.map { (it as? JsonPrimitive)?.content ?: throw ArgError("参数 `$name` 含非字符串项") }
-    }
-
-    /** 除 reason 外的参数指纹，供守卫做重复调用检测。 */
-    fun fingerprint(): String = kotlinx.serialization.json.JsonObject(
-        obj.keys.filter { it != "reason" }.sorted().associateWith { obj[it] ?: kotlinx.serialization.json.JsonPrimitive(null) },
-    ).toString()
-
-    companion object {
-        private val json = Json { ignoreUnknownKeys = false }
-
-        /** 按 def 校验：拒绝未知键（给出最接近的建议键名），其余交给访问器。 */
-        fun parse(argsJson: String, def: ToolDef): Args {
-            val obj = try {
-                json.parseToJsonElement(argsJson.ifBlank { "{}" }) as? JsonObject
-                    ?: throw ArgError("参数不是 JSON 对象")
-            } catch (e: ArgError) {
-                throw e
-            } catch (e: Exception) {
-                throw ArgError("参数 JSON 解析失败：${e.message}")
-            }
-            val known = def.props.keys + "reason"
-            val unknown = obj.keys - known
-            if (unknown.isNotEmpty()) {
-                val hint = unknown.joinToString("、") { u ->
-                    "`$u`（是不是想用 " + (known.minByOrNull { levenshtein(u, it) } ?: "?") + "？）"
-                }
-                throw ArgError("未知参数：$hint；本工具只接受：${known.joinToString("、")}")
-            }
-            def.required.forEach { r ->
-                if (obj[r] == null || obj[r] is kotlinx.serialization.json.JsonNull) {
-                    throw ArgError("缺少必填参数 `$r`")
-                }
-            }
-            // schema 里的 integer min/max 在解析期校验（coord 等）
-            def.props.forEach { (name, schema) ->
-                val v = obj[name] as? JsonPrimitive ?: return@forEach
-                val type = (schema["type"] as? JsonPrimitive)?.content
-                if (type == "integer") {
-                    val n = v.content.toIntOrNull() ?: throw ArgError("参数 `$name` 应为整数")
-                    val min = (schema["minimum"] as? JsonPrimitive)?.content?.toIntOrNull()
-                    val max = (schema["maximum"] as? JsonPrimitive)?.content?.toIntOrNull()
-                    if (min != null && n < min) throw ArgError("参数 `$name` 小于最小值 $min")
-                    if (max != null && n > max) throw ArgError("参数 `$name` 大于最大值 $max")
-                }
-            }
-            return Args(obj)
+    fun strList(k: String, min: Int, max: Int, itemMax: Int = 200): List<String>? {
+        val v = o[k]
+        if (v == null || v is JsonNull) return null
+        if (v !is JsonArray) throw ArgError(k, "must be an array of strings")
+        if (v.size < min || v.size > max) throw ArgError(k, "must have $min-$max items")
+        return v.map { e ->
+            val p = e as? JsonPrimitive
+            if (p == null || !p.isString || p.content.isBlank() || p.content.length > itemMax) throw ArgError(k, "items must be non-blank strings up to $itemMax characters")
+            p.content
         }
+    }
 
-        private fun levenshtein(a: String, b: String): Int {
-            if (a == b) return 0
-            val dp = Array(a.length + 1) { IntArray(b.length + 1) }
-            for (i in 0..a.length) dp[i][0] = i
-            for (j in 0..b.length) dp[0][j] = j
-            for (i in 1..a.length) for (j in 1..b.length) {
-                dp[i][j] = minOf(
-                    dp[i - 1][j] + 1,
-                    dp[i][j - 1] + 1,
-                    dp[i - 1][j - 1] + if (a[i - 1] == b[j - 1]) 0 else 1,
-                )
-            }
-            return dp[a.length][b.length]
+    fun intList(k: String, min: Int, max: Int): List<Int>? {
+        val v = o[k]
+        if (v == null || v is JsonNull) return null
+        if (v !is JsonArray) throw ArgError(k, "must be an array of integers")
+        if (v.size < min || v.size > max) throw ArgError(k, "must have $min-$max items")
+        return v.map { e ->
+            val d = (e as? JsonPrimitive)?.takeIf { !it.isString }?.content?.toDoubleOrNull()
+            if (d == null || d != Math.floor(d) || d < 1 || d > Int.MAX_VALUE) throw ArgError(k, "items must be positive integers")
+            d.toInt()
         }
+    }
+
+    fun bool(k: String, default: Boolean): Boolean {
+        val p = prim(k) ?: return default
+        return when (p.content.trim().lowercase()) {
+            "true" -> true
+            "false", "" -> false
+            else -> throw ArgError(k, "must be a boolean")
+        }
+    }
+
+    /** [located]:也接受 find_visually 给的 @vN(点击和往一点上打字、清空能用)。 */
+    fun ref(located: Boolean = false): Pair<String, String>? {
+        val r = str("ref"); val s = str("snapshotId")
+        if (r == null && s == null) return null
+        if (r == null) throw ArgError("ref", "required when snapshotId is given")
+        if (s == null) throw ArgError("snapshotId", "required when ref is given")
+        if (!REF_RE.matches(r)) throw ArgError("ref", "must look like @e3")
+        if (!located && LOCATED_REF.matches(r)) throw ArgError("ref", "@vN from locating on screen can only be tapped or typed into; use an @eN ref from a screen read here")
+        return r to s
     }
 }

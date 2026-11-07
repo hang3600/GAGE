@@ -1,64 +1,187 @@
+<div align="center">
+
+<img src="docs/media/logo.png" alt="GAGE" width="88" />
+
 # GAGE
 
-**手机上的 AI 执行代理：说一句话，它在独立的后台屏幕上替你把应用操作到做完。**
+**An AI assistant on your phone: say what you need, and it works your apps and the web until it's done.**
 
-GAGE 是借鉴 [Mika](https://github.com/wangzan101/Mika)（Apache-2.0）架构重新实现的开源 Android
-应用：核心的 ADB 协议栈（SPAKE2 配对 / TLS 连接）自 Mika 移植并保留版权头，其余架构、引擎、
-UI 与提示词均为新写。当前为 **v0.1 可跑真机的 MVP**。
+It works on a hidden background screen, so you can keep using your phone.
 
-## 架构
+<a href="https://github.com/wangzan101/GAGE/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a>
 
-```
-core（纯 Kotlin JVM，可全量单测）
-├── model/      ChatModel 抽象 + OpenAI 兼容适配器（SSE，兼容 DeepSeek/GLM/Kimi/OpenRouter/本地）
-├── tool/       ToolDef（真 JSON Schema + reason 参数）/ Args 严格校验 / 工具面
-├── agent/      AgentLoop（单调用/步、终答闸门、收尾轮）+ 令牌估算 + 上下文压缩阶梯
-├── action/     ActionExecutor 写操作唯一咽喉 + 守卫熔断 + Ask 模式确认门
-├── prompt/     分层提示词资源（身份/准则，不点名工具）
-└── adb/        自 Mika 移植的 ADB 客户端栈（mDNS 发现 + SPAKE2 + TLS + 多路复用流）
+<a href="https://github.com/wangzan101/GAGE/stargazers"><img src="https://img.shields.io/github/stars/wangzan101/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
+<a href="https://github.com/wangzan101/GAGE/releases"><img src="https://img.shields.io/github/downloads/wangzan101/GAGE/total?label=downloads&color=2ea043" alt="downloads" /></a>
+<a href="https://github.com/wangzan101/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/wangzan101/GAGE?include_prereleases&label=version" alt="version" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
 
-app（Android，Compose）
-├── adb/        NSD 服务发现
-├── phone/      ShellManager（配对→连接→助手）；HelperMain/ShellService（shell uid 进程，
-│               持有受信任虚拟显示器）；AgentDisplay（ImageReader 帧）；AndroidScreen
-│               （读=a11y 树，点/打字/滚=三级降级，截屏=帧）
-├── a11y/       无障碍服务：按 displayId 注入手势、跨显示器读窗口树
-├── task/       specialUse 前台服务（任务期间保活 + 通知）
-└── ui/         聊天 / 设置 / 手机通道配对向导（无导航库，StateFlow 驱动）
-```
+English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md)
 
-关键机制（与 Mika 相同的设计判断）：**显示器必须由 shell uid 的助手进程创建**，
-无障碍服务在应用进程内按 displayId 操控它——两个特权通过一次 nonce 校验的 Binder
-交接会合；任务全程不占用用户正在使用的屏幕。
+<br/>
 
-## 构建
+<img src="docs/media/wechat-send-side.gif" alt="From one sentence, GAGE opens WeChat on its background screen, finds the contact and sends the message" width="640" />
 
-本机已备工具链（mika-tooling：JDK 17 / Gradle 8.11.1 / android-sdk-36）：
+<sub>"Send a message to File Transfer": GAGE's chat on the left, each step on its background screen on the right (4× speed; chat list blurred)</sub>
 
-```bash
-export JAVA_HOME=/Users/Titansong/.local/share/mika-tooling/jdk-17.0.21+9/Contents/Home
-cd ~/Documents/Trae-CN/GAGE
-/Users/Titansong/.local/share/mika-tooling/gradle-8.11.1/bin/gradle :core:test assembleDebug
-# APK: app/build/outputs/apk/debug/app-debug.apk
-```
+</div>
 
-## 使用（真机，Android 12+）
+## Get things done with one sentence
 
-1. 安装 APK，进「手机」页：开启 GAGE 的无障碍服务；
-2. 开发者选项 → 无线调试 → 「使用配对码配对设备」，把 6 位码填进 GAGE 点「配对」（一次即可）；
-3. 「设置」页填 OpenAI 兼容服务地址、API Key、模型名；
-4. 回聊天页发任务，如「打开设置，进入显示与亮度」。Ask 模式默认开启（与 Mika 语义一致）：
-   普通写屏不打扰你，只有涉及支付/下单的步骤会先征求同意；登录、验证码、支付由模型交回给你。
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/media/wechat-group.gif" width="230" alt="Reads through a WeChat group and summarizes today's chat" /><br/><b>"What did the group talk about today?"</b><br/><sub>Scrolls through the chat in the background, then sums it up</sub></td>
+<td align="center" width="33%"><img src="docs/media/amazon-cart.gif" width="230" alt="Picks a charger on a shopping site and adds it to the cart" /><br/><b>"A charger under $30, rated 4.5 stars or more"</b><br/><sub>Adds the pick to the cart and stops before checkout</sub></td>
+<td align="center" width="33%"><img src="docs/media/xhs-summary.gif" width="230" alt="Summarizes a creator's recent posts" /><br/><b>"What has this creator posted lately?"</b><br/><sub>Opens the app, reads post by post, then sums it up</sub></td>
+</tr>
+</table>
 
-## v0.1 已实现 / 路线图
+<details>
+<summary>More demos</summary>
 
-已实现：聊天 + Agent 循环（工具面 9 个：observe/tap/type/scroll/back/screenshot/launch/ask/end）、
-Ask 模式确认、守卫熔断、上下文压缩、会话落盘、后台屏任务、ADB 自配对、无障碍操控。
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/media/boss-greet.gif" width="230" alt="Greets recruiters for 3 jobs on a job site" /><br/>Greets recruiters for 3 jobs on a job site</td>
+<td align="center" width="33%"><img src="docs/media/google-flights.gif" width="230" alt="Finds the cheapest nonstop flight" /><br/>Finds the cheapest nonstop from San Francisco to New York</td>
+<td align="center" width="33%"><img src="docs/media/hacker-news.gif" width="230" alt="Reads out the top 5 stories and their points" /><br/>Reads out the top 5 stories on a news site</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/media/job-greet.jpg" width="230" alt="Finds jobs and greets recruiters" /><br/>Finds jobs and greets recruiters</td>
+<td align="center"><img src="docs/media/music-vip.jpg" width="230" alt="Watches ads to unlock music perks" /><br/>Watches ads to unlock music perks</td>
+<td align="center"><img src="docs/media/food-order.jpg" width="230" alt="Orders takeout with stacked discounts and asks you before paying" /><br/>Orders takeout with stacked discounts, asks before paying</td>
+</tr>
+</table>
 
-路线图：ML Kit OCR 补盲（自绘界面）、web 内置浏览器、Linux 沙箱、MCP 电脑接入、
-skills 自学习、主/轻模型路由、语音输入、每 App 使用知识、release 证书固定加固。
+</details>
 
-## 许可
+<sub>Several demos use apps popular in China: WeChat is the main messaging app there, and Xiaohongshu (RED) is a lifestyle and social platform. GAGE isn't tied to them; it works with any app or website on your phone.</sub>
 
-Apache-2.0。见 [NOTICE](NOTICE)：`core/adb/` 与部分上下文估算逻辑衍生自
-Mika（wangzan101/Mika），保留原版权说明。
+## Why GAGE
+
+| | |
+|---|---|
+| 📱 **Leaves your screen alone** | Opens apps, taps, types and scrolls on a separate background screen while you use your phone as usual; tap the small live view whenever you want to watch |
+| 🧩 **Works with any app** | Looks at the screen and finds buttons the way a person does: no app APIs, no per-app integration |
+| 🌐 **Call it from any web page** | In the built-in browser, say what you want on the page you're reading and it works right there; touch the page and it stops |
+| 🧠 **Gets better with use** | Remembers the preferences you tell it, and turns tasks it finishes into skills so next time is faster and steadier |
+| 🔒 **Your data stays on your phone** | There is no GAGE server; use your own model API key, or sign in with a ChatGPT, xAI or OpenRouter account |
+| 🆓 **Open source and free** | Apache-2.0, all code public |
+
+## Get started in three steps
+
+1. **Install**: download the APK from [Releases](https://github.com/wangzan101/GAGE/releases/latest).
+2. **Connect a model**: in Settings › Model, pick a provider and enter an API key, or just sign in with an account ([models and sign-in](docs/models.en.md)).
+3. **To operate phone apps**: follow the "Set up phone control" wizard in Settings and pair wireless debugging on the phone once ([setup guide](docs/setup-guide.en.md)). Skip this if you only want chat, web and files.
+
+Then try saying: "Set alarms for 9:40 and 10:00 tomorrow morning" or "Check the weather at 8 every morning and tell me only if it will rain".
+
+> 💡 Have a computer handy? Send this to the AI agent on it and it will set everything up for you:<br/>
+> `Follow https://github.com/wangzan101/GAGE/blob/main/docs/install-with-agent.en.md to install GAGE on the Android phone connected over USB.`
+
+## What it can do
+
+| | |
+|---|---|
+| **Operate apps** | Reads long lists and chat histories, taps and types, shares text into apps; hands logins, verification codes and payments to you |
+| **Browse the web** | A built-in desktop-class browser that keeps you signed in, reads pages, downloads and uploads; paces itself and hands block pages to you |
+| **Your current screen** | Double-tap the floating capsule to send the screen you're looking at: "how should I reply?", "note this down" |
+| **Schedules and conditions** | "Remind me at 9 tomorrow", "do this every Friday"; runs on time in the original conversation |
+| **Jump in or stop anytime** | Keep talking while a task runs to add or correct things (long-press to withdraw or edit one GAGE hasn't picked up yet); after a stop it reports where it got to, and "continue" picks up from there |
+| **Hold to talk** | Hold the chat input to speak and edit the words before sending; long-press the floating capsule to speak and release to send. Uses the phone’s built-in speech recognition, or a provider’s speech model if it has none |
+| **Files and computing** | A Linux sandbox per conversation runs Python, Node and shell on the files you send (arm64) |
+| **From your computer** | AI tools on your computer can hand GAGE tasks through CLI + Skill or MCP ([use GAGE from a computer](docs/computer.en.md)) |
+
+By default GAGE runs in **Ask mode**: it checks with you only before spending money (placing orders, paying) and just does everything else. You can switch to **Autonomous mode** instead. See [Ask and Autonomous](docs/modes.en.md).
+
+For how each of these works and the finer details, see [features in detail](docs/features.en.md).
+
+<details>
+<summary>Apps and websites with built-in usage knowledge (anything not listed still works)</summary>
+
+The names are shown as they appear in the knowledge files.
+
+<!-- generated:knowledge:start -->
+<!-- Generated by ./gradlew updateReadme; do not edit by hand -->
+| Category | Built in |
+|---|---|
+| **Apps** | Android 设置, 百家号, 哔哩哔哩, BOSS直聘, Chrome, 得到, 抖音, 飞书, Gmail, 即刻, 快手, 领英, QQ邮箱, Telegram, 今日头条, Uber, Uber Eats, 微信, 微博, WhatsApp, 闲鱼, 小红书, 知乎 |
+| **Websites** | Amazon, 哔哩哔哩, Google Calendar, 豆瓣, 抖音, Instagram, Gmail, Google Maps, Telegram, 百度贴吧, 微博, 搜狗微信, WhatsApp, 小红书, 小宇宙, YouTube, 知乎, BOSS直聘 |
+| **How-to skills** | 改 GAGE 自己的设置, 把内容整理成文字, 处理 PDF 文档, 查清一件事, 消息与邮件, 写技能 |
+<!-- generated:knowledge:end -->
+
+</details>
+
+<details>
+<summary>Supported model providers</summary>
+
+<!-- generated:providers:start -->
+<!-- Generated by ./gradlew updateReadme; do not edit by hand -->
+Presets for DeepSeek, 通义千问, Kimi, 智谱, 智谱 Coding Plan, 硅基流动, 火山方舟, MiniMax, 阶跃星辰, 腾讯混元, 百度千帆, OpenRouter, Requesty, OpenCode Go, Anthropic, Gemini, OpenAI, xAI, Mistral, Groq, Ollama, LM Studio and more; for any other provider pick Custom (自定义), which takes any OpenAI-compatible, Anthropic, Gemini or OpenAI Responses endpoint.
+<!-- generated:providers:end -->
+
+You can also skip the key and sign in with a ChatGPT (Plus / Pro), xAI / Grok or OpenRouter account. Steps for adding a model, and what to know about each sign-in, are in [models and sign-in](docs/models.en.md).
+
+</details>
+
+## Which phones
+
+| | Requirement |
+|---|---|
+| Chat, web, files | Android 11 or later |
+| Operating phone apps | Android 12 or later; **Android 14+ recommended** (the background screen has its own focus, so it doesn't get in the way of your typing on the main screen) |
+| Linux sandbox | arm64 devices |
+
+Not sure your phone is up to it? Run Settings › Recovery & repair › **Compatibility self-check**: 12 checks in about a minute, and you can [send us the results](https://github.com/wangzan101/GAGE/issues/new?template=device-report.yml) in one tap.
+
+## Privacy & safety
+
+- **There is no GAGE server**: what you say and what's on your screen go only to the model provider you set up.
+- API keys and memories are stored encrypted on the phone; conversations and run records stay on the device; update checks only contact GitHub.
+- Operating third-party apps and websites automatically may break their terms of service, so use your own judgment. For anything important, use Ask mode and check the results. See the [disclaimer](docs/disclaimer.en.md).
+
+<details>
+<summary><b>FAQ</b></summary>
+
+**Wireless debugging turned itself off?** Android turns it off when you change Wi-Fi or restart. With your permission, GAGE turns it back on by itself; if it still can't connect, go back to "Set up phone control" and pair again.
+
+**Can't find wireless debugging on my phone?** Some phone systems leave it out. You can start the phone helper from a computer over USB instead; see the [setup guide](docs/setup-guide.en.md).
+
+**Some screens can't be read or captured?** Pages like payments and password entry block screenshots, so GAGE asks you to take over there.
+
+**Can I use a model running on my own computer?** Yes: pick "Custom" as the provider and enter its address on your local network.
+
+**Is the app in English?** Yes. The app UI comes in English, Arabic, Simplified Chinese, Traditional Chinese, Japanese, Korean, Spanish, Portuguese, Russian and Indonesian, follows your system language, and can be switched in Settings › Language. The built-in app and website knowledge is written in Chinese, but that doesn't limit you: the model reads it fine, and you can talk to GAGE in English.
+
+**Where do updates come from?** Only from this repository's [Releases](https://github.com/wangzan101/GAGE/releases); you can also upgrade in the app from About › Check for updates.
+
+More answers are in the [FAQ](docs/faq.en.md).
+
+</details>
+
+## Community & contributing
+
+- **Docs**: all docs and a suggested reading order are in the [docs index](docs/README.en.md)
+- **Community**: join the [X group chat](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL); to reach the author on WeChat, scan the QR code in the app under About › Contact the author (mention GAGE in your request)
+- **Follow the author**: X [@wangzan101](https://x.com/wangzan101)
+- **Report a problem**: [open an issue](https://github.com/wangzan101/GAGE/issues/new/choose); About › Send feedback in the app can attach diagnostics
+- **Contribute**: add usage knowledge for an app or website (plain text, no code needed), or contribute code; see the [contributing guide](.github/CONTRIBUTING.md)
+
+## Star History
+
+<a href="https://star-history.com/#wangzan101/GAGE&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wangzan101/GAGE&type=Date&theme=dark&v=20261104-2107" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wangzan101/GAGE&type=Date&v=20261104-2107" width="600" />
+  </picture>
+</a>
+
+## Contributors
+
+Thanks to everyone who has helped build GAGE:
+
+<a href="https://github.com/wangzan101/GAGE/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=wangzan101/GAGE&max=100&columns=12" alt="Contributors" />
+</a>
+
+## License
+
+[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party components](licenses/THIRD_PARTY_NOTICES.md)

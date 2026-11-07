@@ -1,31 +1,19 @@
-/*
- * GAGE — 模型抽象。
- * SPDX-License-Identifier: Apache-2.0
- */
 package com.gage.core.model
 
-/** 任何可对话的模型。GAGE v0.1 只带 OpenAI 兼容适配器。 */
 interface ChatModel {
-    val name: String
     val capabilities: Capabilities
 
-    /**
-     * 一次补全：给系统提示词、历史消息与工具面，拿回回复。
-     * 实现必须无状态；历史由调用方管理。
-     */
+    /** 模型名,只用于记录。 */
+    val name: String get() = ""
+
+    /** 失败时抛 [ModelError]。 */
     suspend fun complete(system: String, messages: List<Message>, tools: List<ToolSpec>): ModelReply
 }
 
-/** 构造 OpenAI 兼容模型的配置。 */
-data class OpenAiCompatConfig(
-    val baseUrl: String,
-    val apiKey: String,
-    val model: String,
-    val contextTokens: Int = 128_000,
-    val supportsVision: Boolean = true,
-)
-
-/** 便捷工厂。 */
-object Models {
-    fun openAiCompatible(config: OpenAiCompatConfig): ChatModel = OpenAiCompatModel(config)
+/** 支持逐段文字的模型；不支持的实现继续走 [ChatModel.complete]。 */
+interface StreamingChatModel : ChatModel {
+    /** [onText] 收到的是本次请求已生成的可见文字全文；不包含模型私有思考或工具参数。 */
+    suspend fun completeStreaming(
+        system: String, messages: List<Message>, tools: List<ToolSpec>, onText: (String) -> Unit,
+    ): ModelReply
 }

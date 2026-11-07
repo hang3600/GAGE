@@ -1,9 +1,13 @@
 GAGE
 Copyright 2026 GAGE authors
 
-This product includes software developed as part of the Mika project
+This project is a full-featured derivative fork of the Mika project
 (https://github.com/wangzan101/Mika), licensed under the Apache License,
-Version 2.0. Selected mechanism files under `core/src/main/kotlin/com/gage/core/adb/`
-and portions of the context-estimation logic are derived from Mika and retain
-their original copyright headers. The architecture was informed by a study of
-that codebase; all other code, UI and prompts were written for GAGE.
+Version 2.0. The complete source tree was derived from Mika, with packages
+renamed (com.wangzan101.mika -> com.gage.core / com.gage.assistant), the
+product rebranded as GAGE, and adaptation commits by the GAGE authors.
+All original Apache-2.0 license headers and copyright notices are retained
+in the derived files (e.g. the sandbox launcher, formerly mikarun).
+
+Portions of the documentation and translation files likewise derive from
+Mika and credit its author.

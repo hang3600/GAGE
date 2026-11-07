@@ -1,7 +1,3 @@
-/*
- * Derives from Mika (wangzan101/Mika), Apache-2.0; package renamed for GAGE.
- */
-
 package com.gage.core.adb
 
 import java.net.Inet6Address

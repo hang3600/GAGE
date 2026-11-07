@@ -1,152 +1,357 @@
-/*
- * GAGE — 动作执行咽喉 + 守卫 + 确认门。
- * SPDX-License-Identifier: Apache-2.0
- *
- * 与 Mika 相同的原则：所有写屏幕的操作只能经这一个入口执行，确认、守卫、
- * 审计因此不会旁路。v0.1 守卫做三件事：
- *   1. 完全相同调用重复检测（同工具同参数第 3 次直接终止）
- *   2. 连续失败熔断（同动词连败 3 次停止）
- *   3. Ask 模式下 WRITE 工具逐次确认
- */
 package com.gage.core.action
 
+import com.gage.core.tool.Risk
+import com.gage.core.gate.ConfirmationGate
+import com.gage.core.gate.Irreversible
+import com.gage.core.guard.DIAGNOSTIC_VERBS
+import com.gage.core.guard.GuardVerdict
+import com.gage.core.guard.OperationGuards
+import com.gage.core.guard.PAGE_READ_VERBS
+import com.gage.core.guard.GuardScope
+import com.gage.core.guard.elementsHash
+import com.gage.core.guard.resultFingerprint
 import com.gage.core.model.Part
-import com.gage.core.tool.AgentTool
-import com.gage.core.tool.ArgError
-import com.gage.core.tool.Args
-import com.gage.core.tool.ToolContext
+import com.gage.core.record.Redactor
+import com.gage.core.record.RunEvent
+import com.gage.core.replay.Anchors
+import com.gage.core.replay.effectiveWrite
+import com.gage.core.uistate.Described
+import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.uistate.interfaces
+import com.gage.core.tool.ActionPass
+import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.ToolExecution
+import com.gage.core.tool.Verb
+import com.gage.core.tool.parseArgs
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-
-/** 一次工具执行的总结果。 */
-class ActionOutcome(
-    /** 回填给模型的工具结果文本（JSON）。 */
-    val content: String,
-    val isError: Boolean,
-    /** 随结果携带的截图（由 Loop 转成独立图像消息）。 */
-    val image: Part.Image? = null,
-    /** 模型给的步骤说明。 */
-    val narration: String?,
-)
-
-/** 确认门：挂起等待用户裁决，返回 true=放行。 */
-fun interface ConfirmationGate {
-    suspend fun confirm(question: String): Boolean
-}
-
-class OperationGuards {
-    private val consecutiveFailures = mutableMapOf<String, Int>()
-    private val recentCalls = mutableListOf<String>()
-
-    fun beforeAction(tool: AgentTool, args: Args): Pair<Boolean, String?> {
-        val fp = tool.def.name + "|" + args.fingerprint()
-        val sameCount = recentCalls.count { it == fp }
-        // 第 4 次完全相同的调用才熔断：允许合理重复（连续滚动翻页等），
-        // 只拦真正的原地打转
-        if (sameCount >= 3) {
-            return false to "同样的 ${tool.def.name} 已连发 ${sameCount + 1} 次，页面没有变化；换路或结束任务"
-        }
-        recentCalls.add(fp)
-        if (recentCalls.size > 20) recentCalls.removeAt(0)
-
-        val fails = consecutiveFailures[tool.verb.name] ?: 0
-        if (fails >= 3) {
-            return false to "${tool.verb.name} 已连续失败 $fails 次，熔断；总结现状并求助"
-        }
-        return true to null
-    }
-
-    fun afterAction(tool: AgentTool, isError: Boolean) {
-        if (isError) {
-            consecutiveFailures[tool.verb.name] = (consecutiveFailures[tool.verb.name] ?: 0) + 1
-        } else {
-            consecutiveFailures[tool.verb.name] = 0
-        }
-    }
-}
+import com.gage.core.tool.SubActions
+import com.gage.core.guard.OffScreenGuard
+import com.gage.core.run.RunProvenance
+import com.gage.core.run.SKIPPED_FOR_NEW_MESSAGE
+import com.gage.core.run.waitOrSteer
+import com.gage.core.tool.failCode
+import com.gage.core.capability.Paced
 
 /**
- * 写操作唯一入口。
- *
- * @param confirmRisky Ask 模式：WRITE 工具每次执行前确认。
+ * 所有改变外部世界的动作唯一的执行入口:[ToolDispatcher.execute] 要一张 [ActionPass],只有这里有。
+ * 每个来源都按同一顺序:操作守卫 → 锁屏/被拿走的关卡(写操作)→ 不可逆判定与同意核对(按过关卡之后此刻的屏幕)→
+ * 执行 → 守卫核对(失败熔断、画面变化、重读)→ 运行记录。来源之间有意的不同只写在 [OriginPolicy] 里。
  */
 class ActionExecutor(
-    private val gate: ConfirmationGate?,
-    private val confirmRisky: Boolean,
-    private val guards: OperationGuards = OperationGuards(),
+    private val tools: ToolDispatcher,
+    private val guards: OperationGuards,
+    confirmations: ConfirmationGate?,
+    private val gate: suspend () -> Unit,
+    val recorder: ActionRecorder,
+    /** 不动屏幕的工具的守卫;没有为 null。 */
+    private val offScreen: OffScreenGuard? = null,
+    approvals: ApprovalSettings = ApprovalSettings.ASK,
+    provenance: RunProvenance = RunProvenance(),
+    selfPackage: String? = null,
+    autonomous: Boolean = false,
+    /** 同一网站、App 里连着做对外动作(发送、提交)时两次之间的间隔(见 [OutwardPacing]);默认不等。 */
+    private val pacing: OutwardPacing = OutwardPacing.Off,
 ) {
+    private val decision = ConfirmDecision(tools, confirmations, approvals, recorder = recorder, provenance = provenance, selfPackage = selfPackage, autonomous = autonomous)
+    private val pass = ActionPass()
 
-    /**
-     * 执行一次工具调用。
-     * @param callId 模型给出的调用 id，用于结果回填。
-     */
-    suspend fun run(
-        tool: AgentTool,
-        callId: String,
-        argsJson: String,
-        ctx: ToolContext,
-        onConfirmNeeded: () -> Unit,
-    ): ActionOutcome {
-        // 参数解析（失败即结果错误，回给模型）
-        val args = try {
-            Args.parse(argsJson, tool.def)
-        } catch (e: ArgError) {
-            return ActionOutcome(errJson(e.message ?: "参数错误"), isError = true, narration = null)
+    /** 配了确认关卡(付款能经用户同意后做)。 */
+    val confirms: Boolean = confirmations != null
+
+    /** 不动屏幕的工具的守卫叫停的结论;没叫停为 null。 */
+    val offScreenStop: GuardVerdict? get() = offScreen?.stop
+
+    suspend fun run(call: Part.ToolCall, origin: Origin, followUp: FollowUp = FollowUp.NONE): ActionOutcome =
+        run(call, origin, followUp, reads = null)
+
+    /** [reads]:页面脚本一次调用里的读单独计数的范围(来源要求隔离时);那里的动作仍按任务计。 */
+    private suspend fun run(call: Part.ToolCall, origin: Origin, followUp: FollowUp, reads: GuardScope?): ActionOutcome {
+        val args = parseArgs(call.argsJson)
+        // 不动屏幕的工具(沙箱一类):不进屏幕守卫,由各自的守卫另管
+        val offScreen = tools.offScreen(call.name)
+        val verb = tools.verb(call.name)
+        // 用了另一块屏的编号的:不判不做、不记成在操作哪块屏,直接交给分发器说明该用哪个工具
+        if (tools.misaimed(call.name, args) != null) {
+            return ran(Step(call, args, origin, emptyList(), writing = false, offScreen, verb, null, followUp, reads))
         }
-        val narration = args.reason
-
-        // 守卫前置
-        val (allowed, why) = guards.beforeAction(tool, args)
-        if (!allowed) {
-            return ActionOutcome(errJson(why ?: "守卫终止"), isError = true, narration = narration)
-        }
-
-        // 确认门：与 Mika 的 Ask 语义一致——只有花钱/不可逆的步骤才问，
-        // 普通写屏（点按、滚动、输入）不打扰用户。v0.1 以模型自述的
-        // reason（narration）作支付判定。
-        if (confirmRisky && gate != null && isPaymentRelated(narration ?: "")) {
-            val q = "GAGE 要执行 ${tool.def.name}${narration?.let { "（$it）" } ?: ""}，这涉及支付/下单，允许吗？"
-            onConfirmNeeded()
-            val ok = gate.confirm(q)
-            if (!ok) {
-                return ActionOutcome(
-                    errJson("用户拒绝了本步操作；换个不写入的方式，或如实收尾"),
-                    isError = true,
-                    narration = narration,
-                )
+        // 之后的关卡、判定都按这次调用的那块屏(到这次调用结束)
+        tools.aim(call.name, args)
+        try {
+            return aimed(call, origin, followUp, reads, args, offScreen, verb)
+        } catch (e: com.gage.core.access.AppAccessDenied) {
+            val content = buildJsonObject {
+                put("ok", false); put("error", e.code); put("message", e.message); put("retryable", false)
+                e.packageName?.let { put("package", it) }
             }
-        }
-
-        // 执行
-        return try {
-            val execution: ToolExecution = tool.execute(args, ctx)
-            guards.afterAction(tool, execution.isError)
-            ActionOutcome(
-                content = execution.content,
-                isError = execution.isError,
-                image = execution.imageBase64?.let { Part.Image(it, execution.imageWidth, execution.imageHeight) },
-                narration = narration,
-            )
-        } catch (e: ArgError) {
-            guards.afterAction(tool, isError = true)
-            ActionOutcome(errJson(e.message ?: "参数错误"), isError = true, narration = narration)
-        } catch (e: Exception) {
-            guards.afterAction(tool, isError = true)
-            ActionOutcome(errJson("工具执行失败：${e.message ?: e::class.simpleName}"), isError = true, narration = narration)
+            // 单步:作为这次工具调用的结果交给模型,让它换路线或向用户说明;批和脚本按 Refused 自己处理
+            if (origin.policy.recordsRefusal) followUp.refused(content)
+            recorder.result(origin.step, call.name, verb, content, content, null, null, 0, origin.policy.source, call.id)
+            return ActionOutcome.Refused(e.code, content, emptyList())
+        } finally {
+            // 成功与否由分发器记;这里只结束这一层
+            tools.release(false)
         }
     }
 
-    private fun errJson(message: String): String =
-        kotlinx.serialization.json.buildJsonObject {
-            put("ok", false)
-            put("error", message)
-        }.toString()
+    private suspend fun aimed(
+        given: Part.ToolCall, origin: Origin, followUp: FollowUp, reads: GuardScope?, givenArgs: JsonObject, offScreen: Boolean, verb: Verb?,
+    ): ActionOutcome {
+        // 按描述指的目标先换成此刻那一屏里的编号:之后的判定、审批、执行和按编号的完全一样;找不到或不唯一就不做
+        var call = given
+        var args = givenArgs
+        var note: JsonObject? = null
+        tools.interfaces.checkAppAccess(tools.declared(call.name))
+        when (val d = tools.interfaces.described(tools.declared(call.name), args)) {
+            is Described.Failed -> return ran(Step(call, args, origin, emptyList(), writing = false, offScreen, verb, null, followUp, reads, preset = d.result))
+            is Described.Resolved -> { args = d.args; call = call.copy(argsJson = d.args.toString()); note = d.note }
+            null -> Unit
+        }
+        val policy = origin.policy
+        val readScope = reads?.takeIf { verb in PAGE_READ_VERBS }
+        val before = when {
+            offScreen -> emptyList()
+            readScope != null -> guards.beforeAction(call.name, args, verb in DIAGNOSTIC_VERBS, readScope)
+            else -> guards.beforeAction(call.name, args, verb in DIAGNOSTIC_VERBS)
+        }
+        if (guards.stop != null) return refuse("guard_stopped", origin, before)
+        if (policy.stopOnGuardWarning && before.isNotEmpty()) return refuse("guard_warning", origin, before)
+        val writing = tools.writesScreen(call.name)
+        if (writing && !policy.gatedByCaller) gate()
+        // 没有可用的同意就不执行,也不计入失败熔断
+        var d = decision.judge(call.name, args, origin)
+        // 不在屏上、工具声明要问的一步(会改动东西的 root 命令):调用方问得到人就当场问,同意了按这次同意再判一次;
+        // 问不到人(这次运行不能问、调用方不是模型单步)就不做,照被拦下记
+        val ask = if (d is Decision.Required || d is Decision.Denied) tools.approvalRisk(call.name, args)?.ask else null
+        if (ask != null) {
+            val hit = Irreversible(ask.action, ask.content)
+            val answer = (if (d is Decision.Required) followUp.approve(ask) else null)
+                ?: return declined(call, args, origin, before, hit, ToolExecution(Refusals.unavailable()), followUp, "approval_unavailable")
+            if (answer.content["ok"] != JsonPrimitive(true)) return declined(call, args, origin, before, hit, answer, followUp, "confirmation_declined")
+            d = decision.judge(call.name, args, origin)
+        }
+        when (d) {
+            is Decision.Required -> return blocked(call, args, origin, before, d.hit, null, followUp)
+            is Decision.Mismatch -> return blocked(call, args, origin, before, d.hit, d.reason, followUp)
+            is Decision.Denied -> return approvalUnavailable(call, args, origin, before, d.hit, followUp)
+            Decision.Unresolved -> return refuse("target_unresolved", origin, before)
+            Decision.OwnApp -> return ownApp(call, args, origin, before, followUp)
+            else -> Unit
+        }
+        // 对外动作:和同一网站、App 里的上一次隔开(等的时候任务还能取消,动作还没开始)
+        val site = decision.outwardSite
+        val paced = site?.let { pacing.waitBefore(it, recorder.now()) }?.takeIf { it > 0 } ?: 0L
+        // 等间隔时用户插了话:这次不做,先让模型读那句话。间隔从上一次做完算起,下次再做时余下的照样补上
+        if (paced > 0 && waitOrSteer { delay(paced) } == null) {
+            return ran(Step(call, args, origin, before, writing = false, offScreen, verb, null, followUp, reads, preset = failCode(SKIPPED_FOR_NEW_MESSAGE)))
+        }
+        // 改动屏幕的动作:按这块屏的能力的节奏先停一会儿(App 里见 AppDwell),单步、一批里的每一步都在这里停;
+        // 组合动作(脚本)本身不停,里面的每一步经这里各自停。到了屏数上限、停留中用户插了话就不做
+        val screenPaced = writing && !offScreen && !tools.composite(call.name)
+        val dwelt = if (screenPaced) tools.beforeWrite(call.name, outward = site != null) else Paced.NONE
+        dwelt.stop?.let { stop ->
+            return ran(Step(call, args, origin, before, writing = false, offScreen, verb, null, followUp, reads, preset = stop, pacedMs = paced + dwelt.waitMs))
+        }
+        if (writing) {
+            guards.noteAction()
+            decision.noteWrite(call.name)
+        }
+        val step = Step(call, args, origin, before, writing, offScreen, verb, (d as? Decision.Traced)?.detail, followUp, reads, note = note,
+            pacedMs = paced + dwelt.waitMs, idleScrolls = dwelt.idleScrolls, outward = site != null)
+        // 动作一旦开始就做完并记下:脚本超时、任务取消都不能把它掐在半中间、漏掉记录
+        // 对外动作告诉这块屏的能力(网页的页数上限只管浏览,见 PageDwell)
+        site?.let(tools::outwardStart)
+        var done = false
+        try {
+            val outcome = if (policy.actionCapMs == null) ran(step) else withContext(NonCancellable) { ran(step) }
+            if (screenPaced && outcome is ActionOutcome.Ran) tools.afterWrite(call.name, outcome.exec.content)
+            if (site != null && outcome is ActionOutcome.Ran && outcome.exec.content["ok"] != JsonPrimitive(false)) {
+                done = true
+                pacing.noteDone(site, recorder.now())
+            }
+            return outcome
+        } finally {
+            site?.let { tools.outwardEnd(it, done) }
+        }
+    }
 
-    companion object {
-        private val paymentWords = listOf("支付", "付款", "下单", "转账", "购买", "充值", "pay", "checkout", "order now")
+    private class Step(
+        val call: Part.ToolCall, val args: JsonObject, val origin: Origin, val before: List<GuardVerdict>, val writing: Boolean,
+        val offScreen: Boolean, val verb: Verb?, val traced: String?, val followUp: FollowUp, val reads: GuardScope?,
+        /** 没交给工具就有的结果(按描述找不到目标)。 */
+        val preset: ToolExecution? = null,
+        /** 附进结果的说明(按描述对上的是谁)。 */
+        val note: JsonObject? = null,
+        /** 执行前为对外动作的间隔、这块屏的节奏等了多久;算进这次调用的等待。 */
+        val pacedMs: Long = 0,
+        /** 执行前的停留里轻轻滚了几下;只进运行记录。 */
+        val idleScrolls: Int = 0,
+        /** 不可逆判定认出是对外动作(发送、提交);记进这次的活动。 */
+        val outward: Boolean = false,
+    )
 
-        /** v0.1 的支付判定：模型自述的步骤说明里出现支付词。 */
-        fun isPaymentRelated(text: String): Boolean =
-            paymentWords.any { text.contains(it, ignoreCase = true) }
+    private suspend fun ran(s: Step): ActionOutcome {
+        val call = s.call
+        val policy = s.origin.policy
+        val n = s.origin.step
+        // 页面脚本里的每个动作经这里回来,同样走完整个入口;脚本里的读只在这一次调用里计数
+        val subVerdicts = mutableListOf<GuardVerdict>()
+        val sub = if (tools.composite(call.name)) {
+            val script = Origin.Script(n)
+            val window = if (script.policy.isolatedReads) GuardScope(canStop = false) else null
+            SubActions { c ->
+                val o = run(c, script, FollowUp.NONE, window)
+                subVerdicts += o.before
+                if (o is ActionOutcome.Ran) subVerdicts += o.after
+                o.execution()
+            }
+        } else null
+        val started = recorder.now()
+        // 改状态的动作:记下执行前账本的位置,之后(含这次结果自带的那一屏)有没有重新读过由回答前的核对来看
+        val changes = tools.declaredRisk(call.name) != Risk.Read && (s.offScreen || ClassifiedRisk.changesState(s.verb))
+        val mark = tools.ledgerMark()
+        val raw = (s.preset ?: offScreen?.exhausted(call.name)?.let { ToolExecution(it) } ?: execute(s, sub))
+            .let { r -> s.note?.let { r.with(content = JsonObject(r.content + it)) } ?: r }
+            .let { r -> if (s.pacedMs > 0) r.with(waitMs = r.waitMs + s.pacedMs) else r }
+            .let { r -> if (s.idleScrolls > 0) r.with(record = JsonObject(r.record + ("idleScrolls" to JsonPrimitive(s.idleScrolls)))) else r }
+        // 报了失败、也没说界面变了的动作什么也没改成:回答前不用为它再读一遍
+        val failed = raw.content["ok"] == JsonPrimitive(false) && raw.changed != true
+        if (changes && s.preset == null && !failed) recorder.noteChange(mark)
+        val durationMs = recorder.now() - started
+        val resolved = s.followUp.resolve(raw) ?: return ActionOutcome.Cancelled(s.before)
+        tools.interfaces.checkAppAccess(tools.declared(call.name), after = true)
+
+        val after = subVerdicts.toMutableList()
+        after += if (s.offScreen) offScreen?.result(call.name, s.args, resolved.content).orEmpty() else guards.result(call.name, resolved.content)
+        // 动作报回的实际效果先记(没有效果、换了地方),接着的画面就不再按指纹重复记
+        (resolved.content["effect"] as? JsonObject)?.takeIf { !s.offScreen }?.let { effect ->
+            val kind = (effect["kind"] as? JsonPrimitive)?.content ?: return@let
+            after += guards.effect(kind, (effect["treeBlind"] as? JsonPrimitive)?.booleanOrNull == true)
+        }
+        val elements = resolved.screenElements ?: resolved.content["elements"] as? JsonArray
+        val beforeFrameProgress = guards.progressVersion
+        elementsHash(elements)?.let { after += guards.frame("$n:${call.id}", it) }
+        if (guards.progressVersion != beforeFrameProgress) after.removeAll { it.code == "no_progress" }
+        if (!s.offScreen) {
+            if (s.verb in PAGE_READ_VERBS) {
+                // 读到画面上次变化以来没读到过的内容(新的一屏、整页换了起点、脚本给出新结果)不算重读
+                val fp = elementsHash(elements) ?: resultFingerprint(resolved.content)
+                val beforeReadProgress = guards.progressVersion
+                after += if (s.reads != null) guards.read(call.name, guards.firstSeen(fp, s.reads), s.reads, fp)
+                else guards.read(call.name, guards.firstSeen(fp), fingerprint = fp)
+                if (guards.progressVersion != beforeReadProgress) after.removeAll { it.code == "no_progress" }
+            } else if (s.writing && resolved.changed != false && resolved.content["ok"] == JsonPrimitive(true)) {
+                guards.pageChanged()
+            }
+        }
+        val (exec, content) = s.followUp.present(resolved, s.before + after)
+
+        // 画面:模型单步交给调用方按它的顺序存;子步界面变了才当场存;回放不存
+        val picture = if (policy.frames == Frames.Caller && s.verb != Verb.ViewPastScreens && !s.offScreen) exec.image ?: exec.frame else null
+        val shotId = when (policy.frames) {
+            Frames.Caller -> picture?.let { recorder.nextShot() }
+            Frames.WhenChanged -> (exec.image ?: exec.frame)?.takeIf { exec.changed != false }?.let(recorder::saveFrame)
+            Frames.None -> null
+        }
+        recorder.result(n, call.name, s.verb, content, exec.record, exec.changed, shotId, durationMs, policy.source, call.id, exec.waitMs)
+        ActivityRecord.of(tools, call.name, s.args, exec, n, policy.source, call.id, recorder.now(), s.outward)?.let(recorder::event)
+        if (policy.frames == Frames.WhenChanged && shotId != null) recorder.event(RunEvent.Media(recorder.now(), shotId, n, RunEvent.placeLabel(exec.place)))
+        val seen = if (policy.routeTargets) routeTarget(call, s.verb, s.origin, exec) else null
+        s.traced?.let { recorder.event(RunEvent.State(recorder.now(), "gate_unresolved", "${call.name} $it")) }
+        return ActionOutcome.Ran(exec, s.before, after, content, durationMs, shotId.takeIf { picture != null }, picture, seen)
+    }
+
+    private suspend fun execute(s: Step, sub: SubActions?): ToolExecution {
+        val call = if (s.offScreen && offScreen != null) offScreen.capTimeout(s.call, s.args) else s.call
+        val cap = s.origin.policy.actionCapMs ?: return tools.execute(call, pass, s.origin.step, sub)
+        // 动作自己有上限
+        return withTimeoutOrNull(cap) { tools.execute(call, pass, s.origin.step, sub) } ?: ToolExecution(buildJsonObject {
+            put("ok", false); put("error", "action_timeout"); put("message", "the action did not finish within ${cap / 1000} s; read the screen before going on")
+        })
+    }
+
+    /**
+     * 开着回放时记路线要的目标元素和前后锚点(动作后多读一屏,返回它)。
+     * 取不到目标、动作却生效了:路线不能缺步,标 incomplete,整条路线不记。
+     */
+    private suspend fun routeTarget(call: Part.ToolCall, verb: Verb?, origin: Origin, exec: ToolExecution): ScreenSnapshot? {
+        if (!tools.captureTargets || tools.index[call.name]?.routable != true) return null
+        // 只有端口明确说「不是密码框」才记原文
+        val secret = (exec.content["secret"] as? JsonPrimitive)?.booleanOrNull != false
+        val args = Redactor.args(verb, call.argsJson, secret)
+        val effective = effectiveWrite(verb, exec.content)
+        val source = origin.policy.source
+        val none = Anchors(null, emptyList())
+        val ui = tools.interfaces
+        val captured = ui.lastActionTarget()
+        if (captured == null) {
+            if (effective) recorder.event(RunEvent.ActionTarget(recorder.now(), origin.step, call.name, args, null, none, none, true,
+                callId = call.id, source = source, incomplete = true))
+            return null
+        }
+        val seen = if (effective) ui.peek() else null
+        val after = seen?.let(ui::anchorsAfter) ?: none
+        recorder.event(RunEvent.ActionTarget(recorder.now(), origin.step, call.name, args, captured.first, captured.second, after, effective,
+            callId = call.id, protected = ui.lastActionProtected(), source = source))
+        return seen
+    }
+
+    /** 作用在 GAGE 自己身上:不做;模型单步照常拿到说明、记进运行记录。 */
+    private fun ownApp(call: Part.ToolCall, args: JsonObject, origin: Origin, before: List<GuardVerdict>, followUp: FollowUp): ActionOutcome {
+        val content = Refusals.content(Refusals.OWN_APP, origin.policy.refusals, before, null, null)
+        if (origin.policy.recordsRefusal) {
+            followUp.refused(content)
+            recorder.result(origin.step, call.name, tools.verb(call.name), content, tools.portRecord(call.name, args), null, null, 0, origin.policy.source, call.id)
+        }
+        return ActionOutcome.Refused(Refusals.OWN_APP, content, before)
+    }
+
+    private fun refuse(code: String, origin: Origin, before: List<GuardVerdict>) =
+        ActionOutcome.Refused(code, Refusals.content(code, origin.policy.refusals, before, null, null), before)
+
+    private fun approvalUnavailable(
+        call: Part.ToolCall, args: JsonObject, origin: Origin, before: List<GuardVerdict>, hit: Irreversible, followUp: FollowUp,
+    ): ActionOutcome {
+        val code = "approval_unavailable"
+        val content = Refusals.content(code, origin.policy.refusals, before, hit, null)
+        if (origin.policy.recordsRefusal) {
+            followUp.refused(content)
+            recorder.result(origin.step, call.name, tools.verb(call.name), content, tools.portRecord(call.name, args), null, null, 0, origin.policy.source, call.id)
+        }
+        return ActionOutcome.Refused(code, content, before, hit)
+    }
+
+    /** 要问的一步没有同意(用户没同意,或问不到人):[answer] 就是结果,照被拦下一样记。 */
+    private fun declined(
+        call: Part.ToolCall, args: JsonObject, origin: Origin, before: List<GuardVerdict>, hit: Irreversible, answer: ToolExecution, followUp: FollowUp,
+        code: String,
+    ): ActionOutcome {
+        recorder.confirmation(hit, if (code == "confirmation_declined") "declined" else "denied")
+        if (origin.policy.recordsRefusal) {
+            followUp.refused(answer.content)
+            recorder.result(origin.step, call.name, tools.verb(call.name), answer.content, tools.portRecord(call.name, args), null, null, 0, origin.policy.source, call.id)
+        }
+        return ActionOutcome.Refused(code, answer.content, before, hit)
+    }
+
+    private fun blocked(
+        call: Part.ToolCall, args: JsonObject, origin: Origin, before: List<GuardVerdict>, hit: Irreversible, reason: String?, followUp: FollowUp,
+    ): ActionOutcome {
+        recorder.confirmation(hit, if (reason != null) "mismatch" else "required")
+        val code = if (reason != null) "confirmation_mismatch" else "confirmation_required"
+        val content = Refusals.content(code, origin.policy.refusals, before, hit, reason)
+        if (origin.policy.recordsRefusal) {
+            followUp.refused(content)
+            recorder.result(origin.step, call.name, tools.verb(call.name), content, tools.portRecord(call.name, args), null, null, 0, origin.policy.source, call.id)
+        }
+        return ActionOutcome.Refused(code, content, before, hit)
     }
 }

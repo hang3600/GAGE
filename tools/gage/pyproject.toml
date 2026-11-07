@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gage-phone-cli"
+version = "0.1.0"
+description = "Command-line client for GAGE's Android task API"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.scripts]
+gage = "gage_cli:main"
+
+[tool.setuptools]
+py-modules = ["gage_cli"]
+packages = ["gage_desk"]
+package-dir = {"" = "scripts"}
+
+[tool.setuptools.package-data]
+gage_desk = ["*.html", "*.css", "*.js", "gage-logo.png"]

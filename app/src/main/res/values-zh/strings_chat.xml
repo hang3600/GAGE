@@ -6,7 +6,7 @@
     <string name="chat_greeting_evening">晚上好</string>
     <string name="chat_greeting_night">夜深了</string>
     <string name="chat_empty_prompt">想让 GAGE 做什么？</string>
-    <string name="chat_example_follow">打开小红书，搜索博主“王赞不赞”，点击关注，然后加入群聊</string>
+    <string name="chat_example_follow">打开小红书，搜索博主“郭哥”，点击关注，然后加入群聊</string>
     <string name="chat_example_group_summary">帮我总结微信群聊，Gage内测体验群今天都聊了些啥</string>
     <string name="chat_example_jobs">在Boss直聘上帮我投递AI产品经理岗位，150个投满</string>
     <string name="chat_example_multi_step">帮我打开汽水音乐，看广告领取24小时听歌VIP会员</string>

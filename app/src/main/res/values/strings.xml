@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GAGE</string>
+    <string name="a11y_description">GAGE 需要无障碍权限来在独立的后台屏幕上替你操作应用：读取那块屏幕的界面元素、点按与输入。它不会读取你正在使用的屏幕，除非你主动发送。</string>
+</resources>

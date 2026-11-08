@@ -1,12 +1,12 @@
 /*
  * gagerun — GAGE 沙箱启动器。
  * SPDX-License-Identifier: Apache-2.0
- * Copyright (c) 2026 Mika authors (derived for GAGE, Apache-2.0)
+ * Copyright (c) 2026 GAGE authors
  *
  * 用法:
- *   libmikarun.so [--timeout <秒,1-3600>] [--net on|off] [--nice <0-19,默认10>]
+ *   libgagerun.so [--timeout <秒,1-3600>] [--net on|off] [--nice <0-19,默认10>]
  *                 [--max-procs <默认256>] [--max-file-mb <默认2048>] -- <程序> [参数…]
- *   libmikarun.so --self-test    输出 "gagerun ok" 与 "seccomp ok" 或 "seccomp unavailable: <原因>",退出 0
+ *   libgagerun.so --self-test    输出 "gagerun ok" 与 "seccomp ok" 或 "seccomp unavailable: <原因>",退出 0
  *
  * 不给 --net 时按 off 处理(断网是默认值)。不给 --timeout 时不限时。
  * 退出码:命令自身的退出码;超时 124;命令被信号 N 杀死 128+N;

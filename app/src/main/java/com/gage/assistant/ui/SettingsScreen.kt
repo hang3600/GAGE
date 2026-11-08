@@ -6,7 +6,9 @@ import androidx.compose.ui.res.stringResource
 import com.gage.assistant.settings.ProviderConnection
 import android.app.ActivityManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Column
 import com.gage.assistant.ui.components.GageDialog
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,6 +38,8 @@ import com.gage.assistant.settings.Prerequisites
 import com.gage.assistant.settings.Problem
 import com.gage.assistant.settings.ProviderStore
 import com.gage.assistant.settings.NetProxyStore
+import com.gage.assistant.settings.WebSearchConfig
+import com.gage.assistant.settings.WebSearchSettings
 import com.gage.assistant.cap.web.WebProxy
 import com.gage.assistant.settings.SystemStatus
 import com.gage.assistant.settings.notificationOverview
@@ -54,6 +58,7 @@ import com.gage.assistant.ui.components.StateCard
 import com.gage.assistant.ui.components.StatusPill
 import com.gage.assistant.ui.components.TileTone
 import com.gage.assistant.ui.theme.GageIcons
+import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.i18n.AppLanguage
 import com.gage.assistant.wechat.WechatConnectionState
 import kotlinx.coroutines.Dispatchers
@@ -92,6 +97,8 @@ fun SettingsScreen(
     val visionConfig = remember(configs, roles) { store.configFor(ModelRole.Vision) }
     var page by rememberSaveable { mutableStateOf(SettingsPage.Home) }
     var explaining by remember { mutableStateOf<Problem?>(null) }
+    // 「完全退出」先问一句:任务、胶囊和通知都会停
+    var confirmingQuit by remember { mutableStateOf(false) }
 
     fun fix(f: Fix) = if (f == Fix.AddModel) onOpenModels() else onFix(f)
     val onProblem: (Problem) -> Unit = { p -> StatusCopy.directFix(p)?.let(::fix) ?: run { explaining = p } }
@@ -111,6 +118,7 @@ fun SettingsScreen(
     var stepLimit by remember { mutableStateOf(flags.taskStepLimit()) }
     var selfConfig by remember { mutableStateOf(flags.selfConfig()) }
     var capsuleMode by remember { mutableStateOf(flags.capsuleMode()) }
+    var capsuleIdleOpacity by remember { mutableStateOf(flags.capsuleIdleOpacity()) }
     // 换语言时界面会重建,这里每次进来读一次即可
     val language = remember { AppLanguage.current(context) }
     val runtimeLimit by (context.applicationContext as com.gage.assistant.GageApp).taskState.parallelLimit.collectAsState()
@@ -126,6 +134,10 @@ fun SettingsScreen(
         if (proxy == null) proxy = withContext(Dispatchers.IO) { proxies.get() }
         browserProxy = withContext(Dispatchers.IO) { WebProxy.mode() }
     }
+    val searchSettings = remember { WebSearchSettings.get(context) }
+    var webSearch by remember { mutableStateOf<WebSearchConfig?>(null) }
+    var editingSearch by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { webSearch = withContext(Dispatchers.IO) { searchSettings.get() } }
     val mcp = remember { (context.applicationContext as com.gage.assistant.GageApp).mcp }
     val mcpNetworkOn by mcp.settings.enabled.collectAsState()
     val mcpUsbOn by mcp.usb.enabled.collectAsState()
@@ -177,6 +189,7 @@ fun SettingsScreen(
         )
         SettingsPage.Advanced -> AdvancedSettingsContent(
             proxy = proxy, proxyNote = proxy?.let { NetProxyCopy.subtitle(it, browserProxy) }, onOpenProxy = { editingProxy = true },
+            webSearch = webSearch, onOpenWebSearch = { editingSearch = true },
             sandbox = sandboxStatus, onOpenSandbox = { page = SettingsPage.Sandbox },
             showRecovery = status.sdkInt >= Prerequisites.MIN_SDK, onOpenRecovery = { page = SettingsPage.Recovery },
             computerAccess = mcpOn, onOpenComputerAccess = { page = SettingsPage.ComputerAccess },
@@ -184,6 +197,7 @@ fun SettingsScreen(
             showRoot = rootState.suPresent, rootCommands = rootState.commands, onOpenRoot = { page = SettingsPage.Root },
             showDeveloper = showDeveloper, onOpenDeveloper = { page = SettingsPage.Developer },
             onBack = toHome,
+            onQuit = { confirmingQuit = true },
         )
         SettingsPage.AppAccess -> AppAccessScreen(onBack = toHome)
         SettingsPage.Wechat -> WechatSettingsScreen(wechat, onBack = toHome)
@@ -202,7 +216,11 @@ fun SettingsScreen(
             selfConfig = selfConfig, onSelfConfig = { flags.setSelfConfig(it); selfConfig = it },
         )
         SettingsPage.Language -> LanguageScreen(language, onLanguage = { AppLanguage.set(context, it) }, onBack = toHome)
-        SettingsPage.Capsule -> CapsuleScreen(capsuleMode, onMode = { flags.setCapsuleMode(it); capsuleMode = it }, onBack = toHome)
+        SettingsPage.Capsule -> CapsuleScreen(
+            capsuleMode, onMode = { flags.setCapsuleMode(it); capsuleMode = it }, onBack = toHome,
+            idleOpacity = capsuleIdleOpacity,
+            onIdleOpacity = { flags.setCapsuleIdleOpacity(it); capsuleIdleOpacity = it },
+        )
         SettingsPage.Sandbox -> SandboxScreen(onBack = toAdvanced)
         SettingsPage.Recovery -> RecoveryScreen(onBack = toAdvanced, onOpenSelfCheck = { page = SettingsPage.SelfCheck })
         SettingsPage.SelfCheck -> SelfCheckScreen(status, onBack = back)
@@ -230,12 +248,34 @@ fun SettingsScreen(
         },
     )
 
+    if (editingSearch) WebSearchDialog(
+        initial = webSearch ?: WebSearchConfig(),
+        onDismiss = { editingSearch = false },
+        onSave = { config ->
+            scope.launch {
+                withContext(Dispatchers.IO) { searchSettings.set(config) }
+                webSearch = searchSettings.get()
+                editingSearch = false
+            }
+        },
+    )
+
     explaining?.let { p ->
         val e = StatusCopy.explain(p, androidRelease)
         GageDialog(
             onDismissRequest = { explaining = null },
             title = { Text(e.title) },
-            text = { Text(e.body) },
+            text = {
+                Column {
+                    Text(e.body)
+                    e.secondaryAction?.let { (label, destination) ->
+                        TextButton(onClick = {
+                            explaining = null
+                            fix(destination)
+                        }) { Text(label) }
+                    }
+                }
+            },
             confirmButton = {
                 if (e.action != null && e.fix != null) {
                     TextButton({ explaining = null; fix(e.fix) }) { Text(e.action) }
@@ -244,6 +284,20 @@ fun SettingsScreen(
                 }
             },
             dismissButton = if (e.fix != null) ({ TextButton({ explaining = null }) { Text(stringResource(R.string.cancel)) } }) else null,
+        )
+    }
+
+    if (confirmingQuit) {
+        AlertDialog(
+            onDismissRequest = { confirmingQuit = false },
+            title = { Text(stringResource(R.string.quit_title)) },
+            text = { Text(stringResource(R.string.quit_confirm_body)) },
+            confirmButton = {
+                TextButton({ confirmingQuit = false; com.gage.assistant.quit.GageQuit.quit(context) }) {
+                    Text(stringResource(R.string.quit_confirm_action), color = GageTheme.colors.bad)
+                }
+            },
+            dismissButton = { TextButton({ confirmingQuit = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
 }
@@ -339,6 +393,8 @@ fun AdvancedSettingsContent(
     proxy: String? = null,
     proxyNote: String? = null,
     onOpenProxy: () -> Unit = {},
+    webSearch: WebSearchConfig? = null,
+    onOpenWebSearch: () -> Unit = {},
     sandbox: SandboxStatus? = null,
     onOpenSandbox: () -> Unit = {},
     showRecovery: Boolean = true,
@@ -352,10 +408,11 @@ fun AdvancedSettingsContent(
     onOpenRoot: () -> Unit = {},
     showDeveloper: Boolean = false,
     onOpenDeveloper: () -> Unit = {},
+    onQuit: () -> Unit = {},
 ) {
     PageScaffold(stringResource(R.string.settings_advanced), onBack) {
         val sandboxRow = sandbox?.takeIf { it !is SandboxStatus.Unsupported }
-        if (proxy != null || sandboxRow != null || computerAccess != null || mcpServersCount != null || showRoot) {
+        if (proxy != null || webSearch != null || sandboxRow != null || computerAccess != null || mcpServersCount != null || showRoot) {
             GroupLabel(stringResource(R.string.settings_connections))
             GroupCard {
                 var first = true
@@ -364,6 +421,11 @@ fun AdvancedSettingsContent(
                     ListRow(GageIcons.Link, NetProxyCopy.TITLE, proxyNote, first = take(), onClick = onOpenProxy) {
                         RowValue(NetProxyCopy.value(it))
                         RowChevron()
+                    }
+                }
+                webSearch?.let { config ->
+                    ListRow(GageIcons.Globe, stringResource(R.string.web_search_title), stringResource(R.string.web_search_row_sub), first = take(), onClick = onOpenWebSearch) {
+                        RowValue(stringResource(if (config.enabled) R.string.state_on else R.string.state_off)); RowChevron()
                     }
                 }
                 if (sandboxRow != null) {
@@ -399,6 +461,14 @@ fun AdvancedSettingsContent(
             GroupCard {
                 ListRow(GageIcons.Code, stringResource(R.string.settings_developer), first = true, onClick = onOpenDeveloper) { RowChevron() }
             }
+        }
+
+        // 完全退出:和无障碍服务不同,它只是让 GAGE 安静下来;下次打开 App 就回来
+        GroupCard {
+            ListRow(
+                GageIcons.Power, stringResource(R.string.quit_title), stringResource(R.string.quit_row_sub),
+                first = true, titleColor = GageTheme.colors.bad, onClick = onQuit,
+            ) { RowChevron() }
         }
     }
 }

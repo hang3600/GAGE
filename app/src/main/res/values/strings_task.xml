@@ -33,6 +33,7 @@
     <string name="task_waiting_display">Queued: starts after the other task finishes</string>
     <string name="task_no_phone_helper">Phone control isn’t ready. Finish “Set up phone control” in GAGE. Web and file tasks aren’t affected.</string>
     <string name="task_no_a11y">GAGE’s accessibility service is off. Turn on GAGE under Accessibility in system settings.</string>
+    <string name="task_a11y_not_running">GAGE’s accessibility service is enabled, but Android hasn’t connected it. Turn GAGE off and on again under Accessibility in system settings. If Android blocks it, allow restricted settings in GAGE’s app info first.</string>
     <string name="task_error">Task error: %1$s</string>
     <string name="task_app_blocked">“%1$s” is disabled, so GAGE can’t read or operate it. Allow it in Settings › Application access and try again.</string>
     <string name="task_app_this_app">This app</string>

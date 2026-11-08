@@ -2,6 +2,7 @@ package com.gage.core.uistate.tools
 
 import com.gage.core.uistate.ScreenFamily
 import com.gage.core.uistate.Located
+import com.gage.core.uistate.ScreenDiagnosis
 import com.gage.core.prompt.Feedback
 import com.gage.core.tool.Args
 import com.gage.core.tool.HINT_PROTECTED
@@ -51,6 +52,8 @@ internal class Describe(f: ScreenFamily) : ScreenTool(f, "describe") {
                     put("ok", false); put("error", "protected_content"); put("protected", true)
                     put("message", HINT_PROTECTED); put("recoverable", true)
                 })
+                ScreenDiagnosis.DISPLAY_CAPTURE_UNAVAILABLE ->
+                    fail(e.reason, e.message ?: Feedback["display_capture_unavailable"], recoverable = false)
                 "no_app_open" -> failCode("no_app_open")
                 else -> fail(e.reason, e.message ?: Feedback["screen_unavailable"])
             }

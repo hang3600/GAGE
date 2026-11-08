@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ a424d77669e3 -->
+<!-- translated-from: README.md @ 29f25431dadf -->
 <div align="center">
 
 <img src="../media/logo.png" alt="GAGE" width="88" />

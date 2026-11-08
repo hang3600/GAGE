@@ -6,7 +6,7 @@
     <string name="chat_greeting_evening">こんばんは</string>
     <string name="chat_greeting_night">夜更かしですね</string>
     <string name="chat_empty_prompt">GAGE に何をお願いしますか？</string>
-    <string name="chat_example_follow">X を開いて 郭哥（@guoge）を検索し、アカウントをフォローして</string>
+    <string name="chat_example_follow">X を開いて Guo Ge（@guoge）を検索し、アカウントをフォローして</string>
     <string name="chat_example_group_summary">WhatsApp を開いて今日の未読メッセージをまとめ、返信が必要なものを拾って</string>
     <string name="chat_example_jobs">LinkedIn でリモートの AI プロダクトマネージャーの求人を5件探し、応募条件を比較して</string>
     <string name="chat_example_multi_step">Amazon で100ドル未満の高評価のワイヤレスイヤホンを3つ探し、メリットとデメリットを比較して</string>

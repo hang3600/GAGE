@@ -38,7 +38,7 @@ class GageLinksTest {
     @Test
     fun issueUrlIsEncoded() {
         val url = GageLinks.issueUrl(device)
-        assertTrue(url.startsWith("https://github.com/guoge/GAGE/issues/new?title=&body="))
+        assertTrue(url.startsWith("https://github.com/hang3600/GAGE/issues/new?title=&body="))
         val query = url.substringAfter('?')
         assertFalse("no raw spaces or newlines", query.any { it == ' ' || it == '\n' || it == '+' })
         assertFalse("no raw non-ASCII", query.any { it.code > 127 })

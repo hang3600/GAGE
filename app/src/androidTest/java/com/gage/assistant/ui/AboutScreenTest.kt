@@ -39,7 +39,7 @@ class AboutScreenTest {
 
     private val r020 = ReleaseInfo(
         "0.2.0", "GAGE 0.2.0", "### 新增\n- 附件面板", "2026-11-05",
-        "https://github.com/guoge/GAGE/releases/tag/v0.2.0", "https://github.com/x/gage-0.2.0.apk",
+        "https://github.com/hang3600/GAGE/releases/tag/v0.2.0", "https://github.com/x/gage-0.2.0.apk",
     )
 
     private class Calls {

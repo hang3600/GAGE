@@ -6,7 +6,7 @@
     <string name="chat_greeting_evening">مساء الخير</string>
     <string name="chat_greeting_night">ما زلت مستيقظًا؟</string>
     <string name="chat_empty_prompt">ما الذي تريد من GAGE أن تفعله؟</string>
-    <string name="chat_example_follow">افتح X وابحث عن 郭哥 (@guoge)، ثم تابع الحساب.</string>
+    <string name="chat_example_follow">افتح X وابحث عن Guo Ge (@guoge)، ثم تابع الحساب.</string>
     <string name="chat_example_group_summary">افتح WhatsApp ولخّص رسائل اليوم غير المقروءة، مع إبراز كل ما يحتاج إلى ردي.</string>
     <string name="chat_example_jobs">افتح LinkedIn واعثر على خمس وظائف عن بُعد لمدير منتجات ذكاء اصطناعي، ثم قارن متطلباتها.</string>
     <string name="chat_example_multi_step">اعثر على Amazon على ثلاث سماعات أذن لاسلكية عالية التقييم بسعر أقل من 100 دولار، وقارن مزاياها وعيوبها.</string>

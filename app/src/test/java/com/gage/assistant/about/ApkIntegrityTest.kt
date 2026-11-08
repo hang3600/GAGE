@@ -10,21 +10,21 @@ class ApkIntegrityTest {
     @get:Rule val temp = TemporaryFolder()
 
     @Test fun acceptsOfficialApk() {
-        ApkIntegrity.requireOfficialUrl("https://github.com/guoge/GAGE/releases/download/v0.2.0/GAGE.apk")
+        ApkIntegrity.requireOfficialUrl("https://github.com/hang3600/GAGE/releases/download/v0.2.0/GAGE.apk")
     }
 
     @Test fun rejectsUntrustedDownloads() {
         for (url in listOf(
-            "http://github.com/guoge/GAGE/releases/download/v0.2.0/GAGE.apk",
-            "https://github.com.evil.test/guoge/GAGE/releases/download/v0.2.0/GAGE.apk",
+            "http://github.com/hang3600/GAGE/releases/download/v0.2.0/GAGE.apk",
+            "https://github.com.evil.test/hang3600/GAGE/releases/download/v0.2.0/GAGE.apk",
             "https://github.com/other/GAGE/releases/download/v0.2.0/GAGE.apk",
-            "https://github.com/guoge/GAGE/releases/download/../../other.apk",
-            "https://github.com/guoge/GAGE/releases/download/%2e%2e/%2E%2e/%2e%2e/%2e%2e/other/x.apk",
-            "https://objects.githubusercontent.com/guoge/GAGE/releases/download/v0.2.0/GAGE.apk",
-            "https://github.com/guoge/GAGE/releases/download/v0.2.0/GAGE.zip",
-            "https://github.com/guoge/GAGE/releases/tag/v0.2.0",
-            "https://user:pass@github.com/guoge/GAGE/releases/download/v0.2.0/GAGE.apk",
-            "https://github.com:8443/guoge/GAGE/releases/download/v0.2.0/GAGE.apk",
+            "https://github.com/hang3600/GAGE/releases/download/../../other.apk",
+            "https://github.com/hang3600/GAGE/releases/download/%2e%2e/%2E%2e/%2e%2e/%2e%2e/other/x.apk",
+            "https://objects.githubusercontent.com/hang3600/GAGE/releases/download/v0.2.0/GAGE.apk",
+            "https://github.com/hang3600/GAGE/releases/download/v0.2.0/GAGE.zip",
+            "https://github.com/hang3600/GAGE/releases/tag/v0.2.0",
+            "https://user:pass@github.com/hang3600/GAGE/releases/download/v0.2.0/GAGE.apk",
+            "https://github.com:8443/hang3600/GAGE/releases/download/v0.2.0/GAGE.apk",
         )) rejects { ApkIntegrity.requireOfficialUrl(url) }
     }
 

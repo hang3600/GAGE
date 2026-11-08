@@ -6,7 +6,7 @@
     <string name="chat_greeting_evening">Selamat malam</string>
     <string name="chat_greeting_night">Belum tidur?</string>
     <string name="chat_empty_prompt">Apa yang harus dikerjakan GAGE?</string>
-    <string name="chat_example_follow">Buka X, cari 郭哥 (@guoge), lalu ikuti akun tersebut.</string>
+    <string name="chat_example_follow">Buka X, cari Guo Ge (@guoge), lalu ikuti akun tersebut.</string>
     <string name="chat_example_group_summary">Buka WhatsApp dan rangkum pesan yang belum dibaca hari ini, dengan menandai semua yang perlu saya balas.</string>
     <string name="chat_example_jobs">Buka LinkedIn, temukan lima lowongan manajer produk AI jarak jauh, lalu bandingkan persyaratannya.</string>
     <string name="chat_example_multi_step">Temukan tiga earbud nirkabel dengan rating tinggi di bawah US$100 di Amazon dan bandingkan kelebihan serta kekurangannya.</string>

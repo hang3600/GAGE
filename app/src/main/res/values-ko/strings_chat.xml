@@ -6,7 +6,7 @@
     <string name="chat_greeting_evening">좋은 저녁이에요</string>
     <string name="chat_greeting_night">늦은 시간이네요</string>
     <string name="chat_empty_prompt">Gage가 무엇을 할까요?</string>
-    <string name="chat_example_follow">X를 열어 郭哥(@guoge)을 검색하고 계정을 팔로우해 줘</string>
+    <string name="chat_example_follow">X를 열어 Guo Ge(@guoge)을 검색하고 계정을 팔로우해 줘</string>
     <string name="chat_example_group_summary">WhatsApp에서 오늘 읽지 않은 메시지를 요약하고 답장이 필요한 내용을 표시해 줘</string>
     <string name="chat_example_jobs">LinkedIn에서 원격 AI 프로덕트 매니저 채용 공고 5개를 찾아 지원 요건을 비교해 줘</string>
     <string name="chat_example_multi_step">Amazon에서 100달러 미만의 평점 높은 무선 이어폰 3개를 찾아 장단점을 비교해 줘</string>

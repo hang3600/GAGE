@@ -12,7 +12,7 @@
 
 ## 报告问题
 
-开 Issue 时请写上：**手机型号、安卓版本、GAGE 版本**（设置里的「关于 GAGE」），做了什么、期望什么、实际发生了什么。能附上「查看过程」里的截图更好（注意先遮掉隐私）。App 里「关于 › 反馈问题」可以复制诊断信息贴进 Issue；设置 › 恢复与修复 › 兼容性自检的结果可以用[设备报告](https://github.com/guoge/GAGE/issues/new?template=device-report.yml)提交。
+开 Issue 时请写上：**手机型号、安卓版本、GAGE 版本**（设置里的「关于 GAGE」），做了什么、期望什么、实际发生了什么。能附上「查看过程」里的截图更好（注意先遮掉隐私）。App 里「关于 › 反馈问题」可以复制诊断信息贴进 Issue；设置 › 恢复与修复 › 兼容性自检的结果可以用[设备报告](https://github.com/hang3600/GAGE/issues/new?template=device-report.yml)提交。
 
 ## 贡献代码
 
@@ -37,7 +37,7 @@ python3 tools/i18n/translations.py check                  # 轻量翻译资源�
 - README 里夹在 `generated` 标记之间的段落由 `./gradlew updateReadme` 生成，不要手改；单元测试会检查它们没过期。
 - README 有几种语言：仓库根目录的英文 `README.md` 是原文，译文都在 `docs/readme/`。其中简体中文 `README.zh-CN.md` 和 `README.md` 一样带生成段落；`README.zh-Hant.md`、`README.ja.md`、`README.ko.md`、`README.es.md` 的生成段落换成一句指向英文或简体中文 README 的话。根目录的 `README.en.md` 只是一句指向 `README.md` 的话，留着让旧链接还能用。每份译文开头有 `<!-- translated-from: README.md @ <指纹> -->`，指纹是根目录 README.md 去掉生成段落后的 SHA-256 前 12 位。改了 README.md 以后，`ReadmeTranslationsTest` 会列出过期的译文并给出新指纹：照着改动更新译文，再把开头的指纹换成新的。译文还要和 README.md 的 `## ` 小节数、本地图片保持一致。欢迎母语使用者直接提 PR 改进译文。
 - 沙箱的原生程序和自带运行环境已在仓库里；重新构建见 [`tools/sandbox/README.md`](../tools/sandbox/README.md)。
-- 不需要 JDK 或 Android SDK 的翻译 key 检查与多语对照 CSV 导出见 [`tools/i18n/README.md`](../tools/i18n/README.md)。轻量检查覆盖当前全部 10 种 UI 语言（含 Arabic），但不能替代 JVM `StringResourcesTest` 对精确占位符、CLDR 复数规则和语言注册的权威检查。
+- 不需要 JDK 或 Android SDK 的翻译 key 检查与多语对照 CSV 导出见 [`tools/i18n/README.md`](../tools/i18n/README.md)。轻量检查覆盖当前全部 11 种 UI 语言（含 Arabic 和 Persian），但不能替代 JVM `StringResourcesTest` 对精确占位符、CLDR 复数规则和语言注册的权威检查。
 - 真机评测见 [`eval/README.md`](../eval/README.md)。
 
 ### CI
@@ -72,5 +72,5 @@ PR 和合入 `main` 的提交会在 GitHub Actions 上跑（[`ci.yml`](workflows
 
 - 发布在 GitHub Releases，tag 用 `vX.Y.Z`，APK 作为附件挂在这个版本上。
 - 发布包用 `perf` 构建类型打，它用项目的正式签名。每个版本挂两个 APK，版本号和签名相同：`./gradlew :app:assemblePerf` 在 `app/build/outputs/apk/perf/` 下出 `app-universal-perf.apk`（全架构）和 `app-arm64-v8a-perf.apk`（只带 arm64-v8a 原生库，更小）。**先传 `app-universal-perf.apk`**，改名为 `GAGE-vX.Y.Z.apk`；再传 `app-arm64-v8a-perf.apk`，改名为 `GAGE-vX.Y.Z-arm64.apk`。旧版 App 取附件里第一个 `.apk`；新版 App 在支持 arm64-v8a 的设备上取 `-arm64.apk`，其他设备取全架构包。全架构包的名字不要改，用电脑装的说明和旧版 App 都按这个名字找。
-- 检查更新：每次打开 App 查一次 `https://api.github.com/repos/guoge/GAGE/releases/latest`，不经别的地址。
+- 检查更新：每次打开 App 查一次 `https://api.github.com/repos/hang3600/GAGE/releases/latest`，不经别的地址。
 - 关于页点「下载更新」后由系统下载服务在后台下载 APK，可查看进度、删除下载或失败后重试，重开应用仍可继续查看。下载完成后点「安装更新」，首次按提示允许 GAGE 安装未知应用，再在系统安装页确认。安装前检查 APK 大小、发布附件提供的 SHA-256、包名、版本号和签名证书，系统安装器还会再验一次签名；自行编译、签名不同的版本不能直接覆盖成官方版，要先卸载。发布未包含 APK 时仍打开发布页。

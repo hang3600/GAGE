@@ -20,10 +20,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.gage.assistant.GageApp
 import com.gage.assistant.R
 import com.gage.assistant.about.ApkDownloadState
 import com.gage.assistant.about.ApkRejected
-import com.gage.assistant.about.ApkUpdater
 import com.gage.assistant.about.DownloadPhase
 import com.gage.assistant.about.ReleaseInfo
 import com.gage.assistant.ui.components.ButtonKind
@@ -39,7 +39,8 @@ import kotlinx.coroutines.withContext
 @Composable
 internal fun UpdateDownloadControls(release: ReleaseInfo) {
     val context = LocalContext.current
-    val updater = remember { ApkUpdater(context.applicationContext) }
+    val app = context.applicationContext as GageApp
+    val updater = app.apkUpdater
     val scope = rememberCoroutineScope()
     var state by remember(release.apkUrl) { mutableStateOf(ApkDownloadState()) }
     var busy by remember { mutableStateOf(false) }
@@ -56,6 +57,7 @@ internal fun UpdateDownloadControls(release: ReleaseInfo) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: ApkRejected) {
+                app.automaticUpdates.dismiss(release)
                 error = when (e.reason) {
                     ApkRejected.Reason.Corrupt -> R.string.about_update_bad_file
                     ApkRejected.Reason.NotNewer -> R.string.about_update_not_newer
@@ -95,7 +97,12 @@ internal fun UpdateDownloadControls(release: ReleaseInfo) {
 
     UpdateDownloadActions(state, busy, error,
         onDownload = { run { withContext(Dispatchers.IO) { updater.download(release) } } },
-        onCancel = { run { withContext(Dispatchers.IO) { updater.cancel() } } },
+        onCancel = {
+            run {
+                withContext(Dispatchers.IO) { updater.cancel() }
+                app.automaticUpdates.dismiss(release)
+            }
+        },
         onInstall = {
             if (context.packageManager.canRequestPackageInstalls()) install()
             else run {

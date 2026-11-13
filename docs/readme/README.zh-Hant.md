@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 29f25431dadf -->
+<!-- translated-from: README.md @ 94c6c86109b1 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="GAGE" width="88" />
@@ -9,12 +9,20 @@
 
 它在一塊看不見的背景螢幕上做事，你照樣滑你的手機。
 
-<a href="https://github.com/guoge/GAGE/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下載 APK" /></a>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下載 APK" /></a>
 
-<a href="https://github.com/guoge/GAGE/stargazers"><img src="https://img.shields.io/github/stars/guoge/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
-<a href="https://github.com/guoge/GAGE/releases"><img src="https://img.shields.io/github/downloads/guoge/GAGE/total?label=%E4%B8%8B%E8%BC%89&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/guoge/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/guoge/GAGE?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="version" /></a>
+<a href="https://github.com/hang3600/GAGE/stargazers"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
+<a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=%E4%B8%8B%E8%BC%89&color=2ea043" alt="downloads" /></a>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="version" /></a>
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
+
+<br/>
+
+<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily?language=Kotlin" alt="#1 Kotlin Repository of the Day" width="250" height="55" /></a>
+<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/weekly?language=Kotlin" alt="#1 Kotlin Repository of the Week" width="250" height="55" /></a>
+<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily" alt="#5 Repository of the Day" width="250" height="55" /></a>
+
+<br/>
 
 [English](../../README.md) · [简体中文](README.zh-CN.md) · 繁體中文 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
@@ -69,14 +77,14 @@
 
 ## 三步開始
 
-1. **下載安裝**：從 [Releases](https://github.com/guoge/GAGE/releases/latest) 下載 APK。
+1. **下載安裝**：從 [Releases](https://github.com/hang3600/GAGE/releases/latest) 下載 APK。
 2. **連上模型**：設定 › 模型，選一家服務商填入 API Key，或直接用帳號登入（[模型與登入](../models.md)）。
 3. **要操作手機 App 時**：照著設定裡「設定手機操作」的引導，在手機上配對一次無線偵錯（[設定指南](../setup-guide.md)）。只聊天、上網、處理檔案的話可以跳過這一步。
 
 然後說一句試試：「幫我設明天早上 9:40 和 10:00 的鬧鐘」「每天早上 8 點看看天氣，會下雨才告訴我」。
 
 > 💡 手邊有電腦？把這句話傳給電腦上的 AI 助手，它會幫你裝好：<br/>
-> `請依照 https://github.com/guoge/GAGE/blob/main/docs/install-with-agent.md 的步驟，幫我把 GAGE 安裝到透過 USB 連著的 Android 手機上。`
+> `請依照 https://github.com/hang3600/GAGE/blob/main/docs/install-with-agent.md 的步驟，幫我把 GAGE 安裝到透過 USB 連著的 Android 手機上。`
 
 ## 能做什麼
 
@@ -119,7 +127,7 @@
 | 操作手機 App | Android 12 以上；**建議 Android 14+**（背景螢幕有自己的焦點，不影響你在主螢幕打字） |
 | Linux 沙箱 | arm64 裝置 |
 
-不確定自己的手機行不行？設定 › 恢復與修復 › **相容性自我檢查**，一分鐘跑完 12 項，結果可以一鍵[回報給我們](https://github.com/guoge/GAGE/issues/new?template=device-report.yml)。
+不確定自己的手機行不行？設定 › 恢復與修復 › **相容性自我檢查**，一分鐘跑完 12 項，結果可以一鍵[回報給我們](https://github.com/hang3600/GAGE/issues/new?template=device-report.yml)。
 
 ## 隱私與安全
 
@@ -140,7 +148,7 @@
 
 **App 有繁體中文介面嗎？** 有。介面有繁體中文、簡體中文、英文、阿拉伯語、日文、韓文、西班牙文、葡萄牙文、俄文和印尼文，跟隨系統語言，也可以在 設定 › 語言 裡切換。
 
-**更新從哪裡來？** 只從本倉庫的 [Releases](https://github.com/guoge/GAGE/releases) 發布；App 裡「關於 › 檢查更新」也能直接升級。
+**更新從哪裡來？** 只從本倉庫的 [Releases](https://github.com/hang3600/GAGE/releases) 發布；App 裡「關於 › 檢查更新」也能直接升級。
 
 更多問答見[常見問題](../faq.md)。
 
@@ -151,15 +159,15 @@
 - **文件**：全部文件和閱讀順序見[文件目錄](../README.md)
 - **交流**：App 裡「關於 › 聯絡作者」掃碼加作者微信（請備註 GAGE）；不用微信的話可以加入 [X 群聊](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL)
 - **關注作者**：X [@guoge](https://x.com/guoge)
-- **回報問題**：[開 Issue](https://github.com/guoge/GAGE/issues/new/choose)，App 裡「關於 › 回報問題」可以附上診斷資訊
+- **回報問題**：[開 Issue](https://github.com/hang3600/GAGE/issues/new/choose)，App 裡「關於 › 回報問題」可以附上診斷資訊
 - **參與貢獻**：為某個 App、網站補一份使用知識（純文字，不用寫程式），或者貢獻程式碼，見[貢獻指南](../../.github/CONTRIBUTING.zh-CN.md)
 
 ## Star History
 
-<a href="https://star-history.com/#guoge/GAGE&Date">
+<a href="https://star-history.com/#hang3600/GAGE&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=guoge/GAGE&type=Date&theme=dark&v=20261104-2107" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=guoge/GAGE&type=Date&v=20261104-2107" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=hang3600/GAGE&type=Date&theme=dark&v=20261110-2017" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=hang3600/GAGE&type=Date&v=20261110-2017" width="600" />
   </picture>
 </a>
 
@@ -167,8 +175,8 @@
 
 感謝每一位參與 GAGE 的人：
 
-<a href="https://github.com/guoge/GAGE/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=guoge/GAGE&max=100&columns=12" alt="Contributors" />
+<a href="https://github.com/hang3600/GAGE/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=hang3600/GAGE&max=100&columns=12" alt="Contributors" />
 </a>
 
 ## 授權條款

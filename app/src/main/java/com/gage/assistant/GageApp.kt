@@ -46,6 +46,7 @@ import com.gage.assistant.task.TaskRecovery
 import com.gage.assistant.task.TriggerOutcomes
 import com.gage.assistant.task.TaskService
 import com.gage.assistant.task.TaskCenterState
+import com.gage.assistant.teach.TeachRuntime
 import com.gage.assistant.ui.ChatViewModel
 import com.gage.assistant.ui.TaskActions
 import kotlinx.coroutines.CoroutineScope
@@ -88,6 +89,10 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
 
     val remoteTasks by lazy { RemoteTaskHub(this) }
 
+    /** 通话功能：设置页负责开关与凭证；CallRuntime 是本地状态与实时语音的宿主，AndroidPhoneCallPort 是交给模型的工具入口。 */
+    val calls by lazy { com.gage.assistant.calls.CallRuntime(this) }
+    val callPort by lazy { com.gage.assistant.calls.AndroidPhoneCallPort(calls) }
+
     /** 微信渠道：凭证、监听和渠道适配器整个进程一份；任务仍由 TaskService 执行。 */
     val wechat by lazy {
         com.gage.assistant.wechat.WechatRuntime(this,
@@ -110,10 +115,11 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.gage.assistant.mcp.McpRuntime(this, settings,
             com.gage.assistant.settings.McpUsbSettings(settingsDir,
                 bootId = { android.provider.Settings.Global.getString(contentResolver, android.provider.Settings.Global.BOOT_COUNT) ?: "null" },
-                infoFile = { getExternalFilesDir(null)?.let { java.io.File(it, com.gage.core.mcp.McpUsb.INFO_FILE) } }),
+                infoFile = { getExternalFilesDir(null)?.let { java.io.File(it, com.gage.core.mcp.McpUsb.INFO_FILE) } },
+                migrateTaskOwner = remoteTasks::migrateUsbOwner),
             remoteTasks, deviceAccess,
             com.gage.assistant.settings.RelaySettings(settingsDir, com.gage.assistant.settings.KeystoreKeyCipher("gage-remote-relay")),
-            history)
+            history, callPort)
     }
     val childRuns by lazy { FileChildRunStore(java.io.File(filesDir, "children-v3.json")) }
 
@@ -156,7 +162,9 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     val usage: UsageLedger by lazy { UsageLedger(java.io.File(filesDir, "usage-v1.json")) }
 
     /** 模型配置与 Key;建出的模型都套上计量,记到 [usage]。 */
-    override val providers: ProviderStore by lazy { ProviderStore.create(this, usage, "GAGE/${BuildConfig.VERSION_NAME}") }
+    override val providers: ProviderStore by lazy {
+        ProviderStore.create(this, usage, "GAGE/${BuildConfig.VERSION_NAME}", usage::providerTokensToday)
+    }
 
     /** 语音转文字的选择:整个进程一份,设置页改了输入框立刻看得到(两份实例互相看不到对方的 set)。 */
     val speech: com.gage.assistant.voice.SpeechSettings by lazy { com.gage.assistant.voice.SpeechSettings.get(this) }
@@ -195,11 +203,13 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             TaskService.ensureChannels(app)
             TaskService.notifyDelivery(app, delivery, TaskService.nextResultId())
         }
+        val labels = com.gage.assistant.ui.ToolLabels(com.gage.core.assembly.knownTools())
         RunRecovery(runStore, outbox, { id -> if (id == LocalChannel.ID) local else wechat.channelFor(id) }, object : TriggerOutcomes {
             override fun interrupted(key: String, reason: String) = TriggerRuntime.interrupted(app, key, reason)
             override fun delivered(key: String) = TriggerRuntime.delivered(app, key)
             override fun actionFailed(key: String, reason: String) = TriggerRuntime.actionFailed(app, key, reason)
-        }, conversations, scope)
+        }, conversations, scope, records = com.gage.assistant.record.RunStore(app).reader(), label = labels::label,
+            appLabel = { com.gage.assistant.confirm.ConfirmationNotifier.appLabel(app, it) })
     }
 
     /** 站点登记表(登录过的网站等):设置页和标签池共用。 */
@@ -219,6 +229,11 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
 
     /** 最近一次系统分享尚未发送的草稿和它的私有图片副本。 */
     val sharedDrafts: SharedDraftStore by lazy { SharedDraftStore(java.io.File(filesDir, "shared-drafts")) }
+
+    /** 用户自己打开的终端(按对话):只从界面进,不交给任何任务,也不写运行记录。 */
+    val terminals: com.gage.assistant.terminal.TerminalHub by lazy {
+        com.gage.assistant.terminal.TerminalHub(this, conversations)
+    }
 
     /** 删对话(侧栏长按):停掉它的当前任务并删工作区,保留定时任务。 */
     val conversationDeleter: ConversationDeleter by lazy {
@@ -247,14 +262,25 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.gage.assistant.settings.AppAccessStore(java.io.File(filesDir, "app-access.json"))
     }
 
+    /** 首页推荐任务。文件还不存在时,由界面用当前语言的内置示例初始化一次。 */
+    val recommendedTasks: com.gage.assistant.settings.RecommendedTaskStore by lazy {
+        com.gage.assistant.settings.RecommendedTaskStore(java.io.File(filesDir, com.gage.assistant.settings.RecommendedTaskStore.FILE))
+    }
+
     /** 全局的询问 / 自主和各任务自己的那一份;开发者选项里的「自主模式」经它改。 */
     val approvalControl: ApprovalControl by lazy { ApprovalControl(approvals) }
 
     /** 各 Run 的队列与展示状态跟 App 进程走，Service 重建时继续使用同一份。 */
     val taskState = TaskCenterState()
 
+    /** 长期个人主会话与其独立任务，由进程持有。 */
+    val personal by lazy { com.gage.assistant.personal.PersonalRuntime(this) }
+
     /** GAGE 自己的界面此刻看不看得见。 */
     val foreground = AppForeground()
+
+    /** 自身操作的进程内 UI 请求(开 GAGE 的页/文件);任务服务发,MainActivity 处理。 */
+    val selfUi = com.gage.assistant.self.SelfUi()
 
     /** 检查更新:查到的新版本跟进程走,侧栏、设置首页、关于页的红点看同一份。 */
     val updates: com.gage.assistant.about.UpdateChecker by lazy {
@@ -262,8 +288,16 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             deviceAbis = android.os.Build.SUPPORTED_ABIS.toList())
     }
 
+    internal val apkUpdater by lazy { com.gage.assistant.about.ApkUpdater(this) }
+    internal val automaticUpdates by lazy { com.gage.assistant.about.AutomaticUpdates(this, apkUpdater) }
+
     /** 浮在别的 App 上的悬浮胶囊。 */
     val capsule: CapsuleController by lazy { CapsuleController(this, taskState, foreground, resources.takeoverQueue) }
+
+    /** 人工示范。onCreate 里建好；在那之前的无障碍事件不采集。 */
+    lateinit var teach: TeachRuntime
+        private set
+    val teachReady: Boolean get() = ::teach.isInitialized
 
     /** 对话页的状态跟进程走:界面关了再打开,正在跑的任务的步骤还在。 */
     val chat: ChatViewModel by lazy {
@@ -350,6 +384,10 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                     androidx.core.content.FileProvider.getUriForFile(app, com.gage.assistant.chat.AttachFilesProvider.authority(app.packageName), file).toString()
                 }.orEmpty()
             },
+            teaching = { teach.blocksTasks() },
+            onTeachingBlocked = {
+                android.widget.Toast.makeText(app, tr(R.string.teach_blocked_task), android.widget.Toast.LENGTH_LONG).show()
+            },
         )
     }
 
@@ -360,6 +398,8 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         // 界面以外的文字(通知、服务、悬浮胶囊)按 App 语言取
         AppLanguage.applyDefaultLocale(this)
         UiText.source = ResourceTexts { AppLanguage.resources(this) }
+        teach = TeachRuntime(this, taskState)
+        teach.recover()
         registerActivityLifecycleCallbacks(foreground)
         val flags = FeatureFlags.get(this)
         // 用户点了「完全退出」:进程可能被无障碍服务重新拉起。胶囊照样接线(开关按退出算关着,见 CapsuleController),
@@ -395,7 +435,7 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         // 上次进程留下的网页上传副本
         scope.launch { runCatching { WebFiles.clearStale(this@GageApp, SandboxDirs(this@GageApp).gate) } }
         // 更新已经装上后,关于页下好的安装包
-        scope.launch(Dispatchers.IO) { runCatching { com.gage.assistant.about.ApkUpdater(this@GageApp).dropInstalled() } }
+        scope.launch(Dispatchers.IO) { runCatching { apkUpdater.dropInstalled() } }
         // 运行环境没准备好(首次启动、GAGE 升级后)就在后台准备,不联网、对用户不可见
         if (!quit) RuntimePreparer.ensure(this)
         // 沙箱就绪(启动时已就绪,或刚装好)就把技能目录核对一次:App 更新带来的脚本马上能用

@@ -9,7 +9,7 @@
 ```sh
 cd tools/relay
 cp .env.example .env
-# 编辑 .env，设置 MIKA_DOMAIN，仅填写自己的域名，不带协议或路径
+# 编辑 .env，设置 GAGE_DOMAIN，仅填写自己的域名，不带协议或路径
 docker compose build
 docker build --target caddy-check .
 docker compose run --rm relay -init-owner-key -owner-key-file /data/owner-key

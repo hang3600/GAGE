@@ -9,6 +9,7 @@ import com.gage.assistant.chat.SharedFile
 import com.gage.core.agent.FailKind
 import com.gage.core.agent.TaskState
 import com.gage.core.remote.RemoteSteer
+import com.gage.core.remote.RemoteOwnership
 import com.gage.core.remote.RemoteTask
 import com.gage.core.remote.RemoteTaskError
 import com.gage.core.remote.RemoteTaskPage
@@ -72,6 +73,11 @@ internal class RemoteTaskReceipts(
     private fun claimLegacy(owner: String?) {
         if (owner != null) writableDatabase.update("receipts", ContentValues().apply { put("owner", owner) },
             "owner IS NULL", null)
+    }
+
+    fun migrateUsbOwner(previousOwner: String) {
+        writableDatabase.update("receipts", ContentValues().apply { put("owner", RemoteOwnership.USB) },
+            "owner=?", arrayOf(previousOwner))
     }
 
     fun find(id: String, goal: String? = null, requestedChat: String? = null, fileRequest: String? = null,

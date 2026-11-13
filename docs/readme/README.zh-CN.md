@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 29f25431dadf -->
+<!-- translated-from: README.md @ 94c6c86109b1 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="GAGE" width="88" />
@@ -9,12 +9,20 @@
 
 它在一块看不见的后台屏上干活，你照样刷你的手机。
 
-<a href="https://github.com/guoge/GAGE/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-%E5%AE%89%E5%8D%93%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下载 APK" /></a>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-%E5%AE%89%E5%8D%93%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下载 APK" /></a>
 
-<a href="https://github.com/guoge/GAGE/stargazers"><img src="https://img.shields.io/github/stars/guoge/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
-<a href="https://github.com/guoge/GAGE/releases"><img src="https://img.shields.io/github/downloads/guoge/GAGE/total?label=%E4%B8%8B%E8%BD%BD&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/guoge/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/guoge/GAGE?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="version" /></a>
+<a href="https://github.com/hang3600/GAGE/stargazers"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
+<a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=%E4%B8%8B%E8%BD%BD&color=2ea043" alt="downloads" /></a>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="version" /></a>
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
+
+<br/>
+
+<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily?language=Kotlin" alt="#1 Kotlin Repository of the Day" width="250" height="55" /></a>
+<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/weekly?language=Kotlin" alt="#1 Kotlin Repository of the Week" width="250" height="55" /></a>
+<a href="https://trendshift.io/repositories/326940#achievements"><img src="https://trendshift.io/api/badge/trendshift/repositories/326940/daily" alt="#5 Repository of the Day" width="250" height="55" /></a>
+
+<br/>
 
 [English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
@@ -67,14 +75,14 @@
 
 ## 三步开始
 
-1. **下载安装**：从 [Releases](https://github.com/guoge/GAGE/releases/latest) 下载 APK。
+1. **下载安装**：从 [Releases](https://github.com/hang3600/GAGE/releases/latest) 下载 APK。
 2. **连上模型**：设置 › 模型，选一家服务商填 API Key，或者直接用账号登录（[模型与登录](../models.md)）。
 3. **要操作手机 App 时**：按设置里「设置手机操作」的向导，在手机上配对一次无线调试（[设置指南](../setup-guide.md)）。只聊天、上网、处理文件可以跳过这一步。
 
 然后说一句试试：「帮我订明天早上 9:40 和 10:00 的闹钟」「每天早上 8 点看看天气，下雨才告诉我」。
 
 > 💡 手边有电脑？把这句话发给电脑上的 AI 助手，它会帮你装好：<br/>
-> `请按 https://github.com/guoge/GAGE/blob/main/docs/install-with-agent.md 的步骤，帮我把 GAGE 安装到通过 USB 连着的安卓手机上。`
+> `请按 https://github.com/hang3600/GAGE/blob/main/docs/install-with-agent.md 的步骤，帮我把 GAGE 安装到通过 USB 连着的安卓手机上。`
 
 ## 能做什么
 
@@ -100,8 +108,8 @@
 <!-- 这一段由 ./gradlew updateReadme 生成，不要手改 -->
 | 类别 | 内置 |
 |---|---|
-| **App** | Android 设置、百家号、哔哩哔哩、BOSS直聘、Chrome、得到、抖音、飞书、Gmail、即刻、快手、领英、QQ邮箱、Telegram、今日头条、Uber、Uber Eats、微信、微博、WhatsApp、X、闲鱼、小红书、知乎 |
-| **网站** | Amazon、哔哩哔哩、Google Calendar、豆瓣、抖音、Instagram、Gmail、Google Maps、Telegram、百度贴吧、微博、搜狗微信、WhatsApp、小红书、小宇宙、YouTube、知乎、BOSS直聘 |
+| **App** | 支付宝、Android 设置、百家号、哔哩哔哩、BOSS直聘、Chrome、得到、抖音、飞书、Gmail、京东、即刻、快手、领英、美团、拼多多、QQ邮箱、淘宝、Telegram、今日头条、Uber、Uber Eats、微信、微博、WhatsApp、X、闲鱼、小红书、知乎 |
+| **网站** | Amazon、哔哩哔哩、Google Calendar、豆瓣、抖音、GitHub、Instagram、Gmail、Google Maps、Telegram、百度贴吧、微博、搜狗微信、WhatsApp、小红书、小宇宙、YouTube、知乎、BOSS直聘 |
 | **通用做法**（技能） | 改 GAGE 自己的设置、把内容整理成文字、处理 PDF 文档、查清一件事、消息与邮件、写技能 |
 <!-- generated:knowledge:end -->
 
@@ -127,7 +135,7 @@
 | 操作手机 App | 安卓 12 及以上；**推荐安卓 14+**（后台屏有自己的焦点，不影响你在主屏打字） |
 | Linux 沙箱 | arm64 设备 |
 
-不确定自己的手机行不行？设置 › 恢复与修复 › **兼容性自检**，一分钟跑完 12 项，结果可以一键[反馈给我们](https://github.com/guoge/GAGE/issues/new?template=device-report.yml)。
+不确定自己的手机行不行？设置 › 恢复与修复 › **兼容性自检**，一分钟跑完 12 项，结果可以一键[反馈给我们](https://github.com/hang3600/GAGE/issues/new?template=device-report.yml)。
 
 ## 隐私与安全
 
@@ -146,7 +154,7 @@
 
 **能用自己电脑上跑的模型吗？** 可以，服务商选「自定义」，填局域网地址即可。
 
-**更新从哪来？** 只从本仓库的 [Releases](https://github.com/guoge/GAGE/releases) 发布；App 里「关于 › 检查更新」也能直接升级。
+**更新从哪来？** 只从本仓库的 [Releases](https://github.com/hang3600/GAGE/releases) 发布；App 里「关于 › 检查更新」也能直接升级。
 
 更多问答见[常见问题](../faq.md)。
 
@@ -157,15 +165,15 @@
 - **文档**：全部文档和阅读顺序见[文档目录](../README.md)
 - **交流**：App 里「关于 › 联系作者」扫码加作者微信（请备注 GAGE）；不用微信可以加入 [X 群聊](https://x.com/i/chat/group_join/g2116926829198246025/48B52j5svL)
 - **关注作者**：X [@guoge](https://x.com/guoge)
-- **反馈问题**：[提 Issue](https://github.com/guoge/GAGE/issues/new/choose)，App 里「关于 › 反馈问题」可以附上诊断信息
+- **反馈问题**：[提 Issue](https://github.com/hang3600/GAGE/issues/new/choose)，App 里「关于 › 反馈问题」可以附上诊断信息
 - **参与贡献**：给某个 App、网站补一份使用知识（纯文本，不用写代码），或者贡献代码，见[贡献指南](../../.github/CONTRIBUTING.zh-CN.md)
 
 ## Star History
 
-<a href="https://star-history.com/#guoge/GAGE&Date">
+<a href="https://star-history.com/#hang3600/GAGE&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=guoge/GAGE&type=Date&theme=dark&v=20261104-2107" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=guoge/GAGE&type=Date&v=20261104-2107" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=hang3600/GAGE&type=Date&theme=dark&v=20261110-2017" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=hang3600/GAGE&type=Date&v=20261110-2017" width="600" />
   </picture>
 </a>
 
@@ -173,8 +181,8 @@
 
 感谢每一位参与 GAGE 的人：
 
-<a href="https://github.com/guoge/GAGE/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=guoge/GAGE&max=100&columns=12" alt="Contributors" />
+<a href="https://github.com/hang3600/GAGE/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=hang3600/GAGE&max=100&columns=12" alt="Contributors" />
 </a>
 
 ## 许可证

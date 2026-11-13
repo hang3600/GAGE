@@ -7,10 +7,13 @@ import android.net.Network
 import android.util.Log
 import com.gage.assistant.BuildConfig
 import com.gage.assistant.GageApp
+import com.gage.assistant.R
+import com.gage.assistant.i18n.tr
 import com.gage.core.action.ConfirmChoice
 import com.gage.core.net.NetProxy
 import com.gage.core.run.ChannelGateway
 import com.gage.core.run.ChannelPeer
+import com.gage.core.run.Delivery
 import com.gage.core.run.MemoryOwnerIdentity
 import com.gage.core.run.RunId
 import com.gage.core.wechat.WechatAccount
@@ -44,7 +47,7 @@ sealed interface WechatConnectionState {
     data class Failed(val message: String) : WechatConnectionState
 }
 
-/** 单账号、私聊文本的微信运行时。监听存活由独立前台服务负责，任务仍只进 TaskService。 */
+/** 单账号、私聊文字和图片的微信运行时。监听存活由独立前台服务负责，任务仍只进 TaskService。 */
 class WechatRuntime(
     private val context: Context,
     val store: WechatStore,
@@ -75,13 +78,21 @@ class WechatRuntime(
         })
 
     val channel = WechatChannel(store, api,
-        activeAsk = { threadId -> app.taskState.run(threadId)?.activeAsk })
+        activeAsk = { threadId -> app.taskState.run(threadId)?.activeAsk },
+        imageFiles = androidWechatImages(context, api),
+        imageFailureText = { tr(R.string.wechat_image_receive_failed) },
+        reportImageFailure = ::reportImageFailure)
+
+    private suspend fun reportImageFailure(peer: ChannelPeer, notice: Delivery.Notice) {
+        app.outbox.deliver(channel, peer, notice)
+    }
     private var registration: AutoCloseable? = null
     private var monitor: Job? = null
     private val network = WechatNetwork(context) { restartMonitor() }
     private val _state = MutableStateFlow<WechatConnectionState>(
         if (store.account() == null) WechatConnectionState.NeedsBinding else WechatConnectionState.Off)
     val state: StateFlow<WechatConnectionState> = _state.asStateFlow()
+    val allowUnlock: StateFlow<Boolean> = store.allowUnlock
 
     fun channelFor(id: String) = channel.takeIf { id == WechatChannel.ID }
     fun acknowledge(messageId: String) = store.acknowledge(messageId)
@@ -129,6 +140,8 @@ class WechatRuntime(
             stop()
         }
     }
+
+    fun setUnlockAllowed(allowed: Boolean) = store.setUnlockAllowed(allowed)
 
     suspend fun startLogin(): WechatQrStart = withContext(Dispatchers.IO) { api.startLogin() }
 

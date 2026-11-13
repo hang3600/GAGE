@@ -14,7 +14,7 @@ dependencies = []
 gage = "gage_cli:main"
 
 [tool.setuptools]
-py-modules = ["gage_cli"]
+py-modules = ["gage_cli", "gage_notifications"]
 packages = ["gage_desk"]
 package-dir = {"" = "scripts"}
 

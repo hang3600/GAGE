@@ -82,6 +82,7 @@ internal fun ConversationMenu(
     progress: () -> Float,
     onPin: () -> Unit,
     onRename: () -> Unit,
+    onTerminal: () -> Unit,
     onDelete: () -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -91,6 +92,7 @@ internal fun ConversationMenu(
         entries = listOf(
             MenuEntry(stringResource(if (item.pinned) R.string.unpin else R.string.pin), GageIcons.Pin, "drawer-menu-pin", onClick = onPin),
             MenuEntry(stringResource(R.string.drawer_rename), GageIcons.Edit, "drawer-menu-rename", onClick = onRename),
+            MenuEntry(stringResource(R.string.terminal_open), GageIcons.Terminal, "drawer-menu-terminal", onClick = onTerminal),
             MenuEntry(stringResource(R.string.confirm_delete), GageIcons.Trash, "drawer-menu-delete", c.bad, onDelete),
         ),
         onDismiss = onDismiss,

@@ -2,6 +2,8 @@ package com.gage.core.tool
 
 import com.gage.core.gate.gateTargetOf
 import com.gage.core.risk.GateTarget
+import com.gage.core.calls.PhoneCallPort
+import com.gage.core.calls.PhoneCallTask
 import com.gage.core.model.Part
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
@@ -44,11 +46,20 @@ class ToolRiskTest {
 
     @Test fun readCallsRefuseWhatTheOldListsRefused() = runTest {
         val refused = oldWriting + oldSandbox + WEB_SCRIPT_TOOL +
-            setOf("phone_find", "phone_collect", "phone_dialog", "phone_run", "phone_system_command", "schedule_task", "spawn_agent", "settings_set", "root_run_command", "web_search")
+            setOf("phone_find", "phone_collect", "phone_dialog", "phone_run", "phone_system_command", "phone_calendar_bulk_insert", "schedule_task", "spawn_agent", "settings_set", "root_run_command", "web_search",
+                "gage_open_screen", "gage_open_file", "gage_notify", "gage_copy",
+                "gage_open_in_browser", "gage_search_in_browser", "gage_login_site", "gage_confirm_login", "gage_favorites",
+                "phone_call_state", "phone_call_dial", "phone_call_answer", "phone_call_hangup", "phone_call_takeover")
         assertEquals(refused, allTools().filter { !it.readOnly }.map { it.name }.toSet())
-        // root 命令只在给了端口时登记:给一个,所有工具都在
+        // root 命令、通话工具都只在给了端口时登记:各给一个,所有工具都在
         val d = toolDispatcher(FakeScreen(), root = object : com.gage.core.cap.root.RootPort {
             override suspend fun run(command: String, timeoutMs: Long) = com.gage.core.cap.root.RootRun.Unavailable
+        }, phoneCalls = object : PhoneCallPort {
+            override suspend fun state() = JsonObject(emptyMap())
+            override suspend fun dial(number: String, simId: String?, task: PhoneCallTask?) = JsonObject(emptyMap())
+            override suspend fun answer(callId: String) = JsonObject(emptyMap())
+            override suspend fun hangup(callId: String) = JsonObject(emptyMap())
+            override suspend fun takeover() = JsonObject(emptyMap())
         })
         for (name in names) {
             val r = d.executeRead(Part.ToolCall("c", name, "{}")).content
@@ -58,7 +69,8 @@ class ToolRiskTest {
 
     @Test fun externalToolsDeclareHowTheirTargetIsJudged() {
         for (t in allTools()) assertEquals(t.name, t.risk == Risk.External, t.gateTarget != null || t.approvalRisk != null)
-        assertEquals(both("tap", "type_text", "press_key", "swipe", "scroll") + setOf("web_interact", "web_upload", "schedule_task"),
+        assertEquals(both("tap", "type_text", "press_key", "swipe", "scroll") + setOf("web_interact", "web_upload", "schedule_task",
+            "gage_open_in_browser", "gage_search_in_browser", "gage_login_site"),
             allTools().filter { it.risk == Risk.External }.map { it.name }.toSet())
     }
 

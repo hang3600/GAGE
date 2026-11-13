@@ -7,6 +7,7 @@
     <string name="tool_set_timer">Set timer</string>
     <string name="tool_show_alarms">Show alarms</string>
     <string name="tool_add_calendar_event">Add calendar event</string>
+    <string name="tool_calendar_bulk_insert">Add calendar events in bulk</string>
     <string name="tool_set_wheel">Turn picker wheel</string>
     <string name="tool_scroll_find">Scroll to find</string>
     <string name="tool_wait_condition">Wait for screen condition</string>
@@ -61,4 +62,16 @@
     <string name="tool_tap">Tap</string>
     <string name="tool_type">Type text</string>
     <string name="tool_clear">Clear field</string>
+    <string name="tool_gage_status">Look at GAGE’s state</string>
+    <string name="tool_gage_open_screen">Open a GAGE page</string>
+    <string name="tool_gage_open_file">Open a file</string>
+    <string name="tool_gage_notify">Send a notification</string>
+    <string name="tool_gage_copy">Copy text</string>
+    <string name="tool_gage_open_in_browser">Open in your browser</string>
+    <string name="tool_gage_search_in_browser">Search in your browser</string>
+    <string name="tool_gage_sites">Check site sign-ins</string>
+    <string name="tool_gage_user_page">Check the page you’re viewing</string>
+    <string name="tool_gage_login_site">Sign in to a site</string>
+    <string name="tool_gage_confirm_login">Confirm sign-in</string>
+    <string name="tool_gage_favorites">Frequently used sites</string>
 </resources>

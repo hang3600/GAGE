@@ -9,10 +9,12 @@ import com.gage.core.agent.FailKind
 import com.gage.core.agent.TaskState
 import com.gage.core.mcp.McpTaskTools
 import com.gage.core.remote.RemoteSteer
+import com.gage.core.remote.RemoteOwnership
 import com.gage.core.remote.RemoteTask
 import com.gage.core.remote.RemoteTaskError
 import com.gage.core.remote.RemoteTaskService
 import com.gage.assistant.mcp.McpServerState
+import com.gage.assistant.settings.McpUsbSettings
 import com.gage.assistant.ui.MainActivity
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.buildJsonObject
@@ -31,6 +33,29 @@ import java.util.concurrent.Executors
 class RemoteTaskRecoveryDeviceTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
     private val app get() = ApplicationProvider.getApplicationContext<GageApp>()
+
+    @Test fun rebootMigratesReceiptsOwnedByThePreviouslySavedUsbToken() {
+        val name = "receipts-usb-" + UUID.randomUUID()
+        val settings = File(app.cacheDir, name)
+        val previousOwner = RemoteOwnership.of(McpUsbSettings(settings, { "1" }, { null }).enable())
+        val networkOwner = RemoteOwnership.of("network-token")
+        val now = System.currentTimeMillis()
+        try {
+            RemoteTaskReceipts(app, name).use { store ->
+                store.insert(RemoteTask("usb-task", "mcp-usb", "usb", now, null, owner = previousOwner), true)
+                store.insert(RemoteTask("network-task", "mcp-network", "network", now, null, owner = networkOwner), true)
+                val restarted = McpUsbSettings(settings, { "2" }, { null }, migrateTaskOwner = store::migrateUsbOwner)
+                assertNull(restarted.token())
+                assertNotNull(store.find("usb-task", owner = RemoteOwnership.USB))
+                assertNull(store.find("usb-task", owner = networkOwner))
+                assertNotNull(store.find("network-task", owner = networkOwner))
+            }
+        } finally {
+            app.deleteDatabase(name)
+            File(settings, "mcp-usb.json").delete()
+            settings.delete()
+        }
+    }
 
     @Test fun versionOneReceiptsUpgradeWithoutLosingResultsOrSingleUseFileRequests() {
         val name = "receipts-migration-" + UUID.randomUUID()

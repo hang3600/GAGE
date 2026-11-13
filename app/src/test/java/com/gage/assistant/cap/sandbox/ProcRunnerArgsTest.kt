@@ -38,14 +38,44 @@ class ProcRunnerArgsTest {
         assertTrue(root.hasPair("--net", "on"))
     }
 
+    @Test fun shellArgvUsesPtyAndNoTimeout() {
+        val argv = ProcRunner.argv(
+            dirs, ws, "", 0, network = false, standIns = emptyList(), command = listOf("/bin/sh"),
+            devices = emptyList(), pty = true, ptyCols = 100, ptyRows = 30,
+        )
+        assertTrue(argv.contains("--pty"))
+        assertTrue(argv.hasPair("--pty-cols", "100"))
+        assertTrue(argv.hasPair("--pty-rows", "30"))
+        assertFalse("terminal sessions have no time limit", argv.contains("--timeout"))
+        assertTrue(argv.hasPair("--net", "off"))
+        assertEquals("/bin/sh", argv.last())
+    }
+
+    @Test fun shellArgvPassesSizeFile() {
+        val size = File(java.io.File("/tmp").path, "pty.size")
+        val argv = ProcRunner.argv(
+            dirs, ws, "", 0, network = true, standIns = emptyList(), command = listOf("/bin/sh"),
+            devices = emptyList(), pty = true, ptySizePath = size,
+        )
+        assertTrue(argv.hasPair("--pty-size", size.path))
+        assertTrue(argv.contains("--pty"))
+    }
+
+    @Test fun shellEnvHasTerminalSettings() {
+        val env = ProcRunner.env(dirs, null, null, "conv1", pty = true)
+        assertEquals("xterm-256color", env["TERM"])
+        assertEquals("/dev/null", env["HISTFILE"])
+        assertTrue(env.keys.none { it == "GAGE_BRIDGE" || it == "GAGE_TOKEN" })
+    }
+
     @Test fun envIsMinimal() {
         val env = ProcRunner.env(dirs, null, null, "conv1")
-        assertEquals(setOf("PROOT_LOADER", "PROOT_TMP_DIR", "HOME", "PATH", "LANG", "TMPDIR", "TZ", "MIKA_CONVERSATION"), env.keys)
+        assertEquals(setOf("PROOT_LOADER", "PROOT_TMP_DIR", "HOME", "PATH", "LANG", "TMPDIR", "TZ", "GAGE_CONVERSATION"), env.keys)
         assertEquals("/data/app/lib/arm64/libproot_loader.so", env["PROOT_LOADER"])
         assertEquals("/data/m/cache/proot-tmp", env["PROOT_TMP_DIR"])
         assertTrue(env.keys.none { it == "LD_PRELOAD" || it.startsWith("ANDROID_") })
         val bridged = ProcRunner.env(dirs, "gage-bridge-x", "tok", "conv1")
-        assertEquals("gage-bridge-x", bridged["MIKA_BRIDGE"]); assertEquals("tok", bridged["MIKA_TOKEN"])
+        assertEquals("gage-bridge-x", bridged["GAGE_BRIDGE"]); assertEquals("tok", bridged["GAGE_TOKEN"])
     }
 
     /** 代理只在给了时出现:大小写两套变量都给(有的工具只认大写),本机地址照旧直连。 */

@@ -74,7 +74,7 @@ class BridgeDeviceTest {
     }
 
     @Test fun sessionClosedAfterCommand() {
-        val name = sh("echo \$MIKA_BRIDGE").output.trim()
+        val name = sh("echo \$GAGE_BRIDGE").output.trim()
         assertTrue(name, name.startsWith("gage-bridge-"))
         val refused = try {
             LocalSocket().use { it.connect(LocalSocketAddress(name)) }
@@ -86,7 +86,7 @@ class BridgeDeviceTest {
     }
 
     @Test fun wrongTokenIsRejected() {
-        val r = sh("MIKA_TOKEN=forged gage info")
+        val r = sh("GAGE_TOKEN=forged gage info")
         assertEquals(r.output, 1, r.exitCode)
         assertTrue(r.output, r.output.contains("bad_token"))
     }

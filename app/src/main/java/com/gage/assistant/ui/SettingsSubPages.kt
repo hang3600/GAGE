@@ -51,6 +51,7 @@ import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
 import com.gage.core.cap.phone.OperatingPace
+import com.gage.core.usage.TokenBudgetLimits
 import kotlin.math.roundToInt
 
 // ---------- 手机操作 ----------
@@ -195,10 +196,16 @@ fun DuringWorkScreen(
     autonomous: Boolean = false, onAutonomous: (Boolean) -> Unit = {},
     operatingPace: OperatingPace = OperatingPace.DEFAULT, onOperatingPace: (OperatingPace) -> Unit = {},
     selfConfig: Boolean = false, onSelfConfig: (Boolean) -> Unit = {},
+    selfOperate: Boolean = false, onSelfOperate: (Boolean) -> Unit = {},
+    pipOperate: Boolean = false, onPipOperate: (Boolean) -> Unit = {},
+    externalSchedule: Boolean = false, onExternalSchedule: (Boolean) -> Unit = {},
     stepLimit: Int? = null, onStepLimit: (Int?) -> Unit = {},
+    tokenBudget: Long? = null, onTokenBudget: (Long?) -> Unit = {},
 ) {
     var editingLimit by remember { mutableStateOf(false) }
     var customLimit by remember { mutableStateOf("") }
+    var editingTokenBudget by remember { mutableStateOf(false) }
+    var customTokenBudget by remember { mutableStateOf("") }
     PageScaffold(stringResource(R.string.settings_during_work), onBack) {
         GroupLabel(AutonomyCopy.GROUP)
         GroupCard {
@@ -220,6 +227,14 @@ fun DuringWorkScreen(
                 // 当前是自己填的数时,输入框里带着它
                 onClick = { customLimit = stepLimit?.takeIf { it !in STEP_LIMIT_PRESETS }?.toString().orEmpty(); editingLimit = true },
             )
+            ListRow(
+                GageIcons.Clock, stringResource(R.string.settings_task_token_budget),
+                tokenBudget?.let(::tokenBudgetNumber) ?: stringResource(R.string.settings_token_budget_unlimited),
+                onClick = {
+                    customTokenBudget = tokenBudget?.takeIf { it !in TokenBudgetLimits.PRESETS }?.toString().orEmpty()
+                    editingTokenBudget = true
+                },
+            )
             parallel?.let { ParallelRow(it, onParallelMax) }
         }
         if (editingLimit) StepLimitDialog(
@@ -228,6 +243,15 @@ fun DuringWorkScreen(
             onCustom = { customLimit = it.filter(Char::isDigit).take(3) },
             onPick = { onStepLimit(it); editingLimit = false },
             onDismiss = { editingLimit = false },
+        )
+        if (editingTokenBudget) TokenBudgetDialog(
+            title = stringResource(R.string.settings_task_token_budget),
+            description = stringResource(R.string.settings_task_token_budget_sub),
+            current = tokenBudget,
+            custom = customTokenBudget,
+            onCustom = { customTokenBudget = it.filter(Char::isDigit).take(9) },
+            onPick = { onTokenBudget(it); editingTokenBudget = false },
+            onDismiss = { editingTokenBudget = false },
         )
         // 允许 GAGE 改自己的设置:默认关,打开后任务里才有 settings_list、settings_set
         GroupCard {
@@ -238,6 +262,39 @@ fun DuringWorkScreen(
                 onClick = { onSelfConfig(!selfConfig) },
             ) {
                 GageSwitch(selfConfig, onSelfConfig, Modifier.testTag("work-self-config"))
+            }
+        }
+        // 允许 GAGE 操作自己的界面:默认关;打开后任务里才有 gage_open_screen/open_file/notify/copy
+        GroupCard {
+            ListRow(
+                GageIcons.Screens, stringResource(R.string.settings_self_operate),
+                stringResource(R.string.settings_self_operate_sub),
+                first = true,
+                onClick = { onSelfOperate(!selfOperate) },
+            ) {
+                GageSwitch(selfOperate, onSelfOperate, Modifier.testTag("work-self-operate"))
+            }
+        }
+        // 允许你在对话里的小窗直接操作虚拟屏(点/滑/返回);默认关,开着时展开小窗就能直接点
+        GroupCard {
+            ListRow(
+                GageIcons.Back, stringResource(R.string.settings_pip_operate),
+                stringResource(R.string.settings_pip_operate_sub),
+                first = true,
+                onClick = { onPipOperate(!pipOperate) },
+            ) {
+                GageSwitch(pipOperate, onPipOperate, Modifier.testTag("work-pip-operate"))
+            }
+        }
+        // 允许外部脚本经广播建定时任务;默认关,开着时仍受每分钟限流并标记来源
+        GroupCard {
+            ListRow(
+                GageIcons.Code, stringResource(R.string.settings_external_schedule),
+                stringResource(R.string.settings_external_schedule_sub),
+                first = true,
+                onClick = { onExternalSchedule(!externalSchedule) },
+            ) {
+                GageSwitch(externalSchedule, onExternalSchedule, Modifier.testTag("work-external-schedule"))
             }
         }
         GroupLabel(stringResource(R.string.settings_pace))
@@ -445,6 +502,7 @@ fun languageLabel(l: AppLanguage): String = stringResource(
         AppLanguage.SimplifiedChinese -> R.string.language_simplified_chinese
         AppLanguage.TraditionalChinese -> R.string.language_traditional_chinese
         AppLanguage.Arabic -> R.string.language_arabic
+        AppLanguage.Persian -> R.string.language_persian
         AppLanguage.English -> R.string.language_english
         AppLanguage.Japanese -> R.string.language_japanese
         AppLanguage.Korean -> R.string.language_korean

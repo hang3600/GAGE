@@ -11,6 +11,8 @@ object GageLinks {
     const val README = "$REPO#readme"
     const val RELEASES = "$REPO/releases"
     const val NEW_ISSUE = "$REPO/issues/new"
+    const val X = "https://x.com/guoge"
+    const val X_HANDLE = "@guoge"
     /** 检查更新只问 GitHub 发布页(不登录,每小时有次数限制)。 */
     const val LATEST_RELEASE_API = "https://api.github.com/repos/hang3600/GAGE/releases/latest"
 

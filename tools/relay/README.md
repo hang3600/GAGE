@@ -8,7 +8,7 @@ Requirements: Docker Compose, a domain pointing to the server, and inbound TCP 8
 
 ```sh
 cp .env.example .env
-# Edit .env: set MIKA_DOMAIN to your domain, without a scheme or path.
+# Edit .env: set GAGE_DOMAIN to your domain, without a scheme or path.
 docker compose build
 docker build --target caddy-check .
 docker compose run --rm relay -init-owner-key -owner-key-file /data/owner-key
@@ -29,7 +29,7 @@ If Nginx already owns ports 80/443, use the standalone [compose.nginx.yaml](comp
 
 ```sh
 cp .env.example .env
-# Set MIKA_DOMAIN, then edit nginx.conf.example: domain and certificate paths.
+# Set GAGE_DOMAIN, then edit nginx.conf.example: domain and certificate paths.
 docker compose -p gage-relay -f compose.nginx.yaml build
 docker compose -p gage-relay -f compose.nginx.yaml run --rm relay -init-owner-key -owner-key-file /data/owner-key
 docker compose -p gage-relay -f compose.nginx.yaml up -d
@@ -59,6 +59,14 @@ Pass `--url` and `--token-file` on every remote invocation; `gage connect` verif
 Wake and unlock are **off over the gateway by default**. Over the LAN only devices on the same network can reach the phone; through the gateway the whole internet can, and the gateway itself sees the token. Requests arriving through the gateway therefore do not see the screen capabilities at all (`gage_device_state`, `gage_wake_device`, `gage_unlock_device`, `/api/v1/device`, and `device_state` in `/api/v1` capabilities). To use them remotely, turn on all three on the phone: **Allow remote access**, **Allow wake and unlock through the gateway** on the Remote page (off by default, reset to off on every pairing), and the existing **Allow remote wake and unlock**. LAN and USB behaviour is unchanged.
 
 The gateway does not provide OAuth registration, discovery, authorization or refresh tokens. Clients that require those flows without accepting a custom Bearer header are outside this version's supported client set. Browser-origin protocol requests are rejected by the phone, matching LAN access. The existing MCP endpoint returns JSON without SSE or session IDs.
+
+## Read-only web console
+
+The gateway also serves a read-only console at `https://gage.example.com/app`. Sign in with the phone access token; the browser receives only an HttpOnly session cookie, and the gateway keeps the token in memory (never on disk). The console lists conversations and their turns, plus tasks that are running on the phone, including tasks started on the phone itself.
+
+Only these reads are forwarded: `/api/v1`, `/api/v1/tasks`, `/api/v1/tasks/{id}`, `/api/v1/running`, `/api/v1/conversations`, `/api/v1/conversations/{id}`. It cannot start, answer, steer or cancel tasks, approve payments, or change phone settings. Browser `Origin` and cookies are stripped before forwarding; the phone still authenticates every request with the stored token.
+
+Implementation and the expected phone contract: [CONSOLE.md](CONSOLE.md). The console needs a GAGE build whose `/api/v1` capabilities include `conversations` and `running`; an older phone gets a clear "phone update required" message instead of a broken page.
 
 ## Pairing, tokens and recovery
 

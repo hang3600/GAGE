@@ -31,10 +31,12 @@ RULES = [
     ("com.wangzan101.mika.core", "com.gage.core"),
     ("com.wangzan101.mika", "com.gage.assistant"),
     ("com.wangzan101", "com.gage"),
-    # 复合词与独立词（无边界覆盖 IMikaShell / libmikarun / MIKA_DISPLAY_ID）
-    ("MIKA", "GAGE"),
+    # 复合词与独立词：无边界覆盖 IMikaShell / libmikarun / MIKA_DISPLAY_ID
     (re.compile(r"\bMika([A-Za-z0-9_]*)"), r"Gage\1"),
     (re.compile(r"\bmika([a-z0-9_]*)"), r"gage\1"),
+    ("Mika", "Gage"),
+    ("mika", "gage"),
+    ("MIKA", "GAGE"),
     (re.compile(r"\bGage\b"), "GAGE"),
     (re.compile(r"\bGAGE\b"), "GAGE"),
     # 仓库 URL 指向真实仓库

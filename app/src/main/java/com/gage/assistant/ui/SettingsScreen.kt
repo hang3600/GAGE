@@ -2,6 +2,7 @@ package com.gage.assistant.ui
 
 import com.gage.assistant.R
 import com.gage.assistant.i18n.tr
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.gage.assistant.settings.ProviderConnection
 import android.app.ActivityManager
@@ -29,6 +30,8 @@ import androidx.compose.ui.semantics.semantics
 import com.gage.assistant.BuildConfig
 import com.gage.assistant.cap.sandbox.SandboxState
 import com.gage.assistant.capsule.CapsuleMode
+import com.gage.assistant.capsule.CapsuleSetup
+import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
 import com.gage.core.agent.SpeedFlags
 import com.gage.core.cap.sandbox.SandboxStatus
 import com.gage.core.model.ModelRole
@@ -69,7 +72,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** 设置里能进入的子页面;[Home] 是设置首页,[Advanced] 集中放置连接、维护和工程能力。 */
-private enum class SettingsPage { Home, Advanced, AppAccess, PhoneOps, Calls, Wechat, DuringWork, Capsule, Language, Notifications, Recommendations, Sandbox, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, RunStats }
+private enum class SettingsPage { Home, Advanced, AppAccess, PhoneOps, Calls, Wechat, DuringWork, Capsule, Language, Notifications, Recommendations, Sandbox, Recovery, SelfCheck, ComputerAccess, McpServers, Root, Developer, RunStats, Proactive }
 
 /**
  * 设置页:总状态卡 + 常用 / 我的数据 / 其他。高级与其他只增加一层,各子页返回来时的页面。
@@ -126,8 +129,11 @@ fun SettingsScreen(
     var selfOperate by remember { mutableStateOf(flags.selfOperate()) }
     var pipOperate by remember { mutableStateOf(flags.pipOperate()) }
     var externalSchedule by remember { mutableStateOf(flags.externalSchedule()) }
-    var capsuleMode by remember { mutableStateOf(flags.capsuleMode()) }
+    var autoArchiveDays by remember { mutableStateOf(flags.autoArchiveDays()) }
+    var editingAutoArchive by remember { mutableStateOf(false) }
+    val capsuleMode by remember(flags) { flags.capsuleModeChanges() }.collectAsState(flags.capsuleMode())
     var capsuleIdleOpacity by remember { mutableStateOf(flags.capsuleIdleOpacity()) }
+    var capsuleCardScale by remember { mutableStateOf(flags.capsuleCardScale()) }
     // 换语言时界面会重建,这里每次进来读一次即可
     val language = remember { AppLanguage.current(context) }
     val runtimeLimit by (context.applicationContext as com.gage.assistant.GageApp).taskState.parallelLimit.collectAsState()
@@ -164,7 +170,7 @@ fun SettingsScreen(
     val toAdvanced = { page = SettingsPage.Advanced }
     val back = {
         page = when (page) {
-            SettingsPage.RunStats -> SettingsPage.Developer
+            SettingsPage.RunStats, SettingsPage.Proactive -> SettingsPage.Developer
             SettingsPage.SelfCheck -> SettingsPage.Recovery
             SettingsPage.Sandbox, SettingsPage.Recovery, SettingsPage.ComputerAccess,
             SettingsPage.McpServers, SettingsPage.Root, SettingsPage.Developer -> SettingsPage.Advanced
@@ -175,7 +181,7 @@ fun SettingsScreen(
     if (page != SettingsPage.Home) BackHandler { back() }
 
     val visiblePage = when {
-        !showDeveloper && (page == SettingsPage.Developer || page == SettingsPage.RunStats) -> SettingsPage.Home
+        !showDeveloper && (page == SettingsPage.Developer || page == SettingsPage.RunStats || page == SettingsPage.Proactive) -> SettingsPage.Home
         page == SettingsPage.Root && !rootState.suPresent -> SettingsPage.Advanced
         else -> page
     }
@@ -195,6 +201,8 @@ fun SettingsScreen(
             language = language, onOpenLanguage = { page = SettingsPage.Language },
             personalStart = personalStart,
             onPersonalStart = { flags.setPersonalStart(it); personalStart = it },
+            autoArchiveDays = autoArchiveDays,
+            onOpenAutoArchive = { editingAutoArchive = true },
             onOpenMemory = onOpenMemory,
             onOpenRecommendations = { page = SettingsPage.Recommendations },
             onOpenAdvanced = { page = SettingsPage.Advanced },
@@ -236,9 +244,14 @@ fun SettingsScreen(
         SettingsPage.Language -> LanguageScreen(language, onLanguage = { AppLanguage.set(context, it) }, onBack = toHome)
         SettingsPage.Recommendations -> RecommendedTasksScreen(recommendedTasks, onBack = toHome)
         SettingsPage.Capsule -> CapsuleScreen(
-            capsuleMode, onMode = { flags.setCapsuleMode(it); capsuleMode = it }, onBack = toHome,
+            capsuleMode, onMode = {
+                flags.setCapsuleMode(it)
+                if (CapsuleSetup.needsAccessibility(it, ScreenAccessibility.instance.value != null)) onFix(Fix.OpenAccessibility)
+            }, onBack = toHome,
             idleOpacity = capsuleIdleOpacity,
             onIdleOpacity = { flags.setCapsuleIdleOpacity(it); capsuleIdleOpacity = it },
+            cardScale = capsuleCardScale,
+            onCardScale = { flags.setCapsuleCardScale(it); capsuleCardScale = it },
         )
         SettingsPage.Sandbox -> SandboxScreen(onBack = toAdvanced)
         SettingsPage.Recovery -> RecoveryScreen(onBack = toAdvanced, onOpenSelfCheck = { page = SettingsPage.SelfCheck })
@@ -251,8 +264,10 @@ fun SettingsScreen(
             grounding = visionConfig?.let { GroundingSetting(it.model, it.capabilities.groundingVerified) },
             onGrounding = { verified -> scope.launch { withContext(Dispatchers.IO) { store.setVisionGroundingVerified(verified) } } },
             onOpenRunStats = { page = SettingsPage.RunStats },
+            onOpenProactive = { page = SettingsPage.Proactive },
         )
         SettingsPage.RunStats -> RunStatsScreen(remember { RunStore(context).metrics }, onBack = back)
+        SettingsPage.Proactive -> com.gage.assistant.proactive.ProactiveScreen(onBack = back)
     }
 
     if (editingProxy) NetProxyDialog(
@@ -319,6 +334,20 @@ fun SettingsScreen(
             dismissButton = { TextButton({ confirmingQuit = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
+
+    if (editingAutoArchive) {
+        AutoArchiveDialog(
+            current = autoArchiveDays,
+            onPick = { days ->
+                flags.setAutoArchiveDays(days)
+                autoArchiveDays = days
+                editingAutoArchive = false
+                // 选完马上按新设置跑一次,老对话立刻进归档
+                (context.applicationContext as com.gage.assistant.GageApp).autoArchiveNow()
+            },
+            onDismiss = { editingAutoArchive = false },
+        )
+    }
 }
 
 /** 不带状态的设置首页,便于测试。首页只列常用入口,高级能力统一从 [onOpenAdvanced] 进入。 */
@@ -353,6 +382,9 @@ fun SettingsContent(
     onOpenAbout: () -> Unit = {},
     personalStart: Boolean = false,
     onPersonalStart: ((Boolean) -> Unit)? = null,
+    /** 自动归档:多久没有新消息的对话自动归档;0 表示关闭。 */
+    autoArchiveDays: Int = 0,
+    onOpenAutoArchive: () -> Unit = {},
 ) {
     val check = Prerequisites.check(status, hasMainModel = mainModel != null)
     PageScaffold(stringResource(R.string.settings_title), onBack) {
@@ -401,10 +433,22 @@ fun SettingsContent(
                 ListRow(GageIcons.Heart, stringResource(R.string.settings_memory_data), stringResource(R.string.settings_memory_sub), first = true, onClick = it) { RowChevron() }
             }
             ListRow(
+                GageIcons.Archive,
+                stringResource(R.string.settings_auto_archive),
+                stringResource(R.string.settings_auto_archive_sub),
+                first = onOpenMemory == null,
+                onClick = onOpenAutoArchive,
+            ) {
+                RowValue(
+                    if (autoArchiveDays <= 0) stringResource(R.string.state_off)
+                    else pluralStringResource(R.plurals.settings_auto_archive_days, autoArchiveDays, autoArchiveDays),
+                )
+                RowChevron()
+            }
+            ListRow(
                 GageIcons.Message,
                 stringResource(R.string.recommendations_title),
                 stringResource(R.string.recommendations_sub),
-                first = onOpenMemory == null,
                 onClick = onOpenRecommendations,
             ) { RowChevron() }
             ListRow(GageIcons.Shield, stringResource(R.string.appaccess_title), stringResource(R.string.appaccess_row_sub), onClick = onOpenAppAccess) { RowChevron() }

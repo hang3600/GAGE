@@ -90,7 +90,14 @@ interface TriggerStore {
     fun remove(id: String)
 }
 
-@Serializable data class TriggerSnapshot(val triggers: List<TriggerDefinition>, val windows: List<TriggerWindow>)
+@Serializable
+data class TriggerSnapshot(val triggers: List<TriggerDefinition>, val windows: List<TriggerWindow>) {
+    fun recentWindows(triggerId: String, limit: Int): List<TriggerWindow> = windows.asSequence()
+        .filter { it.triggerId == triggerId }
+        .sortedWith(compareByDescending<TriggerWindow> { it.claimedAtMs }.thenByDescending { it.dueAtMs })
+        .take(limit)
+        .toList()
+}
 
 /** 纯内存实现，文件实现沿用相同的状态转换。 */
 class MemoryTriggerStore(initial: TriggerSnapshot = TriggerSnapshot(emptyList(), emptyList())) : TriggerStore {
@@ -243,7 +250,7 @@ fun upcoming(def: TriggerDefinition, afterMs: Long, count: Int): List<Long> {
         }
         def.intervalMs != null && def.intervalMs > 0 -> {
             var t = def.nextAtMs
-            if (t < afterMs) t += (afterMs - t) / def.intervalMs * def.intervalMs + def.intervalMs
+            if (t < afterMs) t += ((afterMs - t - 1) / def.intervalMs + 1) * def.intervalMs
             repeat(count) { out += t; t += def.intervalMs }
         }
         else -> out += def.nextAtMs

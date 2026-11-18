@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 94c6c86109b1 -->
+<!-- translated-from: README.md @ d698fd82b961 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="GAGE" width="88" />
@@ -9,9 +9,11 @@
 
 它在一块看不见的后台屏上干活，你照样刷你的手机。
 
-<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-%E5%AE%89%E5%8D%93%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下载 APK" /></a>
+<a href="https://github.com/hang3600/GAGE"><img src="../media/star-banner-v2.png" alt="喜欢 GAGE？点个 Star —— 点右上角的 Star 按钮" width="620" /></a>
 
-<a href="https://github.com/hang3600/GAGE/stargazers"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
+<br/>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%20APK-%E5%AE%89%E5%8D%93%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="下载 APK" /></a> <a href="https://github.com/hang3600/GAGE"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=for-the-badge&logo=github&label=Star&color=FFD700&logoColor=white" alt="Star this repo" /></a>
+
 <a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=%E4%B8%8B%E8%BD%BD&color=2ea043" alt="downloads" /></a>
 <a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=%E7%89%88%E6%9C%AC" alt="version" /></a>
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
@@ -24,7 +26,7 @@
 
 <br/>
 
-[English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
+[English](../../README.md) · 简体中文 · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
 <br/>
 
@@ -167,6 +169,8 @@
 - **关注作者**：X [@guoge](https://x.com/guoge)
 - **反馈问题**：[提 Issue](https://github.com/hang3600/GAGE/issues/new/choose)，App 里「关于 › 反馈问题」可以附上诊断信息
 - **参与贡献**：给某个 App、网站补一份使用知识（纯文本，不用写代码），或者贡献代码，见[贡献指南](../../.github/CONTRIBUTING.zh-CN.md)
+
+<p align="center">⭐ 如果 GAGE 帮你省了时间，点个 Star，让更多人找到它。</p>
 
 ## Star History
 

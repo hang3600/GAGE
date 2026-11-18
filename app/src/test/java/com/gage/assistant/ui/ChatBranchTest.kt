@@ -1,6 +1,6 @@
 package com.gage.assistant.ui
 
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

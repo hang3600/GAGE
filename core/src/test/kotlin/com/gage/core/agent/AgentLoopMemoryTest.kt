@@ -19,7 +19,7 @@ import com.gage.core.run.RunInbox
 import com.gage.core.run.RunInput
 import com.gage.core.run.RunSpec
 import com.gage.core.tool.FakeScreen
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.cap.web.FakeWebPort
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.first

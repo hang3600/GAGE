@@ -12,6 +12,7 @@ import com.gage.core.cap.mcp.parseStdioCommand
 import com.gage.core.cap.mcp.McpClientException
 import com.gage.core.cap.mcp.McpConnection
 import com.gage.core.cap.mcp.McpTrust
+import com.gage.core.net.LocalHosts
 import com.gage.core.net.NetProxy
 import com.gage.core.oauth.LoopbackCallback
 import com.gage.core.resource.ResourceScope
@@ -439,10 +440,7 @@ class McpServerStore(
         Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
     }
 
-    private fun isLocalHost(host: String): Boolean =
-        host == "localhost" || host == "127.0.0.1" || host == "::1" ||
-            host.startsWith("10.") || host.startsWith("192.168.") ||
-            Regex("^172\\.(1[6-9]|2[0-9]|3[01])\\.").containsMatchIn(host)
+    private fun isLocalHost(host: String): Boolean = LocalHosts.isPrivateOrMesh(host)
 
     companion object {
         /** 设置页测试 stdio server 时用的沙箱工作区;任务里用对话 ID。 */

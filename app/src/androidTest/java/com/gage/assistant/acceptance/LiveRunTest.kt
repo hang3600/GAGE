@@ -38,7 +38,7 @@ import com.gage.assistant.R
 import com.gage.assistant.browser.PageAskModel
 import com.gage.assistant.browser.PageConversations
 import com.gage.assistant.browser.UserBrowser
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithTag

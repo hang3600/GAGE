@@ -8,12 +8,15 @@
 
 It works on a hidden background screen, so you can keep using your phone.
 
-<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a>
+<a href="https://github.com/hang3600/GAGE"><img src="docs/media/star-banner-v2.png" alt="Like GAGE? Give it a star — click Star in the top-right corner" width="620" /></a>
 
-<a href="https://github.com/hang3600/GAGE/stargazers"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
-<a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=downloads&color=2ea043" alt="downloads" /></a>
-<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=version" alt="version" /></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
+<br/>
+
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/Download%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" /></a> <a href="https://github.com/hang3600/GAGE"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=for-the-badge&logo=github&label=Star&color=FFD700&logoColor=white" alt="Star this repo" /></a>
+
+<br/>
+
+<a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=downloads&color=2ea043" alt="downloads" /></a> <a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=version" alt="version" /></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
 
 <br/>
 
@@ -23,7 +26,7 @@ It works on a hidden background screen, so you can keep using your phone.
 
 <br/>
 
-English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md)
+English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md) · [Türkçe](docs/readme/README.tr.md)
 
 <br/>
 
@@ -172,6 +175,8 @@ More answers are in the [FAQ](docs/faq.en.md).
 - **Follow the author**: X [@guoge](https://x.com/guoge)
 - **Report a problem**: [open an issue](https://github.com/hang3600/GAGE/issues/new/choose); About › Send feedback in the app can attach diagnostics
 - **Contribute**: add usage knowledge for an app or website (plain text, no code needed), or contribute code; see the [contributing guide](.github/CONTRIBUTING.md)
+
+<p align="center">⭐ If GAGE saves you time, give it a star — it helps more people find it.</p>
 
 ## Star History
 

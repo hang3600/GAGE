@@ -2,6 +2,7 @@ package com.gage.core.record
 
 import com.gage.core.replay.Anchors
 import com.gage.core.replay.Selector
+import com.gage.core.usage.DeepSeekCost
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -260,6 +261,7 @@ sealed interface RunEvent {
     data class ModelCalls(
         override val atMs: Long, val calls: Int, val unreported: Int, val inputTokens: Long, val outputTokens: Long, val cachedTokens: Long,
         val httpCalls: Int? = null, val httpUnreported: Int? = null,
+        val deepSeekCost: DeepSeekCost? = null,
     ) : RunEvent
 
     /**

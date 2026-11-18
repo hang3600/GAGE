@@ -85,7 +85,7 @@ import com.gage.assistant.capsule.ThreadList
 import com.gage.assistant.chat.ConversationStore
 import com.gage.assistant.confirm.ConfirmationNotifier
 import com.gage.core.agent.TaskState
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.record.RunEvent
 import com.gage.core.tool.PACKAGE_NAME_RE
 import com.gage.assistant.takeover.Takeover

@@ -47,7 +47,10 @@ import com.gage.assistant.ui.theme.GageColors
 sealed interface MdBlock {
     data class Para(val text: AnnotatedString) : MdBlock
     data class Heading(val level: Int, val text: AnnotatedString) : MdBlock
-    data class Code(val info: String, val code: String) : MdBlock
+    data class Code(val info: String, val code: String) : MdBlock {
+        /** 顶栏显示的语言标签:CommonMark info 串首个空白分隔词(如 `kotlin {1}` 取 `kotlin`),无则为空。 */
+        val language: String get() = info.trim().takeWhile { !it.isWhitespace() }
+    }
     data class Quote(val blocks: List<MdBlock>) : MdBlock
     /** [start] 为 null 是无序列表;每个列表项是一组块。 */
     data class ListBlock(val start: Int?, val tight: Boolean, val items: List<List<MdBlock>>) : MdBlock
@@ -62,11 +65,12 @@ object MarkdownModel {
     private val LINK_SCHEMES = setOf("http", "https", "mailto", "tel")
 
     /** 行内代码和链接的样式;颜色跟着深浅色,由显示的地方按当前配色给。 */
-    class Styles(val code: SpanStyle, val link: TextLinkStyles) {
+    class Styles(val code: SpanStyle, val link: TextLinkStyles, val strong: FontWeight = FontWeight.SemiBold) {
         companion object {
-            fun of(c: GageColors) = Styles(
+            fun of(c: GageColors, strong: FontWeight = FontWeight.SemiBold) = Styles(
                 code = SpanStyle(fontFamily = FontFamily.Monospace, background = c.fill),
                 link = TextLinkStyles(SpanStyle(color = c.accent)),
+                strong = strong,
             )
 
             val Light = of(LightColors)
@@ -157,7 +161,7 @@ object MarkdownModel {
             is SoftLineBreak, is HardLineBreak -> append('\n')
             is Code -> withStyle(s.code) { append(n.literal) }
             is Emphasis -> withStyle(SpanStyle(fontStyle = FontStyle.Italic)) { appendInlines(n, s) }
-            is StrongEmphasis -> withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { appendInlines(n, s) }
+            is StrongEmphasis -> withStyle(SpanStyle(fontWeight = s.strong)) { appendInlines(n, s) }
             is Strikethrough -> withStyle(SpanStyle(textDecoration = TextDecoration.LineThrough)) { appendInlines(n, s) }
             is Link -> link(n.destination, s) { appendInlines(n, s) }
             // 聊天里不显示图片,只留替代文字(有可打开的地址就做成链接)

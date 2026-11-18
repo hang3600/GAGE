@@ -94,6 +94,10 @@ fun AboutScreen(
     diagnostics: () -> String = { "" },
     autoUpdate: Boolean = false,
     onAutoUpdate: (Boolean) -> Unit = {},
+    mirrorEnabled: Boolean = false,
+    mirrorCount: Int = 0,
+    onMirrorEnabled: (Boolean) -> Unit = {},
+    onOpenMirrors: () -> Unit = {},
 ) {
     val c = GageTheme.colors
     val context = LocalContext.current
@@ -138,6 +142,22 @@ fun AboutScreen(
                 stringResource(R.string.about_auto_update_detail),
             ) {
                 GageSwitch(autoUpdate, onAutoUpdate, Modifier.testTag("auto-update-switch"))
+            }
+            ListRow(
+                GageIcons.Link,
+                stringResource(R.string.about_mirror_download),
+                stringResource(R.string.about_mirror_download_detail),
+            ) {
+                GageSwitch(mirrorEnabled, onMirrorEnabled, Modifier.testTag("mirror-download-switch"))
+            }
+            ListRow(
+                GageIcons.Shield,
+                stringResource(R.string.about_mirror_sources),
+                stringResource(R.string.about_mirror_sources_detail),
+                onClick = onOpenMirrors,
+            ) {
+                RowValue(stringResource(R.string.about_mirrors_count, mirrorCount))
+                RowChevron()
             }
             ListRow(GageIcons.Lines, AboutCopy.CHANGELOG, AboutCopy.CHANGELOG_SUB, onClick = { sheet = AboutSheet.Changelog }) { RowChevron() }
         }

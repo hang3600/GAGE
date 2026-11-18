@@ -3,6 +3,7 @@ package com.gage.assistant.settings
 import com.gage.core.search.ExaSearch
 import com.gage.core.search.JinaSearch
 import com.gage.core.search.SearxngSearch
+import com.gage.core.search.TinyFishSearch
 import com.gage.core.search.WebSearchProvider
 import com.gage.core.search.YouSearch
 import com.gage.assistant.settings.FeatureFlagsCapsuleTest.MemoryPrefs
@@ -98,8 +99,19 @@ class WebSearchSettingsTest {
     }
 
     @Test(expected = IllegalArgumentException::class)
+    fun tinyFishCannotBeSavedWithoutAKey() {
+        settings().set(WebSearchConfig(true, WebSearchProvider.TinyFish))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
     fun exaCannotBeSavedWithoutAKeyEvenWhenOff() {
         settings().set(WebSearchConfig(false, WebSearchProvider.Exa, mapOf(WebSearchProvider.Exa to WebSearchEntry(apiKey = " "))))
+    }
+
+    @Test fun tinyFishUsesOnlyItsKey() {
+        val prefs = MemoryPrefs()
+        settings(prefs).set(WebSearchConfig(true, WebSearchProvider.TinyFish, mapOf(WebSearchProvider.TinyFish to WebSearchEntry(apiKey = "tinyfish-key"))))
+        assertTrue(settings(prefs).service() is TinyFishSearch)
     }
 
     @Test fun searxngUsesTheInstanceAndNoKey() {

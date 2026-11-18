@@ -1,6 +1,7 @@
 package com.gage.assistant.calls
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.json.JsonObject
 
 interface CallRealtimeSession : AutoCloseable {
     val events: Flow<VolcRealtimeEvent>
@@ -10,28 +11,38 @@ interface CallRealtimeSession : AutoCloseable {
     fun sendPcm16(bytes: ByteArray, byteCount: Int = bytes.size): Boolean
     fun sendGreeting(text: String): Boolean
     fun setMuted(muted: Boolean): Boolean
+    fun sendToolResult(callId: String, result: JsonObject): Boolean = false
     override fun close()
 }
 
 interface CallRealtimeProvider {
+    /** Local validation only: invalid config must fail before an outgoing carrier call is placed. */
+    fun validate(profile: CallVoiceProfile, systemPrompt: String, enablePhoneDtmf: Boolean = false) {}
+
     suspend fun connect(
         profile: CallVoiceProfile,
         credentials: VolcRealtimeCredentials,
         systemPrompt: String,
+        enablePhoneDtmf: Boolean = false,
     ): CallRealtimeSession
 }
 
 class VolcRealtimeProvider : CallRealtimeProvider {
+    private fun config(profile: CallVoiceProfile, systemPrompt: String, enablePhoneDtmf: Boolean): VolcRealtimeConfig {
+        require(profile.protocol == CallVoiceProtocol.VOLC_DUPLEX) { "不支持的实时语音协议" }
+        return VolcRealtimeConfig(systemPrompt = systemPrompt, speaker = profile.speaker, model = profile.model, enablePhoneDtmf = enablePhoneDtmf)
+    }
+
+    override fun validate(profile: CallVoiceProfile, systemPrompt: String, enablePhoneDtmf: Boolean) {
+        config(profile, systemPrompt, enablePhoneDtmf)
+    }
+
     override suspend fun connect(
         profile: CallVoiceProfile,
         credentials: VolcRealtimeCredentials,
         systemPrompt: String,
+        enablePhoneDtmf: Boolean,
     ): CallRealtimeSession {
-        require(profile.protocol == CallVoiceProtocol.VOLC_DUPLEX) { "不支持的实时语音协议" }
-        return VolcRealtimeClient(endpoint = profile.endpoint).connect(credentials, VolcRealtimeConfig(
-            systemPrompt = systemPrompt,
-            speaker = profile.speaker,
-            model = profile.model,
-        ))
+        return VolcRealtimeClient(endpoint = profile.endpoint).connect(credentials, config(profile, systemPrompt, enablePhoneDtmf))
     }
 }

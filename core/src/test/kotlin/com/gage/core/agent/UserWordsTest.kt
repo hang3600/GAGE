@@ -1,7 +1,7 @@
 package com.gage.core.agent
 
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.cap.web.FakeWebPort
 import com.gage.core.tool.FakeScreen
 import org.junit.Assert.assertEquals

@@ -6,6 +6,7 @@ import com.gage.core.search.ExaSearch
 import com.gage.core.search.JinaSearch
 import com.gage.core.search.KeirolabsSearch
 import com.gage.core.search.SearxngSearch
+import com.gage.core.search.TinyFishSearch
 import com.gage.core.search.WebSearch
 import com.gage.core.search.WebSearchProvider
 import com.gage.core.search.YouSearch
@@ -89,6 +90,7 @@ class WebSearchSettings(
             WebSearchProvider.Jina -> JinaSearch(entry.apiKey)
             WebSearchProvider.Exa -> ExaSearch(entry.apiKey)
             WebSearchProvider.Keirolabs -> KeirolabsSearch(entry.apiKey)
+            WebSearchProvider.TinyFish -> TinyFishSearch(entry.apiKey)
             WebSearchProvider.SearXNG -> SearxngSearch(checkNotNull(WebSearch.parseEndpoint(entry.endpoint)))
         }
     }

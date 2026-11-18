@@ -23,7 +23,7 @@ import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.ScriptWebPort
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.verify.Verifier
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.cap.web.FakeWebPort
 import com.gage.core.cap.web.PageText
 import com.gage.core.cap.web.ScriptRun

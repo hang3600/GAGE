@@ -32,6 +32,7 @@ import com.gage.core.trigger.TriggerSource
 import com.gage.core.trigger.TriggerSnapshot
 import com.gage.core.trigger.TriggerWindow
 import com.gage.core.trigger.TriggerWindowState
+import com.gage.core.trigger.canToggle
 import com.gage.core.trigger.toCopyPlanDraft
 import com.gage.assistant.task.ExactAlarmGuide
 import com.gage.assistant.task.TriggerRuntime
@@ -120,7 +121,8 @@ fun PlansScreen(context: Context, onBack: () -> Unit, onOpenConversation: (Strin
             GroupCard {
                 shown.forEachIndexed { i, plan ->
                     val last = snapshot.windows.filter { it.triggerId == plan.id }.maxByOrNull { it.dueAtMs }
-                    PlanRow(plan, last, first = i == 0, onClick = { acting = plan }, onToggle = { on -> act { TriggerRuntime.setEnabled(context, plan.id, on) } })
+                    PlanRow(plan, last, first = i == 0, canToggle = plan.canToggle(snapshot.windows),
+                        onClick = { acting = plan }, onToggle = { on -> act { TriggerRuntime.setEnabled(context, plan.id, on) } })
                 }
             }
         }
@@ -221,7 +223,8 @@ private fun PlanRunHistoryDialog(snapshot: TriggerSnapshot, planId: String, onDi
 }
 
 @Composable
-private fun PlanRow(plan: TriggerDefinition, last: TriggerWindow?, first: Boolean, onClick: () -> Unit, onToggle: (Boolean) -> Unit) {
+private fun PlanRow(plan: TriggerDefinition, last: TriggerWindow?, first: Boolean, canToggle: Boolean,
+    onClick: () -> Unit, onToggle: (Boolean) -> Unit) {
     val status = when {
         plan.enabled -> tr(R.string.drawer_running)
         last?.state == TriggerWindowState.Delivered -> tr(R.string.plans_done)
@@ -247,8 +250,6 @@ private fun PlanRow(plan: TriggerDefinition, last: TriggerWindow?, first: Boolea
     val sourceSubtitle = "${planSourceLabel(plan.source)} · $subtitle"
     val c = GageTheme.colors
     val delivered = last?.state == TriggerWindowState.Delivered
-    // 一次性的任务做完后不能再打开;循环的和从没跑过的可以
-    val canToggle = plan.enabled || plan.intervalMs != null || plan.calendarTime != null || last == null
     ListRow(
         null, plan.reminderText ?: plan.goal, sourceSubtitle, first = first,
         detail = last?.let { lastResult(plan, it) } ?: tr(R.string.plans_never_run),

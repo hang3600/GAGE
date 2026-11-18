@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gage.assistant.GageApp
 import com.gage.core.agent.QuoteMessage
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.userscreen.UserScreen
 import com.gage.core.userscreen.UserScreenMessage
 import com.gage.assistant.ui.theme.GageIcons

@@ -3,7 +3,7 @@ package com.gage.assistant.chat
 import com.gage.core.agent.AttachmentLines
 import com.gage.core.agent.QuoteMessage
 import com.gage.core.agent.Turn
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.userscreen.UserScreenMessage
 import com.gage.assistant.ui.ChatCopy
 import com.gage.assistant.ui.ChatTarget

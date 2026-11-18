@@ -1,7 +1,7 @@
 package com.gage.assistant.ui
 
 import com.gage.core.agent.QuoteMessage
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.userscreen.UserScreenMessage
 
 /**

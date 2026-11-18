@@ -91,6 +91,18 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     val detailedTraces by lazy { DetailedTraces(this) }
 
     val remoteTasks by lazy { RemoteTaskHub(this) }
+    internal fun workflowInterrupted(attemptId: String) {
+        scope.launch(Dispatchers.IO) { workflows.complete(attemptId, false, "", "interrupted") }
+    }
+    val workflows by lazy {
+        com.gage.assistant.workflow.WorkflowRuntime(
+            com.gage.assistant.workflow.WorkflowStore(
+                java.io.File(filesDir, com.gage.assistant.workflow.WorkflowStore.FILE),
+                com.gage.assistant.settings.KeystoreKeyCipher("gage-workflows"),
+            ),
+        ) { dispatch -> TaskService.startWorkflow(this, dispatch.attemptId) }
+    }
+
 
     /** 通话功能：设置页负责开关与凭证；CallRuntime 是本地状态与实时语音的宿主，AndroidPhoneCallPort 是交给模型的工具入口。 */
     val calls by lazy { com.gage.assistant.calls.CallRuntime(this) }
@@ -142,6 +154,14 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             },
         )
     }
+    /** 已安装的插件:zip 安装、启停与只读技能;任务开始时给技能目录一份固定快照。 */
+    val plugins by lazy {
+        com.gage.assistant.plugin.PluginRegistry(filesDir, scope,
+            log = { msg, e -> Log.w("GagePlugin", msg, e) })
+    }
+
+    /** 人格:命名的自定义提示词层,存在 settings 目录;不加密,不含密钥。 */
+    val personas by lazy { com.gage.assistant.settings.PersonaStore(java.io.File(filesDir, "settings")) }
     override val tabBudget get() = resources.tabBudget
 
     /** 任务结束后留在后台接着运行的那一页;关掉时在来源对话那一轮记下原因(对话页那一轮下面显示「后台网页已关闭」)。 */
@@ -254,7 +274,11 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             schedulesOf = { id -> TriggerRuntime.list(app).filter { it.threadId == id }.map { it.id } },
             deleteWorkspace = { id ->
                 // 工作区里有附件、用户发来的屏幕、任务写的文件;沙箱里的命令碰得到这里,和命令、导入、重置互斥着删
-                SandboxDirs(app).deleteWorkspace(id)
+                try {
+                    SandboxDirs(app).deleteWorkspace(id)
+                } finally {
+                    com.gage.assistant.task.DeviceImportStore.get(app).removeConversation(id)
+                }
             },
         )
     }
@@ -269,7 +293,7 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.gage.assistant.settings.AppAccessStore(java.io.File(filesDir, "app-access.json"))
     }
 
-    /** 主动能力(实验):通知白名单、监听与本机收件箱。 */
+    /** 主动能力:通知白名单、监听与本机收件箱。 */
     val proactive by lazy {
         com.gage.assistant.proactive.ProactiveRuntime.create(this,
             { com.gage.assistant.proactive.AppGate.of(appAccess.current()) },
@@ -284,6 +308,13 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     /** 首页推荐任务。文件还不存在时,由界面用当前语言的内置示例初始化一次。 */
     val recommendedTasks: com.gage.assistant.settings.RecommendedTaskStore by lazy {
         com.gage.assistant.settings.RecommendedTaskStore(java.io.File(filesDir, com.gage.assistant.settings.RecommendedTaskStore.FILE))
+    }
+
+    val savedChecklists by lazy {
+        com.gage.assistant.chat.SavedChecklistStore(
+            java.io.File(filesDir, com.gage.assistant.chat.SavedChecklistStore.FILE),
+            com.gage.assistant.settings.KeystoreKeyCipher("gage-saved-checklists"),
+        )
     }
 
     /** 全局的询问 / 自主和各任务自己的那一份;开发者选项里的「自主模式」经它改。 */
@@ -301,17 +332,64 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     /** 自身操作的进程内 UI 请求(开 GAGE 的页/文件);任务服务发,MainActivity 处理。 */
     val selfUi = com.gage.assistant.self.SelfUi()
 
+    /** 更新镜像:用户可增删改排序;检查更新和下载都按它走,官方 GitHub 始终兜底。 */
+    val updateMirrors: com.gage.assistant.about.UpdateMirrorStore by lazy {
+        com.gage.assistant.about.UpdateMirrorStore(java.io.File(filesDir, com.gage.assistant.about.UpdateMirrorStore.FILE))
+    }
+
     /** 检查更新:查到的新版本跟进程走,侧栏、设置首页、关于页的红点看同一份。 */
     val updates: com.gage.assistant.about.UpdateChecker by lazy {
         com.gage.assistant.about.UpdateChecker(java.io.File(filesDir, "update-v1.json"), BuildConfig.VERSION_NAME,
+            mirrorSettings = updateMirrors::snapshot,
             deviceAbis = android.os.Build.SUPPORTED_ABIS.toList())
     }
 
-    internal val apkUpdater by lazy { com.gage.assistant.about.ApkUpdater(this) }
+    internal val apkUpdater by lazy {
+        com.gage.assistant.about.ApkUpdater(this, mirrorSettings = updateMirrors::snapshot)
+    }
     internal val automaticUpdates by lazy { com.gage.assistant.about.AutomaticUpdates(this, apkUpdater) }
 
     /** 浮在别的 App 上的悬浮胶囊。 */
     val capsule: CapsuleController by lazy { CapsuleController(this, taskState, foreground, resources.takeoverQueue) }
+
+    /** GAGE 自己的朗读播放器:全进程一个,聊天里的「朗读」和设置页的测试共用。 */
+    val voicePlayer by lazy { com.gage.assistant.voice.VoicePlayer(this) }
+    private val voiceSettings by lazy { com.gage.assistant.settings.VoiceSettings.get(this) }
+
+    /** 播放工作区里的一段音频(生成结果);读不到时什么都不做。 */
+    private suspend fun playWorkspaceAudio(conversationId: String, path: String) {
+        val prefix = com.gage.core.workspace.SandboxPaths.WORKSPACE + "/"
+        if (!path.startsWith(prefix)) return
+        val rel = path.removePrefix(prefix)
+        if (rel.isEmpty() || rel.split('/').any { it.isEmpty() || it == "." || it == ".." }) return
+        val dirs = com.gage.assistant.cap.sandbox.SandboxDirs(this)
+        val bytes = dirs.tree.shared {
+            dirs.gate.openRead(dirs.workspace(conversationId), rel).use { g ->
+                if (g.size > 20L * 1024 * 1024) null else g.read(0, g.size.toInt())
+            }
+        } ?: return
+        val mime = android.webkit.MimeTypeMap.getSingleton()
+            .getMimeTypeFromExtension(path.substringAfterLast('.', "").lowercase())
+            ?.takeIf { it.startsWith("audio/") } ?: "audio/wav"
+        voicePlayer.play(bytes, mime)
+    }
+
+    /** 合成一句话并在本机播放;没配置声音模型或合成失败时什么都不做。 */
+    private suspend fun speak(text: String) {
+        val state = voiceSettings.state.value
+        val choice = state.choice ?: return
+        val caps = voiceSettings.capabilities() ?: return
+        val tts = ProviderStore.get(this).ttsModel(choice, caps) ?: return
+        val response = tts.synthesize(
+            com.gage.core.model.TtsRequest(
+                text.take(state.maxCharsPerSpeak),
+                choice.voice.ifBlank { null },
+                choice.speed,
+                "wav",
+            ),
+        )
+        voicePlayer.play(response.bytes, response.mime)
+    }
 
     /** 人工示范。onCreate 里建好；在那之前的无障碍事件不采集。 */
     lateinit var teach: TeachRuntime
@@ -381,6 +459,8 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             sandboxReady = SandboxState.get(app).status.map { it !is SandboxStatus.Unsupported }
                 .stateIn(scope, SharingStarted.Eagerly, SandboxState.get(app).status.value !is SandboxStatus.Unsupported),
             sharedFiles = taskState.sharedFiles,
+            generatedAudios = taskState.audios,
+            playAudio = { id, path -> playWorkspaceAudio(id, path) },
             activities = taskState.activities,
             steers = taskState.steers,
             summarizing = taskState.summarizing,
@@ -407,6 +487,14 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             onTeachingBlocked = {
                 android.widget.Toast.makeText(app, tr(R.string.teach_blocked_task), android.widget.Toast.LENGTH_LONG).show()
             },
+            voiceReady = voiceSettings.state.map { it.enabled && it.choice != null }
+                .stateIn(scope, SharingStarted.Eagerly, voiceSettings.state.value.enabled && voiceSettings.state.value.choice != null),
+            autoRead = voiceSettings.state.map { it.autoRead }
+                .stateIn(scope, SharingStarted.Eagerly, voiceSettings.state.value.autoRead),
+            voicePlayback = voicePlayer.state,
+            speakText = { text -> speak(text) },
+            stopVoice = { voicePlayer.stop() },
+            personaStore = if (FeatureFlags.get(this).persona()) personas else null,
         )
     }
 
@@ -414,6 +502,11 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         super.onCreate()
         // 上次进程在复制或绑定分享草稿途中退出时留下的临时文件;目录至多保留一份有效草稿。
         runCatching { sharedDrafts.cleanup() }
+        scope.launch(Dispatchers.IO) {
+            runCatching { updateMirrors.ensureLoaded() }
+            runCatching { com.gage.assistant.task.AndroidDeviceFiles.cleanupStaging(SandboxDirs(this@GageApp)) }
+                .onFailure { Log.w("GageImport", "Could not clean device import staging", it) }
+        }
         // 界面以外的文字(通知、服务、悬浮胶囊)按 App 语言取
         AppLanguage.applyDefaultLocale(this)
         UiText.source = ResourceTexts { AppLanguage.resources(this) }
@@ -454,6 +547,9 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         scope.launch(Dispatchers.IO) { runCatching { mcp.writeUsbScript() }.onFailure { Log.w("GageMcp", "cannot write USB script", it) } }
         // 上次导出写到一半被杀留下的空壳条目
         scope.launch { runCatching { ShareExporter(this@GageApp).cleanPending() } }
+        // 上次存音乐库写到一半被杀留下的空壳条目
+        scope.launch { runCatching { com.gage.assistant.cap.audio.AudioExporter(this@GageApp).cleanPending() } }
+        scope.launch { runCatching { com.gage.assistant.media.AudioShareExporter(this@GageApp).cleanPending() } }
         // 上次进程留下的网页上传副本
         scope.launch { runCatching { WebFiles.clearStale(this@GageApp, SandboxDirs(this@GageApp).gate) } }
         // 更新已经装上后,关于页下好的安装包

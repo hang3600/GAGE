@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 94c6c86109b1 -->
+<!-- translated-from: README.md @ d698fd82b961 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="GAGE" width="88" />
@@ -9,9 +9,11 @@
 
 作業は見えないバックグラウンド画面で進むので、その間もスマホはいつもどおり使えます。
 
-<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/APK%20%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="APK をダウンロード" /></a>
+<a href="https://github.com/hang3600/GAGE"><img src="../media/star-banner-v2.png" alt="GAGE が気に入ったら Star を —— 右上の Star ボタンをクリック" width="620" /></a>
 
-<a href="https://github.com/hang3600/GAGE/stargazers"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
+<br/>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/APK%20%E3%82%92%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="APK をダウンロード" /></a> <a href="https://github.com/hang3600/GAGE"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=for-the-badge&logo=github&label=Star&color=FFD700&logoColor=white" alt="Star this repo" /></a>
+
 <a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89&color=2ea043" alt="downloads" /></a>
 <a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3" alt="version" /></a>
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
@@ -24,7 +26,7 @@
 
 <br/>
 
-[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · 日本語 · [한국어](README.ko.md) · [Español](README.es.md)
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · 日本語 · [한국어](README.ko.md) · [Español](README.es.md) · [Türkçe](README.tr.md)
 
 <sub>この日本語版は中国語（簡体字）版からの翻訳です。不自然な表現や原文とのずれに気づいたら、ぜひ PR で直してください。</sub>
 
@@ -163,6 +165,8 @@ API キーなしで、ChatGPT（Plus / Pro）、xAI / Grok、OpenRouter のア�
 - **作者をフォロー**：X [@guoge](https://x.com/guoge)
 - **問題を報告**：[Issue を作成](https://github.com/hang3600/GAGE/issues/new/choose)。アプリの 「GAGE について › フィードバックを送信」 から診断情報を添えられます
 - **貢献する**：アプリやサイトの使い方の知識を書き足す（プレーンテキストで、コードは不要）、またはコードで貢献。[コントリビューションガイド](../../.github/CONTRIBUTING.md)をご覧ください
+
+<p align="center">⭐ GAGE が時間を節約してくれたら、Star を付けてより多くの人に見つけてもらいましょう。</p>
 
 ## Star History
 

@@ -1,6 +1,6 @@
 package com.gage.assistant.chat
 
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 import com.gage.core.model.Author
 import com.gage.core.model.ChatModel
 import com.gage.core.model.Message

@@ -1,4 +1,4 @@
-<!-- translated-from: README.md @ 94c6c86109b1 -->
+<!-- translated-from: README.md @ d698fd82b961 -->
 <div align="center">
 
 <img src="../media/logo.png" alt="GAGE" width="88" />
@@ -9,9 +9,11 @@
 
 Trabaja en una pantalla en segundo plano que no ves, así que puedes seguir usando el móvil con normalidad.
 
-<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/Descargar%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK" /></a>
+<a href="https://github.com/hang3600/GAGE"><img src="../media/star-banner-v2.png" alt="¿Te gusta GAGE? Dale una estrella — haz clic en Star arriba a la derecha" width="620" /></a>
 
-<a href="https://github.com/hang3600/GAGE/stargazers"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=flat&logo=github&label=Star&color=1f6feb" alt="stars" /></a>
+<br/>
+<a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/badge/Descargar%20APK-Android%2011%2B-2ea043?style=for-the-badge&logo=android&logoColor=white" alt="Descargar APK" /></a> <a href="https://github.com/hang3600/GAGE"><img src="https://img.shields.io/github/stars/hang3600/GAGE?style=for-the-badge&logo=github&label=Star&color=FFD700&logoColor=white" alt="Star this repo" /></a>
+
 <a href="https://github.com/hang3600/GAGE/releases"><img src="https://img.shields.io/github/downloads/hang3600/GAGE/total?label=descargas&color=2ea043" alt="downloads" /></a>
 <a href="https://github.com/hang3600/GAGE/releases/latest"><img src="https://img.shields.io/github/v/release/hang3600/GAGE?include_prereleases&label=versi%C3%B3n" alt="version" /></a>
 <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-lightgrey" alt="license" /></a>
@@ -24,7 +26,7 @@ Trabaja en una pantalla en segundo plano que no ves, así que puedes seguir usan
 
 <br/>
 
-[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Español
+[English](../../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-Hant.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Español · [Türkçe](README.tr.md)
 
 <sub>Esta versión en español es una traducción del original en chino simplificado. Si ves algo que suena raro o que no coincide con el original, te agradecemos que lo corrijas con un PR.</sub>
 
@@ -163,6 +165,8 @@ Hay más respuestas en las [preguntas frecuentes](../faq.en.md).
 - **Sigue al autor**: X [@guoge](https://x.com/guoge)
 - **Informa de un problema**: [abre un issue](https://github.com/hang3600/GAGE/issues/new/choose); en la app, Acerca de GAGE › Enviar comentarios permite adjuntar información de diagnóstico
 - **Contribuye**: añade conocimiento de uso para una app o un sitio web (texto plano, sin programar) o contribuye con código; consulta la [guía de contribución](../../.github/CONTRIBUTING.md)
+
+<p align="center">⭐ Si GAGE te ahorra tiempo, dale una estrella para que más gente lo encuentre.</p>
 
 ## Star History
 

@@ -181,8 +181,16 @@ object DiagnosticsCollector {
             silent = settings.systemSilent.value,
             remembered = settings.systemService,
             services = SystemSpeech.services(app).map { svc ->
-                svc.component + (if (svc.open) "" else " (not exported)") + (svc.permission?.let { " needs $it" } ?: "")
+                // 它所在的应用自己有没有录音权限:识别服务说没有权限时,缺的常常是这一个,不是 GAGE 的
+                val mic = when (com.gage.assistant.voice.SpeechServiceMic.state(app, svc.component.substringBefore('/'))) {
+                    com.gage.assistant.voice.ServiceMic.Granted -> "granted"
+                    com.gage.assistant.voice.ServiceMic.Missing -> "NOT granted"
+                    com.gage.assistant.voice.ServiceMic.NotRequested -> "not requested"
+                    com.gage.assistant.voice.ServiceMic.Unknown -> "unknown"
+                }
+                svc.component + (if (svc.open) "" else " (not exported)") + (svc.permission?.let { " needs $it" } ?: "") + ", its own mic permission: $mic"
             },
+            defaultService = com.gage.assistant.voice.SpeechServiceMic.defaultService(app)?.flattenToShortString(),
         )
     }.getOrNull()
 

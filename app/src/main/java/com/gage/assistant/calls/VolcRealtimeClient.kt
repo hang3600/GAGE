@@ -17,6 +17,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
@@ -63,6 +68,10 @@ sealed interface VolcRealtimeEvent {
         val isFinal: Boolean,
         /** Only a complete, non-blank provider final can authorize call control. */
         val isCompleteFinal: Boolean = isFinal,
+        /** A late identified final is history, never control of the current speaking turn. */
+        val isCurrentTurn: Boolean = true,
+        /** Earlier captured instructions have not received a final or failure yet. */
+        val hasUnresolvedPriorTurn: Boolean = false,
     ) : VolcRealtimeEvent
     data object UserSpeechEnded : VolcRealtimeEvent
     /** Provider observations only; these do not start, stop, or retry a turn. */
@@ -74,6 +83,8 @@ sealed interface VolcRealtimeEvent {
     data object AssistantInterrupted : VolcRealtimeEvent
     data class AssistantTranscript(val delta: String) : VolcRealtimeEvent
     data object AssistantTextEnded : VolcRealtimeEvent
+    /** Only an enabled, validated tool call can reach the phone bridge. */
+    data class FunctionCall(val callId: String, val name: String, val arguments: JsonObject) : VolcRealtimeEvent
     data class Failed(val error: VolcRealtimeException) : VolcRealtimeEvent
     data object Closed : VolcRealtimeEvent
 }
@@ -91,7 +102,7 @@ class VolcRealtimeClient internal constructor(
     private val client = http.newBuilder().followRedirects(false).followSslRedirects(false)
         .retryOnConnectionFailure(false).build()
 
-    /** Returns after the provider acknowledges session.create, not just the HTTP upgrade. */
+    /** Returns after session.create and, when enabled, the phone tools update are acknowledged. */
     suspend fun connect(
         credentials: VolcRealtimeCredentials,
         config: VolcRealtimeConfig = VolcRealtimeConfig(),
@@ -128,17 +139,36 @@ class VolcRealtimeSession internal constructor(
     private val config: VolcRealtimeConfig,
     private val closeTimeoutMs: Long,
 ) : CallRealtimeSession {
-    private enum class Phase { CONNECTING, CREATING, ACTIVE, ENDING_SESSION, ENDING_SOCKET, ENDED }
+    private enum class Phase { CONNECTING, CREATING, CONFIGURING_TOOLS, ACTIVE, ENDING_SESSION, ENDING_SOCKET, ENDED }
     private var phase = Phase.CONNECTING
     private var socket: WebSocket? = null
     private var closeWatchdog: Job? = null
     private var sequence = 0L
     private var muted = false
+    private class ToolBatch(val ids: List<String>)
+    private class ToolCall(val batch: ToolBatch, val responseId: String?) {
+        var result: JsonObject? = null
+        var sent = false
+    }
+    // Never evict IDs: eviction would allow an old delivery to press the keys twice.
+    private val toolCalls = LinkedHashMap<String, ToolCall>()
     private var currentUserItem: String? = null
     private var userText = StringBuilder()
+    private var userTextTruncated = false
+    private var userTurnActive = false
+    private var unresolvedAnonymousTurn = false
+    private class UserItemState {
+        val text = StringBuilder()
+        var truncated = false
+        var started = false
+        var ended = false
+        var finalEmitted = false
+    }
+    private val userItems = LinkedHashMap<String, UserItemState>()
     private var audioActive = false
     private var audioId: String? = null
-    private var interruptedAudioId: String? = null
+    private val retiredResponseIds = LinkedHashSet<String>()
+    private var lastResponseId: String? = null
     private var waitForAudioStart = false
     private val ready = CompletableDeferred<Unit>()
     private val closed = CompletableDeferred<Unit>()
@@ -150,7 +180,8 @@ class VolcRealtimeSession internal constructor(
     /** Single consumer. Keep the collector responsive; overflowing the buffer ends the session. */
     override val events: Flow<VolcRealtimeEvent> = flow {
         check(collecting.compareAndSet(false, true)) { "Realtime events have one consumer" }
-        for (event in output) if (!discardPending) emit(event)
+        for (event in output) if (!discardPending && (event !is VolcRealtimeEvent.FunctionCall ||
+                canDeliverFunctionCall(event))) emit(event)
         emit(terminal)
     }
 
@@ -205,12 +236,22 @@ class VolcRealtimeSession internal constructor(
         return send(VolcRealtimeProtocol.mute(nextId(), muted)).also { if (it) this.muted = muted }
     }
 
+    /** Once per call ID. A provider batch is returned together after all its tools finish. */
+    @Synchronized override fun sendToolResult(callId: String, result: JsonObject): Boolean {
+        if (phase != Phase.ACTIVE || !config.enablePhoneDtmf ||
+            result.toString().length > VolcRealtimeProtocol.MAX_TOOL_RESULT_CHARS) return false
+        val call = toolCalls[callId] ?: return false
+        if (call.result != null || call.sent) return false
+        call.result = result
+        return flushToolBatch(call.batch)
+    }
+
     /** Stops local media immediately; waits briefly for session.closed before closing the socket. */
     @Synchronized override fun close() {
         if (phase == Phase.ENDED) return
         discardPending = true
         when (phase) {
-            Phase.ACTIVE, Phase.CREATING -> {
+            Phase.ACTIVE, Phase.CREATING, Phase.CONFIGURING_TOOLS -> {
                 phase = Phase.ENDING_SESSION
                 if (send(VolcRealtimeProtocol.close(nextId()))) armCloseWatchdog()
             }
@@ -226,7 +267,7 @@ class VolcRealtimeSession internal constructor(
     }
 
     @Synchronized private fun invalidFrame() {
-        if (phase == Phase.CREATING || phase == Phase.ACTIVE) abort(VolcRealtimeException(VolcRealtimeException.Kind.PROTOCOL))
+        if (phase == Phase.CREATING || phase == Phase.CONFIGURING_TOOLS || phase == Phase.ACTIVE) abort(VolcRealtimeException(VolcRealtimeException.Kind.PROTOCOL))
     }
 
     @Synchronized private fun received(text: String) {
@@ -236,11 +277,21 @@ class VolcRealtimeSession internal constructor(
         val type = frame.string("type")
         when (type) {
             VolcRealtimeProtocol.SESSION_CREATED -> if (phase == Phase.CREATING) {
+                if (config.enablePhoneDtmf) {
+                    phase = Phase.CONFIGURING_TOOLS
+                    send(VolcRealtimeProtocol.enablePhoneTools(nextId()))
+                } else {
+                    phase = Phase.ACTIVE
+                    ready.complete(Unit)
+                }
+            }
+            VolcRealtimeProtocol.SESSION_UPDATED -> if (phase == Phase.CONFIGURING_TOOLS) {
+                // Only one update is outstanding. event_id may identify the server event itself.
                 phase = Phase.ACTIVE
                 ready.complete(Unit)
             }
             VolcRealtimeProtocol.SESSION_CLOSED -> {
-                if (phase == Phase.CREATING) {
+                if (phase == Phase.CREATING || phase == Phase.CONFIGURING_TOOLS) {
                     abort(VolcRealtimeException(VolcRealtimeException.Kind.PROVIDER))
                 } else {
                     phase = Phase.ENDING_SOCKET
@@ -261,50 +312,110 @@ class VolcRealtimeSession internal constructor(
         if (phase != Phase.ACTIVE) return
         val responseId = frame.string("response_id")?.takeIf { it.isNotBlank() }
         when (type) {
+            VolcRealtimeProtocol.FUNCTION_CALL -> receiveFunctionCalls(frame, responseId)
             VolcRealtimeProtocol.INPUT_AUDIO_COMMITTED -> publish(VolcRealtimeEvent.InputAudioCommitted)
             VolcRealtimeProtocol.USER_STARTED -> {
-                currentUserItem = frame.string("item_id")?.takeIf { it.isNotEmpty() }
-                userText = StringBuilder()
+                val itemId = frame.string("item_id")?.takeIf { it.isNotBlank() }
+                val item = itemId?.let(::userItem)
+                if (item?.ended == true || item?.started == true) return
+                item?.started = true
+                // An anonymous partial cannot be recovered by item identity once replaced.
+                // Keep that uncertainty for the session instead of silently dropping a restriction.
+                if (currentUserItem == null && userTurnActive) {
+                    unresolvedAnonymousTurn = true
+                }
+                currentUserItem = itemId
+                userText = item?.text ?: StringBuilder()
+                userTextTruncated = item?.truncated ?: false
+                userTurnActive = true
                 interruptAudio()
                 publish(VolcRealtimeEvent.UserSpeaking)
             }
             VolcRealtimeProtocol.USER_DELTA -> {
-                val itemId = frame.string("item_id")?.takeIf { it.isNotEmpty() }
-                if (itemId != null && itemId != currentUserItem) {
+                val itemId = frame.string("item_id")?.takeIf { it.isNotBlank() }
+                val isNewItem = itemId != null && itemId !in userItems
+                val item = itemId?.let(::userItem)
+                if (item?.ended == true) return
+                val snapshot = asrText(frame) ?: return
+                if (isNewItem) {
+                    // Adopt an explicitly new ID, including a current anonymous turn. Known parked
+                    // items can keep accumulating history but must never reclaim the current lane.
+                    if (currentUserItem == null && userTurnActive && userText.isNotEmpty()) {
+                        item!!.text.append(userText)
+                        item.truncated = userTextTruncated
+                    }
                     currentUserItem = itemId
-                    userText = StringBuilder()
+                    userText = item!!.text
                 }
-                val delta = frame.string("delta") ?: return
-                val remaining = MAX_TRANSCRIPT_CHARS - userText.length
-                if (remaining > 0 && delta.isNotEmpty()) {
-                    userText.append(delta, 0, minOf(remaining, delta.length))
-                    publish(VolcRealtimeEvent.UserTranscript(userText.toString(), isFinal = false))
+                val text = item?.text ?: userText
+                // Seeduplex's official Web demo replaces the owner question for each ASR
+                // delta (setQuestion), while appending assistant text (appendAnswer). ASR
+                // events are full, revisable snapshots despite the event's "delta" name.
+                // Never infer this by text overlap: genuine repeated words must survive.
+                text.setLength(0)
+                text.append(snapshot, 0, minOf(MAX_TRANSCRIPT_CHARS, snapshot.length))
+                val truncated = snapshot.length > MAX_TRANSCRIPT_CHARS
+                item?.truncated = truncated
+                // Unidentified events retain the legacy in-order current lane; never guess an ID by delay.
+                if (itemId == null || itemId == currentUserItem) {
+                    userTurnActive = true
+                    userTextTruncated = truncated
+                    publish(VolcRealtimeEvent.UserTranscript(text.toString(), isFinal = false))
                 }
             }
             VolcRealtimeProtocol.USER_COMPLETED -> {
-                val explicitFinal = (frame.string("transcript") ?: frame.string("text"))?.takeIf { it.isNotBlank() }
-                val transcript = explicitFinal ?: userText.toString()
-                currentUserItem = null
-                userText = StringBuilder()
+                val itemId = frame.string("item_id")?.takeIf { it.isNotBlank() }
+                val item = itemId?.let(::userItem)
+                if (item?.finalEmitted == true) return
+                val isCurrent = itemId == null || itemId == currentUserItem
+                val explicitFinal = asrText(frame)?.takeIf { it.isNotBlank() }
+                val hasFinalText = ASR_TEXT_FIELDS.any { frame.string(it) != null }
+                val transcript = explicitFinal ?: (item?.text ?: userText).toString()
                 if (transcript.isNotBlank()) publish(VolcRealtimeEvent.UserTranscript(
                     transcript.take(MAX_TRANSCRIPT_CHARS),
                     isFinal = true,
-                    isCompleteFinal = explicitFinal != null && explicitFinal.length <= MAX_TRANSCRIPT_CHARS,
+                    // A payload-free completed event finalizes the latest full snapshot.
+                    // Explicitly blank results and truncated snapshots cannot authorize.
+                    isCompleteFinal = if (explicitFinal != null) explicitFinal.length <= MAX_TRANSCRIPT_CHARS
+                        else !hasFinalText && !(item?.truncated ?: userTextTruncated),
+                    isCurrentTurn = isCurrent,
+                    hasUnresolvedPriorTurn = unresolvedAnonymousTurn || userItems.any { (id, prior) ->
+                        id != (itemId ?: currentUserItem) && !prior.ended && (prior.started || prior.text.isNotBlank())
+                    },
                 ))
-                publish(VolcRealtimeEvent.UserSpeechEnded)
-                if (transcript.isBlank()) publish(VolcRealtimeEvent.UserTranscriptionEmpty)
+                (item ?: currentUserItem?.let(userItems::get))?.let {
+                    it.ended = true
+                    it.finalEmitted = transcript.isNotBlank()
+                    it.text.clear()
+                }
+                if (isCurrent) {
+                    finishCurrentUser()
+                    publish(VolcRealtimeEvent.UserSpeechEnded)
+                    if (transcript.isBlank()) publish(VolcRealtimeEvent.UserTranscriptionEmpty)
+                }
             }
             VolcRealtimeProtocol.USER_FAILED -> {
-                currentUserItem = null
-                userText = StringBuilder()
-                publish(VolcRealtimeEvent.UserSpeechEnded)
+                val itemId = frame.string("item_id")?.takeIf { it.isNotBlank() }
+                val item = itemId?.let(::userItem)
+                if (item?.ended == true) return
+                (item ?: currentUserItem?.let(userItems::get))?.let { it.ended = true }
+                if (itemId == null || itemId == currentUserItem) {
+                    finishCurrentUser()
+                    publish(VolcRealtimeEvent.UserSpeechEnded)
+                }
                 publish(VolcRealtimeEvent.UserTranscriptionFailed)
             }
-            VolcRealtimeProtocol.TEXT_DELTA -> frame.string("delta")?.takeIf { it.isNotEmpty() }?.let {
+            VolcRealtimeProtocol.TEXT_DELTA -> if (!isRetiredResponse(responseId)) frame.string("delta")?.takeIf { it.isNotEmpty() }?.let {
+                acceptResponseIdentity(responseId)
                 publish(VolcRealtimeEvent.AssistantTranscript(it))
             }
-            VolcRealtimeProtocol.TEXT_DONE -> publish(VolcRealtimeEvent.AssistantTextEnded)
-            VolcRealtimeProtocol.AUDIO_STARTED -> if (responseId == null || responseId != interruptedAudioId) {
+            VolcRealtimeProtocol.TEXT_DONE -> if (!isRetiredResponse(responseId)) {
+                acceptResponseIdentity(responseId)
+                publish(VolcRealtimeEvent.AssistantTextEnded)
+            }
+            VolcRealtimeProtocol.AUDIO_STARTED -> if (!isRetiredResponse(responseId)) {
+                acceptResponseIdentity(responseId)
+                if (responseId != null && audioId != null && responseId != audioId) retireResponse(audioId)
                 waitForAudioStart = false
                 if (!audioActive || (responseId != null && responseId != audioId)) {
                     audioId = responseId
@@ -313,17 +424,21 @@ class VolcRealtimeSession internal constructor(
                 }
             }
             VolcRealtimeProtocol.AUDIO_DELTA -> {
-                if (waitForAudioStart || (responseId != null && responseId == interruptedAudioId)) return
+                if (waitForAudioStart || isRetiredResponse(responseId)) return
                 val pcm = VolcRealtimeProtocol.pcm(frame) ?: run { invalidFrame(); return }
                 if (pcm.isEmpty()) return
+                acceptResponseIdentity(responseId)
                 if (!audioActive) {
                     audioActive = true
                     publish(VolcRealtimeEvent.AssistantAudioStarted)
                 }
-                if (responseId != null) audioId = responseId
+                if (responseId != null) {
+                    if (audioId != null && responseId != audioId) retireResponse(audioId)
+                    audioId = responseId
+                }
                 publish(VolcRealtimeEvent.Audio(pcm))
             }
-            VolcRealtimeProtocol.AUDIO_DONE -> if (audioActive && (responseId == null || responseId == audioId || audioId == null)) {
+            VolcRealtimeProtocol.AUDIO_DONE -> if (!isRetiredResponse(responseId) && audioActive && (responseId == null || responseId == audioId || audioId == null)) {
                 audioActive = false
                 audioId = null
                 publish(VolcRealtimeEvent.AssistantAudioEnded)
@@ -331,7 +446,7 @@ class VolcRealtimeSession internal constructor(
             VolcRealtimeProtocol.CANCELED -> {
                 // A late cancellation for an older response must not flush the replacement.
                 val currentId = audioId
-                if (responseId != null && (responseId == interruptedAudioId ||
+                if (responseId != null && (isRetiredResponse(responseId) ||
                         (currentId != null && responseId != currentId))) return
                 interruptAudio()
                 publish(VolcRealtimeEvent.AssistantInterrupted)
@@ -339,9 +454,116 @@ class VolcRealtimeSession internal constructor(
         }
     }
 
+    private fun receiveFunctionCalls(frame: JsonObject, responseId: String?) {
+        if (!config.enablePhoneDtmf) { invalidFrame(); return }
+        val items = frame["items"] as? JsonArray
+        if (items == null || items.size !in 1..VolcRealtimeProtocol.MAX_FUNCTION_BATCH) {
+            invalidFrame(); return
+        }
+        // Validate the complete envelope before publishing anything that can press a key.
+        val parsed = items.map { element ->
+            val item = element as? JsonObject ?: run { invalidFrame(); return }
+            val id = item.string("call_id") ?: run { invalidFrame(); return }
+            if (!VolcRealtimeProtocol.validCallId(id)) { invalidFrame(); return }
+            id to item
+        }
+        if (parsed.groupBy { it.first }.values.any { group -> group.map { it.second }.distinct().size > 1 }) {
+            invalidFrame(); return
+        }
+        val newCalls = parsed.distinctBy { it.first }.filter { it.first !in toolCalls }
+        if (toolCalls.size + newCalls.size > VolcRealtimeProtocol.MAX_FUNCTION_CALLS) {
+            invalidFrame(); return
+        }
+        if (newCalls.isEmpty()) return // At-most-once, including failed or still-running calls.
+        val batch = ToolBatch(newCalls.map { it.first })
+        newCalls.forEach { (id, _) -> toolCalls[id] = ToolCall(batch, responseId) }
+        val stale = isRetiredResponse(responseId)
+        if (!stale) acceptResponseIdentity(responseId)
+        for ((id, item) in newCalls) {
+            val name = item.string("name")
+            val rawArguments = item.string("arguments")
+            val arguments = if (rawArguments != null && rawArguments.length <= VolcRealtimeProtocol.MAX_FUNCTION_ARGUMENT_CHARS) {
+                try { Json.parseToJsonElement(rawArguments) as? JsonObject } catch (_: IllegalArgumentException) { null }
+            } else null
+            val error = when {
+                stale -> "stale_response"
+                name != VolcRealtimeProtocol.DTMF_FUNCTION -> "unsupported_tool"
+                arguments == null || !VolcRealtimeProtocol.validDtmfArguments(arguments) -> "invalid_arguments"
+                else -> null
+            }
+            if (error != null) {
+                toolCalls.getValue(id).result = buildJsonObject { put("ok", false); put("error", error) }
+            } else {
+                publish(VolcRealtimeEvent.FunctionCall(id, name!!, arguments!!))
+                if (phase != Phase.ACTIVE) return
+            }
+        }
+        flushToolBatch(batch)
+    }
+
+    @Synchronized private fun canDeliverFunctionCall(event: VolcRealtimeEvent.FunctionCall): Boolean {
+        if (phase != Phase.ACTIVE) return false
+        val call = toolCalls[event.callId] ?: return false
+        if (call.sent || call.result != null) return false
+        if (!isRetiredResponse(call.responseId)) return true
+        // A queued call may become stale while its consumer is handling earlier audio.
+        call.result = buildJsonObject { put("ok", false); put("error", "stale_response") }
+        flushToolBatch(call.batch)
+        return false
+    }
+
+    private fun flushToolBatch(batch: ToolBatch): Boolean {
+        val calls = batch.ids.map { toolCalls.getValue(it) }
+        if (calls.any { it.sent }) return false
+        if (calls.any { it.result == null }) return true
+        val sent = send(VolcRealtimeProtocol.toolResults(nextId(), batch.ids.map { it to toolCalls.getValue(it).result!! }))
+        if (sent) calls.forEach { it.sent = true; it.result = null }
+        return sent
+    }
+
+    private fun userItem(id: String): UserItemState {
+        userItems[id]?.let { return it }
+        if (userItems.size >= MAX_TRACKED_USER_ITEMS) {
+            val oldest = userItems.keys.firstOrNull { it != currentUserItem } ?: userItems.keys.first()
+            userItems.remove(oldest)?.let { evicted ->
+                if (!evicted.ended && (evicted.started || evicted.text.isNotBlank())) unresolvedAnonymousTurn = true
+            }
+        }
+        return UserItemState().also { userItems[id] = it }
+    }
+
+    private fun finishCurrentUser() {
+        currentUserItem = null
+        userText = StringBuilder()
+        userTextTruncated = false
+        userTurnActive = false
+    }
+
+    // Same field priority as the official Seeduplex Web demo's extractEventText.
+    private fun asrText(frame: JsonObject): String? = ASR_TEXT_FIELDS.firstNotNullOfOrNull { key ->
+        frame.string(key)?.takeIf { it.isNotEmpty() }
+    }
+
+    private fun isRetiredResponse(id: String?): Boolean = id != null && id in retiredResponseIds
+
+    private fun acceptResponseIdentity(id: String?) {
+        if (id == null) return
+        if (lastResponseId != null && id != lastResponseId) retireResponse(lastResponseId)
+        lastResponseId = id
+    }
+
+    private fun retireResponse(id: String?) {
+        if (id == null) return
+        retiredResponseIds.add(id)
+        if (retiredResponseIds.size > MAX_RETIRED_RESPONSES) retiredResponseIds.remove(retiredResponseIds.first())
+    }
+
     private fun interruptAudio() {
+        // Text can arrive before synthesis starts. Retire that observed identity too.
+        retireResponse(lastResponseId)
+        lastResponseId = null
         if (!audioActive) return
-        interruptedAudioId = audioId
+        retireResponse(audioId)
         audioActive = false
         audioId = null
         waitForAudioStart = true
@@ -349,7 +571,7 @@ class VolcRealtimeSession internal constructor(
 
     @Synchronized private fun closing(webSocket: WebSocket, code: Int) {
         if (phase == Phase.ENDED) return
-        if (phase == Phase.CONNECTING || phase == Phase.CREATING || (!discardPending && code != 1000)) {
+        if (phase == Phase.CONNECTING || phase == Phase.CREATING || phase == Phase.CONFIGURING_TOOLS || (!discardPending && code != 1000)) {
             abort(VolcRealtimeException(VolcRealtimeException.Kind.NETWORK, code.toLong()))
             return
         }
@@ -405,8 +627,11 @@ class VolcRealtimeSession internal constructor(
     }
 
     private companion object {
+        val ASR_TEXT_FIELDS = listOf("text", "delta", "transcript", "content")
         const val MAX_SEND_QUEUE_BYTES = 32 * 1024 // Well below OkHttp's 16 MiB default WebSocket queue.
         const val MAX_TRANSCRIPT_CHARS = 16_384
+        const val MAX_TRACKED_USER_ITEMS = 64
+        const val MAX_RETIRED_RESPONSES = 64
         val cleanupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     }
 }

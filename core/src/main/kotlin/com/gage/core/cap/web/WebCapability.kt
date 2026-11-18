@@ -1,5 +1,6 @@
 package com.gage.core.cap.web
 
+import com.gage.core.agent.AttachedPage
 import com.gage.core.capability.Capability
 import com.gage.core.capability.CapabilityKey
 import com.gage.core.capability.CapabilityStatus

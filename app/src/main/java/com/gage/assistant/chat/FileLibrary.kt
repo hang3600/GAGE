@@ -2,7 +2,7 @@ package com.gage.assistant.chat
 
 import com.gage.core.agent.AttachmentLines
 import com.gage.core.agent.QuoteMessage
-import com.gage.core.cap.web.AttachedPage
+import com.gage.core.agent.AttachedPage
 
 /** 已保存消息里的文件记录。只读对话，不检查文件是否仍可打开。 */
 class FileLibrary(private val conversations: ConversationStore) {

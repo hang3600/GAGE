@@ -88,6 +88,7 @@ import com.gage.assistant.ui.components.FooterNote
 import com.gage.assistant.ui.components.ProgressDots
 import com.gage.assistant.ui.theme.GageType
 import com.gage.assistant.ui.theme.GageShapes
+import com.gage.assistant.ui.theme.GageRadius
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -285,7 +286,7 @@ fun PhoneSetupContent(
                             Text(PhoneSetupCopy.UNAVAILABLE, style = GageType.Body, fontWeight = FontWeight.SemiBold, color = c.ink)
                             Text(
                                 PhoneSetupCopy.UNAVAILABLE_REASON, Modifier.padding(top = 8.dp),
-                                fontSize = 14.5.sp, lineHeight = 23.sp, color = c.ink2,
+                                style = GageType.Body, color = c.ink2,
                             )
                         }
                     }
@@ -298,7 +299,7 @@ fun PhoneSetupContent(
                     } else {
                         Text(
                             PhoneSetupCopy.INTRO, Modifier.padding(top = 4.dp, bottom = 16.dp),
-                            fontSize = 14.5.sp, lineHeight = 23.sp, color = c.ink2,
+                            style = GageType.Body, color = c.ink2,
                         )
                     }
                     GroupCard {
@@ -363,12 +364,12 @@ fun PhoneSetupContent(
 private fun UsbStartCard(restart: HelperRestart, command: String, onCopy: () -> Unit) {
     val c = GageTheme.colors
     val (title, body) = PhoneSetupCopy.usbCard(restart)
-    Column(Modifier.padding(top = 10.dp).fillMaxWidth().background(c.accentSoft, RoundedCornerShape(12.dp)).padding(12.dp).testTag("setup-usb")) {
-        Text(title, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = c.ink)
-        Text(body, Modifier.padding(top = 2.dp), fontSize = 13.sp, lineHeight = 18.sp, color = c.ink2)
+    Column(Modifier.padding(top = 10.dp).fillMaxWidth().background(c.accentSoft, GageShapes.Chip).padding(12.dp).testTag("setup-usb")) {
+        Text(title, style = GageType.Body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
+        Text(body, Modifier.padding(top = 2.dp), style = GageType.Caption, color = c.ink2)
         Text(
-            command, Modifier.padding(top = 8.dp).fillMaxWidth().background(c.fill, RoundedCornerShape(10.dp)).padding(10.dp).testTag("setup-usb-command"),
-            fontFamily = FontFamily.Monospace, fontSize = 12.sp, lineHeight = 17.sp, color = c.ink,
+            command, Modifier.padding(top = 8.dp).fillMaxWidth().background(c.fill, GageShapes.Tile).padding(10.dp).testTag("setup-usb-command"),
+            fontFamily = FontFamily.Monospace, style = GageType.Hint, color = c.ink,
         )
         PillButton(PhoneSetupCopy.USB_COPY, primary = false, tag = "setup-usb-copy", onClick = onCopy)
     }
@@ -412,7 +413,7 @@ private fun StepBadge(n: Int, mark: StepMark) {
         when (mark) {
             StepMark.Done -> Icon(GageIcons.Check, null, Modifier.size(15.dp), tint = c.onAccent)
             StepMark.Failed -> Icon(GageIcons.Exclaim, null, Modifier.size(15.dp), tint = c.onAccent)
-            else -> Text("$n", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (mark == StepMark.Todo || mark == StepMark.Skipped) c.ink3 else c.onAccent)
+            else -> Text("$n", style = GageType.Caption.copy(fontWeight = FontWeight.Bold), color = if (mark == StepMark.Todo || mark == StepMark.Skipped) c.ink3 else c.onAccent)
         }
     }
 }
@@ -440,10 +441,10 @@ private fun CurrentStepBody(
     view.failure?.let { f ->
         val fc = PhoneSetupCopy.failure(f.reason)
         Column(
-            Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.badSoft, RoundedCornerShape(12.dp)).padding(12.dp),
+            Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.badSoft, GageShapes.Chip).padding(12.dp),
         ) {
-            Text(fc.title, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = GageTheme.colors.bad)
-            Text(fc.body, Modifier.padding(top = 2.dp), fontSize = 13.sp, lineHeight = 18.sp, color = GageTheme.colors.ink2)
+            Text(fc.title, style = GageType.Body.copy(fontWeight = FontWeight.SemiBold), color = GageTheme.colors.bad)
+            Text(fc.body, Modifier.padding(top = 2.dp), style = GageType.Caption, color = GageTheme.colors.ink2)
         }
         // 要再运行 USB 命令时,下面的卡片里就有命令和复制按钮,不再重复一个
         if (f.fix != BuiltinShellFix.RunUsbCommand || !view.usbFallback) {
@@ -457,9 +458,9 @@ private fun CurrentStepBody(
     view.suspect?.let { s ->
         Text(
             PhoneSetupCopy.suspect(s),
-            Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.warnSoft, RoundedCornerShape(12.dp)).padding(12.dp)
+            Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.warnSoft, GageShapes.Chip).padding(12.dp)
                 .testTag("setup-suspect"),
-            fontSize = 13.sp, lineHeight = 18.sp, color = GageTheme.colors.ink,
+            style = GageType.Caption, color = GageTheme.colors.ink,
         )
         PillButton(PhoneSetupCopy.goBackTo(s.step), primary = view.failure == null, tag = "setup-suspect-back") { onRevisit(s.step) }
     }
@@ -468,20 +469,20 @@ private fun CurrentStepBody(
     if (step == SetupStep.PairingCode) {
         when (view.notifyIssue) {
             PairingNotifyIssue.NotificationsOff -> {
-                Text(PhoneSetupCopy.NEED_NOTIFICATIONS, Modifier.padding(top = 8.dp), fontSize = 13.sp, lineHeight = 18.sp, color = GageTheme.colors.warn)
+                Text(PhoneSetupCopy.NEED_NOTIFICATIONS, Modifier.padding(top = 8.dp), style = GageType.Caption, color = GageTheme.colors.warn)
                 PillButton(PhoneSetupCopy.ALLOW_NOTIFICATIONS, primary = fixNotificationsFirst, tag = "setup-notify-fix") { onAllowNotifications() }
             }
             PairingNotifyIssue.ChannelOff -> {
-                Text(PhoneSetupCopy.PAIRING_CHANNEL_OFF, Modifier.padding(top = 8.dp), fontSize = 13.sp, lineHeight = 18.sp, color = GageTheme.colors.warn)
+                Text(PhoneSetupCopy.PAIRING_CHANNEL_OFF, Modifier.padding(top = 8.dp), style = GageType.Caption, color = GageTheme.colors.warn)
                 PillButton(PhoneSetupCopy.OPEN_PAIRING_CHANNEL, primary = fixNotificationsFirst, tag = "setup-notify-fix") { onOpenPairingChannel() }
             }
             // 不弹出也能下拉去填:只提醒,不抢主按钮;无障碍开着时用不上通知,不提
             PairingNotifyIssue.NotHeadsUp -> if (!view.autoRead) {
                 Text(
                     PhoneSetupCopy.PAIRING_LOWERED,
-                    Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.warnSoft, RoundedCornerShape(12.dp)).padding(12.dp)
+                    Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.warnSoft, GageShapes.Chip).padding(12.dp)
                         .testTag("setup-pairing-lowered"),
-                    fontSize = 13.sp, lineHeight = 18.sp, color = GageTheme.colors.ink,
+                    style = GageType.Caption, color = GageTheme.colors.ink,
                 )
                 PillButton(PhoneSetupCopy.OPEN_HEADS_UP, primary = false, tag = "setup-pairing-lowered-open") { onOpenPairingChannel() }
             }
@@ -489,15 +490,15 @@ private fun CurrentStepBody(
         }
         if (headsUpLowered && !view.needsNotifications) {
             Column(
-                Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.warnSoft, RoundedCornerShape(12.dp)).padding(12.dp)
+                Modifier.padding(top = 10.dp).fillMaxWidth().background(GageTheme.colors.warnSoft, GageShapes.Chip).padding(12.dp)
                     .testTag("setup-heads-up"),
             ) {
-                Text(PhoneSetupCopy.HEADS_UP_LOWERED, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = GageTheme.colors.warn)
+                Text(PhoneSetupCopy.HEADS_UP_LOWERED, style = GageType.Body.copy(fontWeight = FontWeight.SemiBold), color = GageTheme.colors.warn)
             }
             PillButton(PhoneSetupCopy.OPEN_HEADS_UP, primary = false, tag = "setup-heads-up-open") { onOpenHeadsUp() }
         }
         if (view.autoRead) AutoReadHint() else NotifyGuide()
-        if (view.portFound && !view.autoRead) Text(PhoneSetupCopy.PORT_FOUND, Modifier.padding(top = 8.dp), fontSize = 13.sp, color = GageTheme.colors.ok)
+        if (view.portFound && !view.autoRead) Text(PhoneSetupCopy.PORT_FOUND, Modifier.padding(top = 8.dp), style = GageType.Caption, color = GageTheme.colors.ok)
     }
     // 无障碍一步推荐跳过:配对后 GAGE 自己打开,也不会被「受限制的设置」拦住
     val a11y = step == SetupStep.Accessibility
@@ -516,7 +517,7 @@ private fun CurrentStepBody(
 private fun LinkText(text: String, tag: String?, onClick: () -> Unit) {
     Text(
         text, Modifier.padding(top = 6.dp).clickable(onClick = onClick).padding(vertical = 4.dp).then(if (tag != null) Modifier.testTag(tag) else Modifier),
-        fontSize = 13.sp, color = GageTheme.colors.accent,
+        style = GageType.Caption, color = GageTheme.colors.accent,
     )
 }
 
@@ -525,15 +526,15 @@ private fun LinkText(text: String, tag: String?, onClick: () -> Unit) {
 private fun AutoReadHint() {
     val c = GageTheme.colors
     Row(
-        Modifier.padding(top = 10.dp).fillMaxWidth().background(c.okSoft, RoundedCornerShape(12.dp))
+        Modifier.padding(top = 10.dp).fillMaxWidth().background(c.okSoft, GageShapes.Chip)
             .padding(12.dp).testTag("setup-pairing-hint"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Icon(GageIcons.Check, null, Modifier.size(20.dp), tint = c.ok)
         Column {
-            Text(PhoneSetupCopy.AUTO_READ_HINT, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = c.ink)
+            Text(PhoneSetupCopy.AUTO_READ_HINT, style = GageType.Body.copy(fontWeight = FontWeight.SemiBold), color = c.ink)
             // 有的系统一进设置就停掉 GAGE 的无障碍、冻结后台:读不到时填码通知已经在通知栏里了
-            Text(PhoneSetupCopy.AUTO_READ_FALLBACK, Modifier.padding(top = 4.dp), fontSize = 13.sp, lineHeight = 18.sp, color = c.ink2)
+            Text(PhoneSetupCopy.AUTO_READ_FALLBACK, Modifier.padding(top = 4.dp), style = GageType.Caption, color = c.ink2)
         }
     }
 }
@@ -544,17 +545,17 @@ private fun NotifyGuide() {
     val c = GageTheme.colors
     val icons = listOf(GageIcons.Phone, GageIcons.Bell, GageIcons.Key)
     Column(
-        Modifier.padding(top = 10.dp).fillMaxWidth().background(c.accentSoft, RoundedCornerShape(12.dp))
+        Modifier.padding(top = 10.dp).fillMaxWidth().background(c.accentSoft, GageShapes.Chip)
             .padding(12.dp).testTag("setup-pairing-guide"),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         PhoneSetupCopy.NOTIFY_GUIDE.forEachIndexed { i, line ->
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Box(Modifier.size(22.dp).background(c.accent, CircleShape), contentAlignment = Alignment.Center) {
-                    Text("${i + 1}", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = c.onAccent)
+                    Text("${i + 1}", style = GageType.Hint.copy(fontWeight = FontWeight.Bold), color = c.onAccent)
                 }
                 Icon(icons[i], null, Modifier.size(18.dp), tint = c.accent)
-                Text(line, Modifier.weight(1f), fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium, color = c.ink)
+                Text(line, Modifier.weight(1f), style = GageType.Body.copy(fontWeight = FontWeight.Medium), color = c.ink)
             }
         }
     }
@@ -569,10 +570,10 @@ private fun ManualCode(askPort: Boolean, onSubmit: (String, Int?) -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     Text(
         PhoneSetupCopy.MANUAL_TOGGLE, Modifier.padding(top = 8.dp).clickable { open = !open }.padding(vertical = 4.dp).testTag("setup-manual"),
-        fontSize = 13.sp, color = GageTheme.colors.accent,
+        style = GageType.Caption, color = GageTheme.colors.accent,
     )
     if (!open) return
-    Text(PhoneSetupCopy.MANUAL_HINT, fontSize = 12.5.sp, lineHeight = 17.sp, color = GageTheme.colors.ink3)
+    Text(PhoneSetupCopy.MANUAL_HINT, style = GageType.Hint, color = GageTheme.colors.ink3)
     OutlinedTextField(
         code, { code = it; error = null }, Modifier.fillMaxWidth().padding(top = 6.dp).keepsKeyboard().testTag("setup-code"),
         label = { Text(PhoneSetupCopy.CODE_LABEL) }, singleLine = true,
@@ -585,7 +586,7 @@ private fun ManualCode(askPort: Boolean, onSubmit: (String, Int?) -> Unit) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         )
     }
-    error?.let { Text(it, Modifier.padding(top = 4.dp), fontSize = 12.5.sp, color = GageTheme.colors.bad) }
+    error?.let { Text(it, Modifier.padding(top = 4.dp), style = GageType.Hint, color = GageTheme.colors.bad) }
     PillButton(PhoneSetupCopy.SUBMIT, primary = true, tag = "setup-submit") {
         val c = PairingCode.normalize(code)
         val p = if (askPort && port.isNotBlank()) PairingCode.port(port) else null
@@ -632,7 +633,7 @@ private fun WorkingLine(scanning: Boolean) {
         CircularProgressIndicator(Modifier.size(16.dp), color = GageTheme.colors.accent, strokeWidth = 2.dp)
         Text(
             if (scanning) PhoneSetupCopy.SCANNING_PORTS else PhoneSetupCopy.WORKING, Modifier.testTag("setup-working"),
-            fontSize = 13.5.sp, color = GageTheme.colors.ink2,
+            style = GageType.Caption, color = GageTheme.colors.ink2,
         )
     }
 }
@@ -687,10 +688,10 @@ fun PhoneSetupLine(onOpen: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Text(PhoneSetupCopy.DEGRADED_LINE, Modifier.weight(1f), fontSize = 13.sp, lineHeight = 18.sp, color = GageTheme.colors.ink2)
+        Text(PhoneSetupCopy.DEGRADED_LINE, Modifier.weight(1f), style = GageType.Caption, color = GageTheme.colors.ink2)
         Text(
             PhoneSetupCopy.DEGRADED_ACTION, Modifier.clickable(onClick = onOpen).padding(4.dp).testTag("phone-setup-open"),
-            fontSize = 14.sp, fontWeight = FontWeight.SemiBold, color = GageTheme.colors.accent,
+            style = GageType.Body.copy(fontWeight = FontWeight.SemiBold), color = GageTheme.colors.accent,
         )
     }
 }

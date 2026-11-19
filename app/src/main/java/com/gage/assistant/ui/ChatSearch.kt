@@ -186,4 +186,4 @@ internal fun matchRanges(text: String, terms: List<String>): List<IntRange> {
     return merged
 }
 
-private val SearchText = GageType.Body.copy(fontSize = 14.sp)
+private val SearchText = GageType.Body

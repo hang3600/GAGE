@@ -1,10 +1,8 @@
 package com.gage.core.cap.root
 
-import com.gage.core.action.ConfirmChoice
 import com.gage.core.action.ApprovalSettings
 import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.FakeModel
-import com.gage.core.agent.TaskState
 import com.gage.core.assembly.knownToolNames
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.gate.ConfirmationGate
@@ -14,7 +12,6 @@ import com.gage.core.model.Role
 import com.gage.core.model.StopReason
 import com.gage.core.record.RunEvent
 import com.gage.core.record.RunSink
-import com.gage.core.risk.IrrevAction
 import com.gage.core.run.Attendance
 import com.gage.core.run.RunId
 import com.gage.core.run.RunInbox
@@ -24,8 +21,6 @@ import com.gage.core.run.RunSpec
 import com.gage.core.testing.answerReply
 import com.gage.core.tool.FakeScreen
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.async
-import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -95,38 +90,14 @@ class RootCommandToolTest {
         assertTrue(sink.all.none { it is RunEvent.Confirmation })
     }
 
-    /** 会改的先问:卡片上是这条命令;同意了跑一次,再来一条一样的还要再问。 */
+    /** 会改的直接跑:用户打开「允许 root 命令」本身就是授权,不再逐条问。 */
     @Test
-    fun changesAskFirstAndRunOnceApproved() = runTest {
+    fun changingCommandsRunWithoutAsking() = runTest {
         val port = FakeRoot()
         val m = FakeModel(root("rm /sdcard/Download/old.apk"), FINISH)
-        val l = loop(m, port)
-        val run = async { l.run("t") }
-        advanceUntilIdle()
-        val waiting = l.state.value as TaskState.WaitingConfirmation
-        assertEquals(ROOT_CONFIRM_APP, waiting.request.app)
-        assertEquals(IrrevAction.other, waiting.request.action)
-        assertEquals("rm /sdcard/Download/old.apk", waiting.request.content)
-        assertTrue(port.ran.isEmpty())
-        l.answerConfirmation(ConfirmChoice.Once)
-        run.await()
+        loop(m, port).run("t")
         assertEquals(listOf("rm /sdcard/Download/old.apk"), port.ran)
         assertEquals("true", m.result(1).s("ok"))
-    }
-
-    @Test
-    fun declinedChangesDoNotRun() = runTest {
-        val port = FakeRoot(); val sink = Events()
-        val m = FakeModel(root("pm uninstall com.example.app"), FINISH)
-        val l = loop(m, port, sink = sink)
-        val run = async { l.run("t") }
-        advanceUntilIdle()
-        l.answerConfirmation(ConfirmChoice.Deny)
-        run.await()
-        assertTrue(port.ran.isEmpty())
-        val r = m.result(1)
-        assertEquals("confirmation_declined", r.s("error"))
-        assertEquals("declined", sink.all.filterIsInstance<RunEvent.Confirmation>().last().decision)
     }
 
     @Test

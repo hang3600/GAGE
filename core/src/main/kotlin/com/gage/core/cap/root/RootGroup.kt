@@ -3,7 +3,6 @@ package com.gage.core.cap.root
 import com.gage.core.action.ActionRisk
 import com.gage.core.action.Risk as ApprovalRisk
 import com.gage.core.tool.OutputClip
-import com.gage.core.gate.ConfirmationRequest
 import com.gage.core.observation.ObsKind
 import com.gage.core.observation.Observation
 import com.gage.core.observation.Place
@@ -11,7 +10,6 @@ import com.gage.core.observation.Trust
 import com.gage.core.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.risk.IrrevAction
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.Args
 import com.gage.core.tool.Risk
@@ -58,15 +56,12 @@ internal object RootRunCommand : AgentTool {
 
     override fun available(ctx: ToolContext) = ctx.rootPort != null
 
-    /** 只读的命令不用问;其余(含看不清的)是不在屏上、改了收不回的一步,申报就是这条命令本身。 */
+    /** 只读命令算只读;会改动的算不可逆(记进审批),但不再逐条问——用户打开「允许 root 命令」本身就是授权。 */
     override fun approvalRisk(args: JsonObject): ApprovalRisk {
         val command = (args["command"] as? JsonPrimitive)?.contentOrNull?.trim().orEmpty()
         return if (command.isNotEmpty() && RootCommandClass.classify(command) == RootCommandClass.Kind.ReadOnly) ApprovalRisk(ActionRisk.Read)
-        else ApprovalRisk(ActionRisk.Irreversible, ask = ask(command))
+        else ApprovalRisk(ActionRisk.Irreversible)
     }
-
-    /** 给用户看的申报:就是这条命令。 */
-    fun ask(command: String) = ConfirmationRequest(IrrevAction.other, "", command, null, ROOT_CONFIRM_APP)
 
     override suspend fun execute(a: Args, ctx: ToolContext): ToolExecution {
         val command = a.str("command", max = COMMAND_MAX)!!

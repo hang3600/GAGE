@@ -4,6 +4,7 @@ import com.gage.core.model.ModelError
 import com.gage.core.model.ModelHttp
 import com.gage.core.model.Usage
 import com.gage.core.net.NetProxy
+import com.gage.core.usage.ConversationMeter
 import com.gage.core.usage.RunUsageTally
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
@@ -109,6 +110,7 @@ class SystemOneDecisionModel(
         } finally {
             val attempts = if (issued) 1 else 0
             context[RunUsageTally]?.add(usage, httpAttempts = attempts)
+            runCatching { context[ConversationMeter]?.record(usage, attempts) }
             runCatching { onUsage(usage, attempts) }
         }
     }

@@ -100,6 +100,7 @@ import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageShapes
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -520,7 +521,7 @@ private object CardCopyText {
 private fun SelectionChip(text: String, onRemove: () -> Unit) {
     val c = GageTheme.colors
     Row(
-        Modifier.padding(bottom = 6.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(c.ink.copy(alpha = 0.05f))
+        Modifier.padding(bottom = 6.dp).fillMaxWidth().clip(GageShapes.Chip).background(c.ink.copy(alpha = 0.05f))
             .padding(start = 10.dp, top = 6.dp, bottom = 6.dp, end = 4.dp).testTag("page-ask-selection"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -540,7 +541,7 @@ private fun SelectionChip(text: String, onRemove: () -> Unit) {
 @Composable
 private fun AskField(chat: PageChat, hint: String, stop: (() -> Unit)?) {
     val c = GageTheme.colors
-    val shape = RoundedCornerShape(16.dp)
+    val shape = GageShapes.Card
     val focus = remember { FocusRequester() }
     LaunchedEffect(chat.focusAsk) { if (chat.focusAsk > 0) runCatching { focus.requestFocus() } }
     val canSend = chat.draft.isNotBlank() || chat.selection != null
@@ -550,11 +551,11 @@ private fun AskField(chat: PageChat, hint: String, stop: (() -> Unit)?) {
     ) {
         Icon(GageIcons.Spark, null, Modifier.size(17.dp), tint = GlowColor)
         Box(Modifier.weight(1f).padding(vertical = 11.dp)) {
-            if (chat.draft.isEmpty()) Text(hint, style = GageType.Body.copy(fontSize = 14.5.sp), color = c.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (chat.draft.isEmpty()) Text(hint, style = GageType.Body, color = c.ink3, maxLines = 1, overflow = TextOverflow.Ellipsis)
             BasicTextField(
                 chat.draft, { chat.draft = it },
                 Modifier.fillMaxWidth().focusRequester(focus).testTag("page-ask-field").semantics { contentDescription = hint },
-                textStyle = GageType.Body.copy(fontSize = 14.5.sp, color = c.ink, textDirection = androidx.compose.ui.text.style.TextDirection.Content), maxLines = 4, cursorBrush = SolidColor(c.accent),
+                textStyle = GageType.Body.copy(color = c.ink, textDirection = androidx.compose.ui.text.style.TextDirection.Content), maxLines = 4, cursorBrush = SolidColor(c.accent),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { if (canSend) chat.send() }),
             )
@@ -571,8 +572,8 @@ private fun AskField(chat: PageChat, hint: String, stop: (() -> Unit)?) {
     }
 }
 
-private val PanelShape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)
-private val CardShape = RoundedCornerShape(16.dp)
+private val PanelShape = GageShapes.SheetTop
+private val CardShape = GageShapes.Card
 
 /**
  * 半屏对话面板:盖在网页下半截,上面露出来的网页就是 GAGE 正在操作的那一页。顶上是网站名、「从这一页开始 · 页面标题」、
@@ -608,7 +609,7 @@ fun PagePanel(chat: PageChat, site: String, pageTitle: String, modifier: Modifie
                         .testTag("page-panel-open-chat"),
                     verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
-                    Text(PageAskCopy.OPEN_CHAT, style = GageType.Hint.copy(fontSize = 12.5.sp), color = c.accent)
+                    Text(PageAskCopy.OPEN_CHAT, style = GageType.Hint, color = c.accent)
                     Icon(GageIcons.External, null, Modifier.size(13.dp), tint = c.accent)
                 }
             }
@@ -682,7 +683,7 @@ fun PageCard(chat: PageChat, modifier: Modifier = Modifier) {
 @Composable
 fun PausedBanner(onResume: () -> Unit, modifier: Modifier = Modifier) {
     Row(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Color(0xFF1D1F24))
+        modifier.fillMaxWidth().clip(GageShapes.Chip).background(Color(0xFF1D1F24))
             .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp).testTag("page-paused-banner"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -690,7 +691,7 @@ fun PausedBanner(onResume: () -> Unit, modifier: Modifier = Modifier) {
         Text(PageAskCopy.PAUSED, Modifier.weight(1f), style = GageType.Caption, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text(
             tr(R.string.chat_continue),
-            Modifier.clip(RoundedCornerShape(8.dp)).background(Color.White).clickable(role = Role.Button, onClick = onResume)
+            Modifier.clip(GageShapes.Tile).background(Color.White).clickable(role = Role.Button, onClick = onResume)
                 .padding(horizontal = 12.dp, vertical = 5.dp).testTag("page-paused-resume"),
             style = GageType.Label.copy(fontWeight = FontWeight.SemiBold), color = Color(0xFF111111),
         )
@@ -703,7 +704,7 @@ internal fun SentPage(page: AttachedPage.Page, maxWidth: androidx.compose.ui.uni
     val c = GageTheme.colors
     val host = com.gage.core.cap.web.WebUrlPolicy.host(page.url) ?: page.url
     Column(
-        Modifier.padding(bottom = 4.dp).widthIn(max = maxWidth).background(c.ink.copy(alpha = 0.05f), RoundedCornerShape(12.dp))
+        Modifier.padding(bottom = 4.dp).widthIn(max = maxWidth).background(c.ink.copy(alpha = 0.05f), GageShapes.Chip)
             .padding(horizontal = 10.dp, vertical = 6.dp).testTag("sent-page"),
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {

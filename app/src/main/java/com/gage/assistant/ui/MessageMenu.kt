@@ -56,6 +56,8 @@ import com.gage.assistant.ui.components.cardSurface
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 
 /**
  * 对话页里长按的一条消息:[key] 认是哪一条(「选择文字」记的就是它),[from] 是谁说的,[text] 是复制、引用用的纯文字
@@ -221,4 +223,4 @@ internal fun SentQuote(quote: QuoteMessage.Quote, maxWidth: Dp) {
     }
 }
 
-private val QuoteShape = RoundedCornerShape(12.dp)
+private val QuoteShape = GageShapes.Chip

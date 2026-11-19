@@ -26,6 +26,8 @@ import com.gage.assistant.R
 import com.gage.assistant.ui.MarkdownText
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 
 /**
  * App 内统一弹窗：保留调用方的内容、动作和测试标识，只统一容器、正文层级与操作区。
@@ -49,7 +51,7 @@ fun GageDialog(
             {
                 CompositionLocalProvider(
                     LocalContentColor provides c.ink,
-                    LocalTextStyle provides GageType.Title.copy(fontSize = 20.sp, lineHeight = 26.sp),
+                    LocalTextStyle provides GageType.Title,
                 ) { content() }
             }
         },
@@ -57,7 +59,7 @@ fun GageDialog(
             {
                 CompositionLocalProvider(
                     LocalContentColor provides c.ink2,
-                    LocalTextStyle provides GageType.Body.copy(fontSize = 14.5.sp, lineHeight = 23.sp),
+                    LocalTextStyle provides GageType.Body,
                 ) { content() }
             }
         },
@@ -69,7 +71,7 @@ fun GageDialog(
                 DialogAction(Modifier.weight(1f), c.accentSoft) { confirmButton() }
             }
         },
-        shape = RoundedCornerShape(26.dp),
+        shape = GageShapes.Sheet,
         containerColor = c.surface,
         titleContentColor = c.ink,
         textContentColor = c.ink2,
@@ -80,7 +82,7 @@ fun GageDialog(
 
 @Composable
 private fun DialogAction(modifier: Modifier, background: Color, content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = GageShapes.Button
     Box(
         modifier.heightIn(min = 44.dp).background(background, shape).clip(shape),
         contentAlignment = Alignment.Center,

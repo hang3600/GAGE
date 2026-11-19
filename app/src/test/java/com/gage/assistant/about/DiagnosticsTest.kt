@@ -3,6 +3,7 @@ package com.gage.assistant.about
 import com.gage.core.adb.ConnectCandidates
 import com.gage.core.shell.BuiltinShellFailure
 import com.gage.core.shell.BuiltinShellStatus
+import com.gage.core.shell.HelperRestart
 import com.gage.core.shell.PairingChannelHealth
 import com.gage.core.shell.PairingDiscovery
 import com.gage.core.shell.RecoveryCapability
@@ -137,6 +138,8 @@ class DiagnosticsTest {
             helperLaunchStage = "handoff_timeout", helperHandoffRejection = "StaleApk",
         )))
         assertTrue(rejected, rejected.contains("helper handoff rejection: StaleApk"))
+        val shizukuRestart = Diagnostics.render(snap.copy(setup = snap.setup.copy(restart = HelperRestart.Shizuku)))
+        assertTrue(shizukuRestart, shizukuRestart.contains("helper restart: Shizuku"))
     }
 
     /** 扫过本机、用户填过端口:只写个数和有没有填,不写端口号。 */

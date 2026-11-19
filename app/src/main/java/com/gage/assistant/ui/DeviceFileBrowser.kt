@@ -84,6 +84,7 @@ import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageShapes
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch
@@ -330,7 +331,7 @@ internal fun DeviceFileBrowserScreen(
                 if (truncated) {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)
-                            .clip(RoundedCornerShape(10.dp)).background(c.warnSoft)
+                            .clip(GageShapes.Tile).background(c.warnSoft)
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                     ) {
                         Text(
@@ -469,7 +470,7 @@ private fun DeviceBrowserTopBar(
         )
         Row(
             Modifier.widthIn(max = 180.dp)
-                .clip(RoundedCornerShape(13.dp))
+                .clip(GageShapes.Chip)
                 .background(if (showHistory) c.accentSoft else c.fill)
                 .clickable(role = Role.Button, onClick = onToggleHistory)
                 .testTag("device-browser-history-toggle")
@@ -540,7 +541,7 @@ private fun BreadcrumbChip(
     onClick: () -> Unit,
 ) {
     val c = GageTheme.colors
-    val shape = RoundedCornerShape(9.dp)
+    val shape = GageShapes.Tile
     Row(
         Modifier.clip(shape)
             .then(if (current) Modifier.background(c.accentSoft) else Modifier)
@@ -653,7 +654,7 @@ private fun DeviceEntryRow(
     onClick: () -> Unit,
 ) {
     val c = GageTheme.colors
-    val shape = RoundedCornerShape(13.dp)
+    val shape = GageShapes.Chip
     Column(Modifier.fillMaxWidth()) {
         if (divider && !selected) {
             Box(Modifier.fillMaxWidth().padding(start = 70.dp, end = 4.dp).height(0.5.dp).background(c.hair))
@@ -723,7 +724,7 @@ private fun DeviceEntryRow(
 private fun FolderTile() {
     val c = GageTheme.colors
     Box(
-        Modifier.size(width = 48.dp, height = 54.dp).clip(RoundedCornerShape(11.dp)).background(c.fill),
+        Modifier.size(width = 48.dp, height = 54.dp).clip(GageShapes.Chip).background(c.fill),
         contentAlignment = Alignment.Center,
     ) {
         Icon(GageIcons.Folder, null, Modifier.size(24.dp), tint = c.ink)
@@ -800,7 +801,7 @@ private fun DeviceBrowserBottomBar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.height(48.dp).clip(RoundedCornerShape(14.dp)).background(c.fill)
+                Modifier.height(48.dp).clip(GageShapes.Button).background(c.fill)
                     .clickable(role = Role.Button, onClick = onCancel)
                     .testTag("device-browser-cancel")
                     .padding(horizontal = 20.dp),
@@ -809,7 +810,7 @@ private fun DeviceBrowserBottomBar(
                 Text(stringResource(R.string.device_browser_cancel), style = GageType.BodyStrong, color = c.ink)
             }
             Row(
-                Modifier.weight(1f).height(48.dp).clip(RoundedCornerShape(14.dp))
+                Modifier.weight(1f).height(48.dp).clip(GageShapes.Button)
                     .background(if (canAdd) c.accent else c.accent.copy(alpha = 0.35f))
                     .clickable(enabled = canAdd, role = Role.Button, onClick = onAdd)
                     .testTag("device-browser-add")

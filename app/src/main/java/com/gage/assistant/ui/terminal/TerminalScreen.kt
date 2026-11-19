@@ -47,6 +47,7 @@ import com.gage.assistant.ui.components.TopBar
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** 终端页的入口:打开(或附着)这个对话的会话,把状态交给 [TerminalScreen]。 */
@@ -295,7 +296,7 @@ private fun Key(text: String, onClick: () -> Unit, bad: Boolean = false) {
     Text(
         text,
         Modifier
-            .background(c.fill, RoundedCornerShape(6.dp))
+            .background(c.fill, RoundedCornerShape(GageRadius.BubbleTail))
             .clickable(onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 6.dp),
         style = GageType.Caption,

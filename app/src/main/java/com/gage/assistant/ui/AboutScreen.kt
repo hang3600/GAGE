@@ -69,6 +69,8 @@ import com.gage.assistant.ui.components.ValueTone
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 
 /** 关于页上点开的底部面板。 */
 private enum class AboutSheet { Update, Changelog, Feedback, Group, Diagnostics }
@@ -172,7 +174,7 @@ fun AboutScreen(
         }
 
         Row(
-            Modifier.fillMaxWidth().padding(top = 2.dp).background(c.okSoft, RoundedCornerShape(14.dp)).padding(horizontal = 14.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().padding(top = 2.dp).background(c.okSoft, GageShapes.Button).padding(horizontal = 14.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Icon(GageIcons.Shield, null, Modifier.padding(top = 1.dp).size(18.dp), tint = c.ok)
@@ -187,7 +189,7 @@ fun AboutScreen(
                     withStyle(SpanStyle(color = c.accent)) { append(AboutCopy.LICENSE_LINK) }
                     append(after)
                 },
-                Modifier.clip(RoundedCornerShape(6.dp)).clickable(onClick = onOpenLicense).padding(horizontal = 6.dp, vertical = 2.dp)
+                Modifier.clip(RoundedCornerShape(GageRadius.BubbleTail)).clickable(onClick = onOpenLicense).padding(horizontal = 6.dp, vertical = 2.dp)
                     .testTag("about-license"),
                 style = GageType.Hint, color = c.ink3, textAlign = TextAlign.Center,
             )
@@ -221,7 +223,7 @@ private fun Hero(versionName: String, build: String, beta: Boolean) {
     ) {
         Image(
             painterResource(R.drawable.gage_launcher_art), contentDescription = null,
-            Modifier.size(72.dp).clip(RoundedCornerShape(20.dp)),
+            Modifier.size(72.dp).clip(RoundedCornerShape(GageRadius.Bubble)),
         )
         Text("GAGE", Modifier.padding(top = 12.dp), style = GageType.Title, fontWeight = FontWeight.Bold, color = c.ink)
         Text(AboutCopy.TAGLINE, Modifier.padding(top = 4.dp), style = GageType.Caption, color = c.ink2, textAlign = TextAlign.Center)
@@ -229,7 +231,7 @@ private fun Hero(versionName: String, build: String, beta: Boolean) {
             Text(AboutCopy.version(versionName), style = GageType.Hint, color = c.ink3)
             if (beta) {
                 Text(
-                    AboutCopy.BETA, Modifier.background(c.accentSoft, RoundedCornerShape(7.dp)).padding(horizontal = 7.dp, vertical = 1.dp),
+                    AboutCopy.BETA, Modifier.background(c.accentSoft, GageShapes.Tile).padding(horizontal = 7.dp, vertical = 1.dp),
                     style = GageType.Hint, fontWeight = FontWeight.SemiBold, color = c.accent,
                 )
             }
@@ -270,7 +272,7 @@ private fun AboutSheetFrame(title: String, sub: String?, tag: String, onDismiss:
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = c.surface,
-        shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+        shape = GageShapes.SheetTop,
     ) {
         // 面板内容太高(矮屏、大字号)时整体能滚,底下的按钮总够得着
         Column(
@@ -290,7 +292,7 @@ private fun NotesBox(notes: String) {
     val c = GageTheme.colors
     Box(
         Modifier.padding(top = 12.dp).fillMaxWidth().heightIn(max = 280.dp)
-            .background(c.fill, RoundedCornerShape(12.dp)).verticalScroll(rememberScrollState()).padding(12.dp),
+            .background(c.fill, GageShapes.Chip).verticalScroll(rememberScrollState()).padding(12.dp),
     ) {
         MarkdownText(notes, GageType.Caption.copy(color = c.ink2))
     }
@@ -304,7 +306,7 @@ internal fun UpdateSheet(r: ReleaseInfo, current: String, beta: Boolean, onOpenU
         else GageButton(AboutCopy.UPDATE_DOWNLOAD, { onOpenUrl(r.pageUrl) }, Modifier.fillMaxWidth().padding(top = 14.dp))
         Text(
             AboutCopy.UPDATE_LATER,
-            Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(10.dp)).clickable(onClick = onDismiss).padding(vertical = 10.dp),
+            Modifier.fillMaxWidth().padding(top = 8.dp).clip(GageShapes.Tile).clickable(onClick = onDismiss).padding(vertical = 10.dp),
             style = GageType.Caption, color = GageTheme.colors.ink3, textAlign = TextAlign.Center,
         )
     }
@@ -357,7 +359,7 @@ internal fun GroupSheet(onSave: () -> Unit, onDismiss: () -> Unit) {
             qr, contentDescription = AboutCopy.GROUP_SHEET_TITLE,
             Modifier.padding(top = 12.dp, bottom = 6.dp).align(Alignment.CenterHorizontally)
                 .height(qrHeight).aspectRatio(qr.intrinsicSize.width / qr.intrinsicSize.height)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(GageShapes.Chip)
                 .pointerInput(Unit) { detectTapGestures(onLongPress = { onSave() }) }
                 .testTag("wechat-qr"),
         )

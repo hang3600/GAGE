@@ -56,6 +56,9 @@ import com.gage.assistant.ui.components.PageScaffold
 import com.gage.assistant.ui.components.RowValue
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
+import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -158,7 +161,7 @@ private fun ScreenCard(row: ScreenRow, frames: StateFlow<Bitmap?>?, onOpenConver
                 if (open) ScreensCopy.HIDE_PREVIEW else ScreensCopy.PREVIEW,
                 Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp)
                     .clickable { open = !open }.testTag("screens-preview-${row.key}"),
-                fontSize = 13.sp, color = c.accent,
+                style = GageType.Caption, color = c.accent,
             )
             if (open && frames != null) LiveFrame(frames)
         }
@@ -178,7 +181,7 @@ private fun LiveFrame(source: StateFlow<Bitmap?>) {
     Image(
         bmp.asImageBitmap(), stringResource(R.string.screens_zoom),
         Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)
-            .height(260.dp).clip(RoundedCornerShape(10.dp))
+            .height(260.dp).clip(GageShapes.Tile)
             .clickable { zoom = true }.testTag("screens-zoom"),
         contentScale = ContentScale.Fit,
     )

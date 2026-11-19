@@ -53,6 +53,8 @@ import com.gage.assistant.ui.components.GageDialog
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 import kotlinx.coroutines.delay
 
 /**
@@ -81,7 +83,7 @@ fun DownloadsSheet(downloads: BrowserDownloads, onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = c.surface,
-        shape = RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp),
+        shape = GageShapes.SheetTop,
     ) {
         Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 8.dp).testTag("browser-downloads")) {
             Text(
@@ -164,7 +166,7 @@ private fun DownloadRow(
         }
         val percent = item.percent
         if (percent != null) {
-            Box(Modifier.fillMaxWidth().padding(top = 8.dp).height(3.dp).clip(RoundedCornerShape(2.dp)).background(c.fill)) {
+            Box(Modifier.fillMaxWidth().padding(top = 8.dp).height(3.dp).clip(GageShapes.Micro).background(c.fill)) {
                 Box(Modifier.fillMaxHeight().fillMaxWidth(percent / 100f).background(c.accent))
             }
         }

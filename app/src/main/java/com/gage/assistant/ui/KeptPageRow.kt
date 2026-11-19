@@ -31,9 +31,11 @@ import com.gage.assistant.cap.web.KeptPage
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 import kotlinx.coroutines.delay
 
-private val RowShape = RoundedCornerShape(14.dp)
+private val RowShape = GageShapes.Button
 
 /** 一轮下面留页的那一行该怎么显示:还开着(绿色那一行,能关)、已经关了(一句灰字)、或这一轮没留页。 */
 sealed interface KeptRow {
@@ -92,7 +94,7 @@ fun KeptLine(page: KeptPage, onClose: () -> Unit) {
             )
         }
         Box(
-            Modifier.testTag("kept-close").clip(RoundedCornerShape(8.dp)).background(c.surface)
+            Modifier.testTag("kept-close").clip(GageShapes.Tile).background(c.surface)
                 .clickable(role = Role.Button, onClick = onClose).padding(horizontal = 10.dp, vertical = 5.dp),
         ) {
             Text(stringResource(R.string.kept_row_close), style = GageType.Label.copy(fontWeight = FontWeight.SemiBold), color = c.bad)

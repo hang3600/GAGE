@@ -78,6 +78,8 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageIcons
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 import com.gage.assistant.ui.components.floatShadow
 import androidx.compose.ui.unit.Dp
 
@@ -159,7 +161,7 @@ fun AgentPip(
 @Composable
 private fun ClosedPip(needsYou: Boolean, reduceMotion: Boolean, modifier: Modifier, onReopen: () -> Unit, onAttention: () -> Unit) {
     val c = GageTheme.colors
-    val shape = RoundedCornerShape(50)
+    val shape = GageShapes.Pill
     val breath = if (needsYou && !reduceMotion) {
         rememberInfiniteTransition(label = "closedBreathe").animateFloat(
             1f, 0.45f, infiniteRepeatable(tween(1000), RepeatMode.Reverse), label = "closedBreathe",
@@ -300,8 +302,8 @@ private fun PipWindow(
     }
 
     val pos = free ?: bounds.position(corner).let { (x, y) -> Offset(x, y) }
-    val outer = RoundedCornerShape(if (pip.expanded) 26.dp else 16.dp)
-    val inner = RoundedCornerShape(if (pip.expanded) 22.dp else 13.dp)
+    val outer = RoundedCornerShape(if (pip.expanded) GageRadius.Sheet else GageRadius.Card)
+    val inner = RoundedCornerShape(if (pip.expanded) GageRadius.Bubble else GageRadius.Chip)
     val insetDp = if (pip.expanded) 4.dp else 3.dp
     // 直接操作:开了开关、小窗展开、有画面、口子还活着时才把点/滑注入到虚拟屏
     val operate = operateEnabled && pip.expanded && frame != null && pipInput != null
@@ -416,7 +418,7 @@ private fun PipWindow(
                         )
                     }
                     PipButton(
-                        icon = if (soundOn) GageIcons.Mute else GageIcons.Sound,
+                        icon = if (soundOn) GageIcons.Sound else GageIcons.Mute,
                         label = stringResource(if (soundOn) R.string.pip_mute else R.string.pip_unmute),
                         onClick = onToggleSound,
                         tag = if (soundOn) "pip-mute" else "pip-unmute",

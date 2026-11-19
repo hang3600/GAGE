@@ -27,6 +27,7 @@ import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
 import com.gage.core.teach.TeachPhase
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
@@ -84,7 +85,7 @@ private fun TeachChipBar(
     GageTheme {
         val c = GageTheme.colors
         Row(
-            Modifier.testTag("teach-chip").clip(RoundedCornerShape(20.dp)).background(c.ink).padding(horizontal = 12.dp, vertical = 8.dp),
+            Modifier.testTag("teach-chip").clip(RoundedCornerShape(GageRadius.Bubble)).background(c.ink).padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {

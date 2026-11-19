@@ -33,6 +33,8 @@ import androidx.lifecycle.lifecycleScope
 import com.gage.assistant.R
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
+import com.gage.assistant.ui.theme.GageRadius
+import com.gage.assistant.ui.theme.GageShapes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -173,7 +175,7 @@ internal fun ReportExportMenu(runId: String, report: TaskReport?) {
 private fun ShareChoice(label: Int, tag: String, onClick: () -> Unit) {
     Text(
         stringResource(label),
-        Modifier.fillMaxWidth().testTag(tag).clip(RoundedCornerShape(12.dp))
+        Modifier.fillMaxWidth().testTag(tag).clip(GageShapes.Chip)
             .clickable(onClick = onClick).padding(horizontal = 8.dp, vertical = 14.dp),
         style = GageType.Body, color = GageTheme.colors.ink,
     )

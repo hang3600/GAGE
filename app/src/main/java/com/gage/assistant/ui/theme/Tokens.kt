@@ -87,5 +87,7 @@ object GageShapes {
     val AnswerBubble = RoundedCornerShape(GageRadius.Bubble, GageRadius.Bubble, GageRadius.Bubble, GageRadius.BubbleTail)
     val Button = RoundedCornerShape(GageRadius.Button)
     val Tile = RoundedCornerShape(GageRadius.Tile)
+    /** 输入栏外壳:固定圆角,多行时圆角不变(不像 [Pill] 那样随高度变圆)。 */
+    val Composer = RoundedCornerShape(GageRadius.Sheet)
     val Pill = CircleShape
 }

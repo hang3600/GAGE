@@ -1,8 +1,10 @@
 package com.gage.assistant.settings
 
 import com.gage.core.proactive.ProactiveCall
+import com.gage.core.model.Author
 import com.gage.core.model.Capabilities
 import com.gage.core.model.ChatModel
+import com.gage.core.model.KeyPoolManager
 import com.gage.core.model.ListedModel
 import com.gage.core.model.Message
 import com.gage.core.model.ModelError
@@ -11,6 +13,8 @@ import com.gage.core.model.ModelProtocol
 import com.gage.core.model.ModelReply
 import com.gage.core.model.ModelRole
 import com.gage.core.model.ModelSession
+import com.gage.core.model.Part
+import com.gage.core.model.Role
 import com.gage.core.model.StopReason
 import com.gage.core.model.ToolSpec
 import com.gage.core.model.Usage
@@ -107,6 +111,37 @@ class ProviderStoreTest {
         val s = store()
         assertFalse(s.setMainFallback(0, "nope"))
         assertEquals(emptyList<String>(), s.roles.value.mainFallbacks)
+    }
+
+    // ---------- 密钥池接线:401/403 标耗尽、429 冷却 ----------
+
+    /** 真接线(不换 buildModel):401 的坏 key 在池里被标耗尽,不再被轮询选中;好 key 接手完成请求。 */
+    @Test fun authFailureMarksKeyExhaustedThroughWiredModel() = runTest {
+        val server = MockWebServer().also { it.start() }
+        try {
+            server.enqueue(MockResponse().setResponseCode(401).setBody("""{"error":{"message":"bad key"}}"""))
+            server.enqueue(MockResponse().setHeader("Content-Type", "application/json")
+                .setBody("""{"choices":[{"message":{"content":"hi"}}]}"""))
+            val s = ProviderStore(tmp.root, AesGcmKeyCipher { key }, userAgent = "GAGE/1.2.3")
+            val c = cfg("auth-x").copy(baseUrl = server.url("/v1").toString().trimEnd('/'))
+            s.saveAsMain(c, "sk-bad, sk-good")
+            val pid = s.list().first { it.id == c.id }.providerId
+            try {
+                val m = s.modelForConfig(c.id)!!
+                val reply = m.complete("s", listOf(Message(Role.User, listOf(Part.Text("hi")), Author.GAGE)), emptyList())
+                assertEquals("hi", reply.parts.filterIsInstance<Part.Text>().joinToString("") { it.text })
+                assertEquals("Bearer sk-bad", server.takeRequest().getHeader("Authorization"))
+                assertEquals("Bearer sk-good", server.takeRequest().getHeader("Authorization"))
+                // 坏 key 已标耗尽:池里只剩好 key 可用,轮询不会再选回坏 key
+                assertEquals(2, KeyPoolManager.shared.keyCount(pid))
+                assertEquals(1, KeyPoolManager.shared.activeKeyCount(pid))
+                assertEquals("sk-good", KeyPoolManager.shared.getActiveKey(pid))
+            } finally {
+                KeyPoolManager.shared.reset(pid)
+            }
+        } finally {
+            server.shutdown()
+        }
     }
 
     @Test fun mainFallbackRejectsSlotAtMax() {
@@ -406,7 +441,7 @@ class ProviderStoreTest {
         // 不再有「主模型能看图就兼任看图」的隐含规则
         assertNull(s.configFor(ModelRole.Vision))
         val m = s.modelFor(ModelRole.Main)
-        assertEquals("套上计量后能力照旧", cfg("a", vision = true).capabilities, m?.capabilities)
+        assertEquals("套上计量后能力照旧(临时:每 16 轮折一次)", cfg("a", vision = true).capabilities.copy(compactionEveryRounds = TEMP_COMPACTION_EVERY_ROUNDS), m?.capabilities)
         assertEquals("a" to "sk-a", built.single().first.id to built.single().second)
     }
 

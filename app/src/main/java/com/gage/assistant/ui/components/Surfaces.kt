@@ -194,7 +194,7 @@ private val GlassBlur = BlurEffect(30f, 30f, TileMode.Clamp)
 fun GlassBar(
     modifier: Modifier = Modifier,
     backdrop: GlassBackdrop? = null,
-    shape: Shape = GageShapes.Pill,
+    shape: Shape = GageShapes.Composer,
     content: @Composable RowScope.() -> Unit,
 ) {
     val c = GageTheme.colors

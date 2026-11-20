@@ -6,6 +6,7 @@ import com.gage.assistant.cap.sandbox.AndroidSandbox
 import com.gage.assistant.cap.sandbox.Attachments
 import com.gage.assistant.cap.sandbox.SandboxDirs
 import com.gage.assistant.cap.sandbox.SandboxState
+import com.gage.assistant.chat.WorkspaceResolver
 import com.gage.core.run.ChannelPeer
 import com.gage.core.run.Delivery
 import com.gage.core.wechat.WechatApi
@@ -43,8 +44,8 @@ internal fun androidWechatImages(context: Context, api: WechatApi): WechatImageF
     val sandbox = AndroidSandbox(context, SandboxState.get(context))
     return StoredWechatImages(
         File(context.cacheDir, "wechat-images"), api::downloadImage, ::prepareWechatImage,
-        dirs::workspace, dirs.gate, dirs.tree,
-        { thread -> sandbox.freeBytes() >= Attachments.MIN_FREE && sandbox.workspaceBytes(thread) <= Attachments.WORKSPACE_MAX },
+        { thread -> dirs.workspace(WorkspaceResolver.resolveFor(context, thread)) }, dirs.gate, dirs.tree,
+        { thread -> sandbox.freeBytes() >= Attachments.MIN_FREE && sandbox.workspaceBytes(WorkspaceResolver.resolveFor(context, thread)) <= Attachments.WORKSPACE_MAX },
         { uri -> context.contentResolver.openInputStream(Uri.parse(uri)) },
     )
 }

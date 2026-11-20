@@ -3,6 +3,7 @@ package com.gage.assistant.media
 import android.content.Context
 import android.webkit.MimeTypeMap
 import com.gage.assistant.cap.sandbox.SandboxDirs
+import com.gage.assistant.cap.sandbox.WorkspaceKey
 import com.gage.core.cap.transcribe.TranscribeError
 import com.gage.core.cap.transcribe.TranscribePort
 import com.gage.core.cap.transcribe.Transcript
@@ -24,9 +25,10 @@ class AndroidTranscribePort(
     private val context: Context,
     private val conversationId: String,
     private val choice: SpeechChoice.Provider,
+    private val resolveWorkspace: (String) -> WorkspaceKey = WorkspaceKey::Conversation,
 ) : TranscribePort {
     private val dirs by lazy { SandboxDirs(context) }
-    private val workspace: File by lazy { dirs.workspace(conversationId) }
+    private val workspace: File by lazy { dirs.workspace(resolveWorkspace(conversationId)) }
 
     override suspend fun transcribe(path: String, language: String?): Transcript {
         val rel = relative(path) ?: throw TranscribeError.Unsupported("the path must be under ${SandboxPaths.WORKSPACE}")

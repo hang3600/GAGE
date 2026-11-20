@@ -86,14 +86,14 @@ private fun PendingRow(
         Text(
             ChatCopy.plainTitle(item.text),
             Modifier.weight(1f, fill = false).testTag("follow-up-bubble")
-                .background(c.accent, GageShapes.UserBubble).clip(GageShapes.UserBubble)
+                .background(c.accent.copy(alpha = 0.14f), GageShapes.UserBubble).clip(GageShapes.UserBubble)
                 .combinedClickable(
                     onLongClickLabel = stringResource(R.string.drawer_actions),
                     onLongClick = { onActions(item) },
                     onClick = {},
                 )
                 .padding(horizontal = 14.dp, vertical = 10.dp),
-            style = GageType.Body, color = c.onAccent, maxLines = 3, overflow = TextOverflow.Ellipsis,
+            style = GageType.Body, color = c.ink, maxLines = 3, overflow = TextOverflow.Ellipsis,
         )
         if (canGuide) {
             Box(
@@ -106,7 +106,7 @@ private fun PendingRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    GageIcons.Steer, stringResource(R.string.follow_up_steer),
+                    GageIcons.Forward, stringResource(R.string.follow_up_steer),
                     Modifier.size(18.dp), tint = c.ink3,
                 )
             }

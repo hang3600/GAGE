@@ -1,8 +1,8 @@
 outcome: Succeeded(answer=找到了, verified=false, note=null, sources=[], unconfirmed=[], reviewed=false)
 
 ## main #1
-system: len=18109 #bdc6ea43 | You are GAGE, the user's personal assistant on their phone. Your job is to get ⏎…
-tools: #7c0d77fd [wait, ask_user, request_confirmation, end_not_done, phone_list_apps, phone_launch_app, phone_set_alarm, phone_set_timer, phone_add_calendar_event, phone_calendar_bulk_insert]
+system: len=18064 #8f482e2c | You are GAGE, the user's personal assistant on their phone. Your job is to get ⏎…
+tools: #246bc717 [wait, ask_user, request_confirmation, end_not_done, phone_list_apps, phone_launch_app, phone_set_alarm, phone_set_timer, phone_add_calendar_event, phone_calendar_bulk_insert]
 user:
   text #b744c977 | 找搜索按钮
   ctx:runtime_state source="runtime" #05b58a8b | Current place: no screen or page read yet ⏎…
@@ -16,8 +16,8 @@ user:
   ctx:runtime_state source="runtime" #339adb62 | Current place: no screen or page read yet ⏎…
 
 ## main #3
-system: len=29480 #095721f2 | You are GAGE, the user's personal assistant on their phone. Your job is to get ⏎…
-tools: #6ff10b44 [wait, ask_user, request_confirmation, end_not_done, view_past_screens, hand_to_user, handle_obstacle, phone_observe, phone_list_elements, phone_tap, phone_scroll, phone_swipe, phone_type_text, phone_clear_text, phone_back, phone_press_key, phone_diagnose, phone_query, phone_find, phone_extract, phone_collect, phone_wait, phone_event, phone_dialog, phone_gesture, phone_set_wheel, phone_run, phone_system_command, phone_list_apps, phone_launch_app, phone_app_after_task, phone_share_text, phone_set_alarm, phone_set_timer, phone_show_alarms, phone_add_calendar_event, phone_calendar_bulk_insert]
+system: len=29589 #cc2be38e | You are GAGE, the user's personal assistant on their phone. Your job is to get ⏎…
+tools: #25990941 [wait, ask_user, request_confirmation, end_not_done, view_past_screens, hand_to_user, handle_obstacle, phone_observe, phone_list_elements, phone_tap, phone_scroll, phone_swipe, phone_type_text, phone_clear_text, phone_back, phone_press_key, phone_diagnose, phone_query, phone_find, phone_extract, phone_collect, phone_wait, phone_event, phone_dialog, phone_gesture, phone_set_wheel, phone_run, do_each, phone_system_command, phone_list_apps, phone_launch_app, phone_app_after_task, phone_share_text, phone_set_alarm, phone_set_timer, phone_show_alarms, phone_add_calendar_event, phone_calendar_bulk_insert]
 … 3 messages unchanged
 assistant:
   call main_1 phone_tap {"ref":

@@ -1,6 +1,7 @@
 package com.gage.core.agent
 
 import com.gage.core.chat.GeneratedAudio
+import com.gage.core.chat.GeneratedPhoto
 import com.gage.core.model.Author
 import com.gage.core.model.Message
 import com.gage.core.model.Part
@@ -36,6 +37,8 @@ data class Turn(
     val keptPageClosed: String? = null,
     /** 这一轮 GAGE 生成并留在工作区里的音频；对话页在回答下面画成音频卡片。 */
     val audios: List<GeneratedAudio> = emptyList(),
+    /** 这一轮 GAGE 生成并留在工作区里的图；对话页在回答下面画成照片格子。 */
+    val photos: List<GeneratedPhoto> = emptyList(),
     /** 这一轮存进对话的毫秒时刻;旧记录没有时为 null,不由文件时间猜测。 */
     val atMs: Long? = null,
     /** 实际核验的结果。未核验和没有该字段的旧记录均为 null。 */

@@ -6,9 +6,9 @@ import com.gage.core.model.StopReason
 import com.gage.core.cap.sandbox.FakeSandbox
 import com.gage.core.cap.sandbox.SandboxStatus
 import com.gage.core.tool.FakeScreen
-import com.gage.core.access.AppAccessPolicy
-import com.gage.core.access.AppAccessState
-import com.gage.core.uistate.AppAccessScreenPort
+import com.gage.core.device.access.AppAccessPolicy
+import com.gage.core.device.access.AppAccessState
+import com.gage.core.screen.uistate.AppAccessScreenPort
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.cap.web.FakeWebPort
 import kotlinx.coroutines.runBlocking

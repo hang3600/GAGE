@@ -8,9 +8,9 @@ import android.os.SystemClock
 import android.util.Log
 import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
 import com.gage.assistant.cap.phone.PhoneServices
-import com.gage.core.shell.BuiltinShellControl
-import com.gage.core.shell.PairingCode
-import com.gage.assistant.ui.PhoneSetupCopy
+import com.gage.core.device.shell.BuiltinShellControl
+import com.gage.core.device.shell.PairingCode
+import com.gage.assistant.settings.ui.PhoneSetupCopy
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CoroutineStart

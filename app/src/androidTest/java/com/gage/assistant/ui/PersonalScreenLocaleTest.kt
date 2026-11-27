@@ -32,6 +32,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import com.gage.assistant.personal.ui.PersonalProfileDialog
+import com.gage.assistant.personal.ui.PersonalProfileTab
+import com.gage.assistant.personal.ui.PersonalProfileTabs
+import com.gage.assistant.personal.ui.personalDayFormat
 
 @RunWith(AndroidJUnit4::class)
 class PersonalScreenLocaleTest {

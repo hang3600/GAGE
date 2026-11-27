@@ -1,9 +1,9 @@
 package com.gage.assistant.selfcheck
 
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
-import com.gage.core.uistate.UiTreeNode
-import com.gage.core.uistate.UiWindowTree
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
+import com.gage.core.screen.uistate.UiTreeNode
+import com.gage.core.screen.uistate.UiWindowTree
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

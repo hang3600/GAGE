@@ -5,9 +5,9 @@ import com.gage.core.agent.QuoteMessage
 import com.gage.core.agent.Turn
 import com.gage.core.agent.AttachedPage
 import com.gage.core.cap.web.WebUrlPolicy
-import com.gage.core.userscreen.UserScreenMessage
-import com.gage.assistant.ui.AttachmentMessage
-import com.gage.assistant.ui.ChatTarget
+import com.gage.core.screen.user.UserScreenMessage
+import com.gage.assistant.chat.ui.AttachmentMessage
+import com.gage.assistant.chat.ui.ChatTarget
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import java.io.File

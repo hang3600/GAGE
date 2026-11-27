@@ -5,7 +5,7 @@ import android.view.Display
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.assistant.cap.phone.shell.MainScreenWatch
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import org.junit.After

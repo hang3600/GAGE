@@ -16,15 +16,15 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.gage.core.usage.UsageCounts
-import com.gage.core.usage.UsageKey
-import com.gage.core.usage.UsageLedger
-import com.gage.core.usage.UsagePurpose
-import com.gage.core.usage.UsageQuery
-import com.gage.core.usage.UsageRange
-import com.gage.core.usage.UsageReport
-import com.gage.core.usage.UsageRow
-import com.gage.core.usage.UsageSnapshot
+import com.gage.core.model.usage.UsageCounts
+import com.gage.core.model.usage.UsageKey
+import com.gage.core.model.usage.UsageLedger
+import com.gage.core.model.usage.UsagePurpose
+import com.gage.core.model.usage.UsageQuery
+import com.gage.core.model.usage.UsageRange
+import com.gage.core.model.usage.UsageReport
+import com.gage.core.model.usage.UsageRow
+import com.gage.core.model.usage.UsageSnapshot
 import com.gage.assistant.ui.theme.GageTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -33,6 +33,9 @@ import org.junit.runner.RunWith
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import com.gage.assistant.settings.ui.UsageContent
+import com.gage.assistant.settings.ui.UsageCopy
+import com.gage.assistant.settings.ui.UsagePreset
 
 @RunWith(AndroidJUnit4::class)
 class UsageScreenTest {

@@ -5,8 +5,8 @@ import com.gage.core.model.Message
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.ToolSpec
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSummary
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSummary
 import com.gage.core.testing.answerReply
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.runTest

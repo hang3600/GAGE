@@ -10,9 +10,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.assistant.ui.MainActivity
 import com.gage.assistant.a11y.WebEditorTestActivity
 import java.io.File
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.Verification
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.Verification
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals

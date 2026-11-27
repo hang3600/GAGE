@@ -1,14 +1,14 @@
 package com.gage.core.general
 
-import com.gage.core.knowledge.GuideView
-import com.gage.core.knowledge.KNOWLEDGE_KINDS
-import com.gage.core.knowledge.KnowledgeIndex
-import com.gage.core.knowledge.PERSONAL_KIND
-import com.gage.core.knowledge.SKILL_KINDS
-import com.gage.core.knowledge.toolsNote
+import com.gage.core.learn.knowledge.GuideView
+import com.gage.core.learn.knowledge.KNOWLEDGE_KINDS
+import com.gage.core.learn.knowledge.KnowledgeIndex
+import com.gage.core.learn.knowledge.PERSONAL_KIND
+import com.gage.core.learn.knowledge.SKILL_KINDS
+import com.gage.core.learn.knowledge.toolsNote
 import com.gage.core.prompt.Prompts
-import com.gage.core.skills.PLUGIN_KIND
-import com.gage.core.skills.PersonalSkills
+import com.gage.core.learn.skills.PLUGIN_KIND
+import com.gage.core.learn.skills.PersonalSkills
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args

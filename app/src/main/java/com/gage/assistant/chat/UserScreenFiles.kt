@@ -3,10 +3,10 @@ package com.gage.assistant.chat
 import android.content.Context
 import com.gage.assistant.cap.sandbox.SandboxDirs
 import com.gage.assistant.cap.sandbox.WorkspaceKey
-import com.gage.core.userscreen.CapturedScreen
-import com.gage.core.userscreen.UserScreen
-import com.gage.core.userscreen.UserScreenJson
-import com.gage.core.userscreen.UserScreenSource
+import com.gage.core.screen.user.CapturedScreen
+import com.gage.core.screen.user.UserScreen
+import com.gage.core.screen.user.UserScreenJson
+import com.gage.core.screen.user.UserScreenSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.UUID

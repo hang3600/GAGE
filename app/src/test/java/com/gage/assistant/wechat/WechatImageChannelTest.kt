@@ -7,8 +7,8 @@ import com.gage.core.run.ChannelInputSink
 import com.gage.core.run.ChannelPeer
 import com.gage.core.run.Delivery
 import com.gage.core.run.SendOutcome
-import com.gage.core.wechat.WechatAccount
-import com.gage.core.wechat.WechatApi
+import com.gage.core.cap.wechat.WechatAccount
+import com.gage.core.cap.wechat.WechatApi
 import com.gage.core.workspace.SandboxTree
 import com.gage.assistant.settings.KeyCipher
 import kotlinx.coroutines.CompletableDeferred

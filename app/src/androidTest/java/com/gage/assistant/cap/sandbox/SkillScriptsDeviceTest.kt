@@ -4,9 +4,9 @@ import com.gage.assistant.runAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.core.model.Part
-import com.gage.core.knowledge.ScriptManifest
+import com.gage.core.learn.knowledge.ScriptManifest
 import com.gage.core.cap.sandbox.SandboxStatus
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenPort
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -22,7 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 import java.lang.reflect.Proxy
-import com.gage.core.access.AppAccessPolicy
+import com.gage.core.device.access.AppAccessPolicy
 import com.gage.core.assembly.toolDispatcher
 
 /**

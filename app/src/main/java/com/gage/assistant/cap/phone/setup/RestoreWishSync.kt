@@ -3,11 +3,11 @@ package com.gage.assistant.cap.phone.setup
 import android.util.Log
 import com.gage.assistant.cap.phone.shell.HelperHub
 import com.gage.assistant.capsule.CapsuleMode
-import com.gage.core.shell.A11yObservation
-import com.gage.core.shell.RecoveryCapability
-import com.gage.core.shell.RecoveryConsent
-import com.gage.core.shell.RestoreWish
-import com.gage.core.shell.RestoreWishSender
+import com.gage.core.device.shell.A11yObservation
+import com.gage.core.device.shell.RecoveryCapability
+import com.gage.core.device.shell.RecoveryConsent
+import com.gage.core.device.shell.RestoreWish
+import com.gage.core.device.shell.RestoreWishSender
 import com.gage.assistant.shell.IGageShell
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -2,10 +2,10 @@ package com.gage.core.model
 
 import com.gage.core.agent.FakeModel
 import com.gage.core.model.ModelJson.field
-import com.gage.core.verify.Criteria
-import com.gage.core.verify.Evidence
-import com.gage.core.verify.Verdict
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.Criteria
+import com.gage.core.safety.verify.Evidence
+import com.gage.core.safety.verify.Verdict
+import com.gage.core.safety.verify.Verifier
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
@@ -44,7 +44,7 @@ class ModelJsonTest {
 
     @Test fun verifierRetriesOnceAskingForJsonOnly() = runTest {
         val criteria = Criteria(listOf("电量"), "read", fallback = false)
-        val ev = Evidence(com.gage.core.verify.freshOf("当前 App:设置\n电量 86%"), null, com.gage.core.verify.EvidenceLedger(), emptyList(), protected = false)
+        val ev = Evidence(com.gage.core.safety.verify.freshOf("当前 App:设置\n电量 86%"), null, com.gage.core.safety.verify.EvidenceLedger(), emptyList(), protected = false)
         fun reply(s: String) = ModelReply(listOf(Part.Text(s)), StopReason.EndTurn, null)
         val m = FakeModel(reply("我认为通过了。"), reply(verdict))
         val v = Verifier(m, null).verify("看电量", criteria, "电量 86%\n依据: 「电量 86%」", ev)

@@ -1,13 +1,13 @@
 package com.gage.core.general
 
-import com.gage.core.child.ChildPhase
-import com.gage.core.child.ChildRunHost
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Trust
-import com.gage.core.observation.Untrusted
+import com.gage.core.run.ChildPhase
+import com.gage.core.run.ChildRunHost
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Trust
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
-import com.gage.core.record.Redactor
+import com.gage.core.run.record.Redactor
 import com.gage.core.run.Attendance
 import com.gage.core.run.RunId
 import com.gage.core.run.RunOrigin

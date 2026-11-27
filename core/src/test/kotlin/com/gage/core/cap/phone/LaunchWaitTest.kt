@@ -4,10 +4,10 @@ import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.execute
-import com.gage.core.uistate.APP_IN_USE_BY_OTHER_TASK
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.AppWait
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.APP_IN_USE_BY_OTHER_TASK
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.AppWait
+import com.gage.core.screen.uistate.ScreenPort
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals

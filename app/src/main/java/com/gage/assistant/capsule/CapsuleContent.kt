@@ -67,7 +67,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gage.assistant.R
-import com.gage.assistant.ui.ScreenCopy
+import com.gage.assistant.chat.ui.ScreenCopy
 import com.gage.assistant.ui.components.ButtonSize
 import com.gage.assistant.ui.components.GageButton
 import com.gage.assistant.ui.components.GageLogo

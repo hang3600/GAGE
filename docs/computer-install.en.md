@@ -20,18 +20,18 @@ Below, `<tag>` means the version tag of the [latest release](https://github.com/
 Requires Python 3.10+, Git and pipx; ADB connections also need Android platform-tools. Install:
 
 ```bash
-pipx install 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=tools/gage'
+pipx install 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=companions/gage'
 gage --version
 ```
 
-The pipx package is `gage-phone-cli` and the command is `gage`. The CLI has its own version number, separate from the APK's. With a repository checkout you can also run `pipx install ./tools/gage` from the repository root, or skip installing and run `python3 tools/gage/scripts/gage_cli.py` directly (`py -3` on Windows).
+The pipx package is `gage-phone-cli` and the command is `gage`. The CLI has its own version number, separate from the APK's. With a repository checkout you can also run `pipx install ./companions/gage` from the repository root, or skip installing and run `python3 companions/gage/scripts/gage_cli.py` directly (`py -3` on Windows).
 
 ## CLI: update, roll back and remove
 
 To update, use the new `<tag>`; to roll back, use the previous one; `--force` replaces the installed copy:
 
 ```bash
-pipx install --force 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=tools/gage'
+pipx install --force 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=companions/gage'
 ```
 
 `pipx upgrade` does not move to another tag; use the command above to change versions. To remove:
@@ -42,10 +42,10 @@ pipx uninstall gage-phone-cli
 
 ## Skill: install
 
-The Skill is the repository's `tools/gage` folder: `SKILL.md` tells the agent how to use it, and `scripts/gage_cli.py` is the bundled CLI, which needs only Python 3.10+ (plus platform-tools for ADB connections).
+The Skill is the repository's `companions/gage` folder: `SKILL.md` tells the agent how to use it, and `scripts/gage_cli.py` is the bundled CLI, which needs only Python 3.10+ (plus platform-tools for ADB connections).
 
 1. From the [latest release](https://github.com/hang3600/GAGE/releases/latest), download **Source code (zip)** and extract it.
-2. Copy the **whole** `tools/gage` folder into your agent's skills directory (see that agent's own documentation for where it is). The result should be `<skills-directory>/gage/SKILL.md`, without an extra nested `gage` folder.
+2. Copy the **whole** `companions/gage` folder into your agent's skills directory (see that agent's own documentation for where it is). The result should be `<skills-directory>/gage/SKILL.md`, without an extra nested `gage` folder.
 3. Check that the bundled script runs:
 
    ```bash
@@ -58,7 +58,7 @@ If a `gage` command is already installed on the computer, the Skill uses it firs
 
 ## Skill: update, roll back and remove
 
-- **Update or roll back**: move the old `gage` folder out of the skills directory as a backup, then copy the whole `tools/gage` folder of the target version. Do not copy over the old folder.
+- **Update or roll back**: move the old `gage` folder out of the skills directory as a backup, then copy the whole `companions/gage` folder of the target version. Do not copy over the old folder.
 - **Remove**: delete only the `gage` folder in the skills directory.
 
 Start a new agent session after any change.

@@ -4,7 +4,7 @@ import com.gage.core.model.Capabilities
 import com.gage.core.model.OpenAiCompatModel
 import com.gage.core.cap.sandbox.CommandResult
 import com.gage.core.cap.sandbox.FakeSandbox
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenPort
 import com.gage.core.testing.Screen
 import com.gage.core.testing.ScriptedScreen
 import com.gage.core.testing.label

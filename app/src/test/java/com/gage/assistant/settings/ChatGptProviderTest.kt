@@ -1,7 +1,7 @@
 package com.gage.assistant.settings
 
-import com.gage.core.chatgpt.ChatGptAuth
-import com.gage.core.chatgpt.ChatGptSession
+import com.gage.core.model.chatgpt.ChatGptAuth
+import com.gage.core.model.chatgpt.ChatGptSession
 import com.gage.core.model.Capabilities
 import com.gage.core.model.ListFailure
 import com.gage.core.model.ListedModel

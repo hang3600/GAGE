@@ -1,7 +1,7 @@
 package com.gage.assistant.memory
 
-import com.gage.core.memory.ProfileBackend
-import com.gage.core.memory.ProfileEntry
+import com.gage.core.learn.memory.ProfileBackend
+import com.gage.core.learn.memory.ProfileEntry
 import com.gage.assistant.settings.KeyCipher
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json

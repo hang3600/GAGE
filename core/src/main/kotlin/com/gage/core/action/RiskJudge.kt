@@ -1,10 +1,10 @@
 package com.gage.core.action
 
-import com.gage.core.risk.IrrevAction
-import com.gage.core.gate.Irreversible
-import com.gage.core.gate.IrreversibleDetector
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.safety.gate.IrrevAction
+import com.gage.core.safety.gate.Irreversible
+import com.gage.core.safety.gate.IrreversibleDetector
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull

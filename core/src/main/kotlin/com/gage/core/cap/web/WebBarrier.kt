@@ -1,9 +1,9 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.ScreenCheck
-import com.gage.core.uistate.ScreenDiagnosis
-import com.gage.core.uistate.ScreenFacts
-import com.gage.core.uistate.ScreenState
+import com.gage.core.screen.uistate.ScreenCheck
+import com.gage.core.screen.uistate.ScreenDiagnosis
+import com.gage.core.screen.uistate.ScreenFacts
+import com.gage.core.screen.uistate.ScreenState
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

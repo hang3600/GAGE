@@ -5,9 +5,9 @@ import android.util.Base64
 import com.gage.core.cap.root.RootCommandClass
 import com.gage.core.cap.root.RootPort
 import com.gage.core.cap.root.RootRun
-import com.gage.core.shell.RootCommandSession
-import com.gage.core.shell.SuAnswer
-import com.gage.core.shell.SuProbe
+import com.gage.core.device.shell.RootCommandSession
+import com.gage.core.device.shell.SuAnswer
+import com.gage.core.device.shell.SuProbe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runInterruptible
 import java.io.ByteArrayOutputStream

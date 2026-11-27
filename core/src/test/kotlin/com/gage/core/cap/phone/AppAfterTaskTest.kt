@@ -4,8 +4,8 @@ import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.execute
-import com.gage.core.uistate.AfterTaskMarks
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.AfterTaskMarks
+import com.gage.core.screen.uistate.ScreenPort
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive

@@ -1,9 +1,9 @@
 package com.gage.core.tool
 
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.safety.gate.IrrevAction
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 
@@ -46,7 +46,7 @@ class ToolExecution(
     val place: Place? = null,
     val waitMs: Long = 0,
     val followUpTools: List<Verb> = emptyList(),
-    val playback: com.gage.core.record.PlaybackCapture? = null,
+    val playback: com.gage.core.run.record.PlaybackCapture? = null,
 ) {
     val image: ByteArray? get() = images.firstOrNull()
 
@@ -56,7 +56,7 @@ class ToolExecution(
         record: JsonObject = this.record, screenElements: JsonArray? = this.screenElements, imageIds: List<Int?> = this.imageIds,
         observations: List<Observation> = this.observations, place: Place? = this.place, waitMs: Long = this.waitMs,
         followUpTools: List<Verb> = this.followUpTools,
-        playback: com.gage.core.record.PlaybackCapture? = this.playback,
+        playback: com.gage.core.run.record.PlaybackCapture? = this.playback,
     ) = ToolExecution(content, changed = changed, outcome = outcome, frame = frame, images = images, record = record,
         screenElements = screenElements, imageIds = imageIds, observations = observations, place = place, waitMs = waitMs, followUpTools = followUpTools, playback = playback)
 

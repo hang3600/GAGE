@@ -1,8 +1,8 @@
 package com.gage.assistant.task
 
 import com.gage.core.agent.TaskState
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.gate.IrrevAction
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

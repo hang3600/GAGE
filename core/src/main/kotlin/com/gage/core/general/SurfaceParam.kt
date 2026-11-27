@@ -8,7 +8,7 @@ import com.gage.core.tool.ToolDef
 import com.gage.core.tool.argStr
 import com.gage.core.tool.str
 import kotlinx.serialization.json.JsonObject
-import com.gage.core.uistate.focus
+import com.gage.core.screen.uistate.focus
 
 private const val SURFACE = "surface"
 

@@ -1,14 +1,14 @@
 package com.gage.core.general
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.memory.Change
-import com.gage.core.memory.MemoryContext
-import com.gage.core.memory.MemoryIndex
-import com.gage.core.memory.MemoryKind
-import com.gage.core.memory.MemoryRejected
-import com.gage.core.memory.MemorySource
-import com.gage.core.memory.MemoryStore
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.learn.memory.Change
+import com.gage.core.learn.memory.MemoryContext
+import com.gage.core.learn.memory.MemoryIndex
+import com.gage.core.learn.memory.MemoryKind
+import com.gage.core.learn.memory.MemoryRejected
+import com.gage.core.learn.memory.MemorySource
+import com.gage.core.learn.memory.MemoryStore
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool

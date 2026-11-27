@@ -2,7 +2,7 @@ package com.gage.core.cap.web
 
 import com.gage.core.cap.web.cdp.CdpEvaluationException
 import com.gage.core.cap.web.cdp.CdpSession
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenSnapshot
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.TimeoutCancellationException

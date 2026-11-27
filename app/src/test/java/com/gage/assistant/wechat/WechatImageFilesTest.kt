@@ -3,8 +3,8 @@ package com.gage.assistant.wechat
 import com.gage.assistant.cap.sandbox.JVM_GATE
 import com.gage.core.run.ChannelPeer
 import com.gage.core.run.Delivery
-import com.gage.core.wechat.WechatImage
-import com.gage.core.wechat.WechatImages
+import com.gage.core.cap.wechat.WechatImage
+import com.gage.core.cap.wechat.WechatImages
 import com.gage.core.workspace.SandboxTree
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.CompletableDeferred

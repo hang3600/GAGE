@@ -2,7 +2,7 @@ package com.gage.assistant.wechat
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import com.gage.core.wechat.WechatDownloadedImage
+import com.gage.core.cap.wechat.WechatDownloadedImage
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 

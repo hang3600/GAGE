@@ -6,10 +6,10 @@ import com.gage.core.prompt.Feedback
 import com.gage.core.tool.FAILURE_MESSAGES
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.execute
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.SystemAction
-import com.gage.core.uistate.SystemActionResult
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.SystemAction
+import com.gage.core.screen.uistate.SystemActionResult
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray

@@ -1,10 +1,10 @@
 package com.gage.core.action
 
-import com.gage.core.gate.ConfirmationGate
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.gate.ConfirmationGate
+import com.gage.core.safety.guard.OperationGuards
 import com.gage.core.model.Part
-import com.gage.core.record.RunSink
-import com.gage.core.uistate.UiElement
+import com.gage.core.run.record.RunSink
+import com.gage.core.screen.uistate.UiElement
 import com.gage.core.tool.FakeScreen
 import com.gage.core.cap.web.SCRIPT_MAX_READS
 import com.gage.core.tool.ScriptWebPort
@@ -39,7 +39,7 @@ class ScriptReadsTest {
         val reads = (script as ActionOutcome.Ran).after.filter { it.code == "read_loop" }
         assertTrue("脚本里的重读要提醒", reads.isNotEmpty())
         // 读的重复(read_loop、repeating_action)都只提醒
-        assertTrue(script.verdicts.all { it.severity == com.gage.core.guard.Severity.Warn })
+        assertTrue(script.verdicts.all { it.severity == com.gage.core.safety.guard.Severity.Warn })
 
         // 之后模型自己读同一页:按任务的计数从头算,头几次不提醒
         val later = (2..5).map { executor.run(Part.ToolCall("m$it", "phone_list_elements", "{}"), Origin.Model(it)) as ActionOutcome.Ran }

@@ -3,7 +3,7 @@ package com.gage.core.cap.transcribe
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
 import com.gage.core.tool.ActionPass
-import com.gage.core.vision.LocScreen
+import com.gage.core.screen.vision.LocScreen
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

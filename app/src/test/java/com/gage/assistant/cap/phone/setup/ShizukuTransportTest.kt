@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
 import android.os.IBinder
-import com.gage.core.shell.BuiltinShellFailure
-import com.gage.core.shell.ShizukuPlatformState
+import com.gage.core.device.shell.BuiltinShellFailure
+import com.gage.core.device.shell.ShizukuPlatformState
 import com.gage.assistant.shell.IGageShell
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking

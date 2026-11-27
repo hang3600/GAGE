@@ -2,8 +2,8 @@ package com.gage.assistant.record
 
 import android.content.Context
 import com.gage.assistant.BuildConfig
-import com.gage.core.trace.RunTrace
-import com.gage.core.trace.TraceStore
+import com.gage.core.run.trace.RunTrace
+import com.gage.core.run.trace.TraceStore
 import java.io.File
 
 /** One switch for all runs; a ticket taken before setup cannot be reused after stop/re-enable. */

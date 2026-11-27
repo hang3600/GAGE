@@ -1,9 +1,9 @@
 package com.gage.assistant.plugin
 
-import com.gage.core.knowledge.FrontMatter
-import com.gage.core.knowledge.GuideInfo
-import com.gage.core.skills.PLUGIN_KIND
-import com.gage.core.skills.PluginSkills
+import com.gage.core.learn.knowledge.FrontMatter
+import com.gage.core.learn.knowledge.GuideInfo
+import com.gage.core.learn.skills.PLUGIN_KIND
+import com.gage.core.learn.skills.PluginSkills
 import java.io.File
 
 /**

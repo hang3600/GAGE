@@ -4,7 +4,7 @@ import com.gage.core.model.Author
 import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
-import com.gage.core.observation.ObsForm
+import com.gage.core.screen.observation.ObsForm
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

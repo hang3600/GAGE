@@ -1,8 +1,8 @@
 package com.gage.core.cap.web
 
-import com.gage.core.knowledge.SiteCommandFile
+import com.gage.core.learn.knowledge.SiteCommandFile
 import com.gage.core.net.UrlHost
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
@@ -21,7 +21,7 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import com.gage.core.uistate.lastSnapshot
+import com.gage.core.screen.uistate.lastSnapshot
 
 private fun timeoutProp() = int("Time limit, 1000-$READ_SCRIPT_MAX_TIMEOUT_MS ms (default $READ_SCRIPT_DEFAULT_TIMEOUT_MS).", 1000, READ_SCRIPT_MAX_TIMEOUT_MS)
 

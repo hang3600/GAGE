@@ -1,8 +1,8 @@
 package com.gage.assistant.skills
 
-import com.gage.core.skills.PersonalSkill
-import com.gage.core.skills.PersonalSkills
-import com.gage.core.skills.SkillStatus
+import com.gage.core.learn.skills.PersonalSkill
+import com.gage.core.learn.skills.PersonalSkills
+import com.gage.core.learn.skills.SkillStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

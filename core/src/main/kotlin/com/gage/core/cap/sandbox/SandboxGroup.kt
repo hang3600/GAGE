@@ -2,9 +2,9 @@ package com.gage.core.cap.sandbox
 
 import com.gage.core.model.ModelError
 import com.gage.core.tool.Entry
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.Args
@@ -231,7 +231,7 @@ internal object ListFolderFiles : SandboxTool {
     override val def = ToolDef("list_folder_files", Prompts.tool("list_folder_files"), mapOf(
         "path" to str("Directory path from a previous listing; omit to list user-granted folders."),
     ), emptyList())
-    override fun offered(ctx: ToolContext) = ctx.sandboxAvailable() && ctx.sandboxRunner?.foldersAvailable == true
+    override fun available(ctx: ToolContext) = ctx.sandboxRunner?.foldersAvailable == true
     override suspend fun execute(a: Args, ctx: ToolContext) = ctx.sandboxRunner!!.run { _, _ ->
         withContext(Dispatchers.IO) { listFolders(a) }
     }

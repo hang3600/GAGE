@@ -1,9 +1,9 @@
 package com.gage.core.cap.transcribe
 
 import com.gage.core.model.ModelError
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ArgError

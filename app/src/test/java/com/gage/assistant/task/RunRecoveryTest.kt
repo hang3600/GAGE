@@ -3,8 +3,8 @@ package com.gage.assistant.task
 import com.gage.assistant.i18n.ChineseTexts
 import com.gage.assistant.chat.ConversationStore
 import com.gage.core.agent.Turn
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunRecords
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunRecords
 import com.gage.core.run.Channel
 import com.gage.core.run.ChannelInputSink
 import com.gage.core.run.ChannelPeer

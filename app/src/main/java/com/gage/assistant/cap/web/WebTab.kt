@@ -33,7 +33,7 @@ import androidx.webkit.WebViewFeature
 import com.gage.core.cap.web.DialogReply
 import com.gage.core.cap.web.ExternalLink
 import com.gage.core.cap.web.PageDialogs
-import com.gage.core.uistate.PageDialog
+import com.gage.core.screen.uistate.PageDialog
 import com.gage.core.cap.web.WebUrlPolicy
 import com.gage.assistant.cap.web.cdp.WebDevtools
 import kotlinx.coroutines.CompletableDeferred

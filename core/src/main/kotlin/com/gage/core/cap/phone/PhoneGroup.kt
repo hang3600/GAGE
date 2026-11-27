@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.uistate.ScreenFamily
-import com.gage.core.uistate.tools.ScreenTool
+import com.gage.core.screen.uistate.ScreenFamily
+import com.gage.core.screen.uistate.tools.ScreenTool
 import com.gage.core.tool.AgentTool
 
 /** 手机能力的 id,也是手机那一套工具名字的前缀。 */

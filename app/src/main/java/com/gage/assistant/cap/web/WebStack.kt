@@ -6,7 +6,7 @@ import com.gage.core.cap.web.WebUrlPolicy
 import android.os.SystemClock
 import android.util.Log
 import androidx.webkit.WebViewAssetLoader
-import com.gage.core.resource.ResourceScope
+import com.gage.core.run.ResourceScope
 import com.gage.assistant.takeover.HandoverActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

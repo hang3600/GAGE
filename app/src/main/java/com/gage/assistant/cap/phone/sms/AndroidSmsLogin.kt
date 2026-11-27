@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import com.gage.assistant.cap.phone.a11y.AndroidScreen
 import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
 import com.gage.core.cap.phone.sms.*
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenPort
 import com.gage.assistant.settings.AppAccessStore
 import com.gage.assistant.settings.SmsLoginSettings
 import kotlinx.coroutines.*

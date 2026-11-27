@@ -1,11 +1,11 @@
 package com.gage.assistant.task
 
 import com.gage.core.agent.TaskState
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.record.RunEvent
-import com.gage.core.replay.Anchors
-import com.gage.core.screenmap.ScreenGraph
-import com.gage.core.screenmap.ScreenMapStore
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.run.record.RunEvent
+import com.gage.core.learn.replay.Anchors
+import com.gage.core.screen.map.ScreenGraph
+import com.gage.core.screen.map.ScreenMapStore
 import com.gage.assistant.settings.MemorySwitches
 import com.gage.core.assembly.knownTools
 import kotlinx.coroutines.runBlocking

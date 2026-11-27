@@ -1,10 +1,10 @@
 package com.gage.assistant.cap.phone.a11y
 
 import com.gage.assistant.cap.phone.shell.ShellService
-import com.gage.core.uistate.AppCopies
-import com.gage.core.uistate.AppCopy
-import com.gage.core.uistate.AppProfiles
-import com.gage.core.uistate.UserProfile
+import com.gage.core.screen.uistate.AppCopies
+import com.gage.core.screen.uistate.AppCopy
+import com.gage.core.screen.uistate.AppProfiles
+import com.gage.core.screen.uistate.UserProfile
 import com.gage.assistant.shell.IGageShell
 
 /** 问内置助手:能打开的另一份 App(装在分身、工作资料一类的另一份用户里)。 */

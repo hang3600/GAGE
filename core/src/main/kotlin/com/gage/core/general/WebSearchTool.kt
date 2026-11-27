@@ -1,10 +1,10 @@
 package com.gage.core.general
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.observation.Trust
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.screen.observation.Trust
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.search.WebSearch

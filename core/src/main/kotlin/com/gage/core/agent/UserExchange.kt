@@ -2,13 +2,13 @@ package com.gage.core.agent
 
 import com.gage.core.action.ConfirmChoice
 import com.gage.core.action.Refusals
-import com.gage.core.gate.ConfirmationGate
-import com.gage.core.gate.DeclareResult
+import com.gage.core.safety.gate.ConfirmationGate
+import com.gage.core.safety.gate.DeclareResult
 import com.gage.core.general.RequestConfirmation
-import com.gage.core.memory.UserUtterances
+import com.gage.core.learn.memory.UserUtterances
 import com.gage.core.prompt.Feedback
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.HandBack
 import com.gage.core.tool.HandBackOutcome
 import com.gage.core.tool.Outcome
@@ -117,7 +117,7 @@ internal class UserExchange(
         } finally {
             inputReply = null
             resolve(ask)
-        }.also { if (it == null) emit(RunEvent.State(now(), "no_answer", detail(prompt))) else utterances()?.add(UserWords.said(com.gage.core.userscreen.UserScreenMessage.parse(it).words, tools)) }?.let { answerText(it) }
+        }.also { if (it == null) emit(RunEvent.State(now(), "no_answer", detail(prompt))) else utterances()?.add(UserWords.said(com.gage.core.screen.user.UserScreenMessage.parse(it).words, tools)) }?.let { answerText(it) }
     }
 
     suspend fun input(o: Outcome.Input, running: TaskState): ToolExecution {

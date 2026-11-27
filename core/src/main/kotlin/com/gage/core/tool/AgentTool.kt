@@ -1,7 +1,7 @@
 package com.gage.core.tool
 
-import com.gage.core.observation.Observation
-import com.gage.core.risk.GateTarget
+import com.gage.core.screen.observation.Observation
+import com.gage.core.safety.gate.GateTarget
 import com.gage.core.action.Risk as ApprovalRisk
 import kotlinx.serialization.json.JsonObject
 
@@ -36,7 +36,7 @@ enum class Verb {
     RootCommand,
     CallState, CallDial, CallAnswer, CallHangup, CallTakeover,
     Wait, AskUser, RequestConfirmation, HandToUser, HandleObstacle, EndNotDone,
-    KnowledgeSearch, KnowledgeRead, SkillSearch, SkillRead, SkillSave, MemorySearch, MemorySave, MemoryEdit, ProfileEdit, HistoryRead, NoticesRead, WebSearch,
+    KnowledgeSearch, KnowledgeRead, SkillSearch, SkillRead, SkillSave, MemorySearch, MemorySave, MemoryEdit, ProfileEdit, HistoryRead, NoticesRead, WebSearch, WechatSendOwner,
     TaskMemorySearch, TaskMemoryTimeline, TaskMemoryStep,
     ScheduleTask,
     SpawnAgent, SettingsList, SettingsSet,

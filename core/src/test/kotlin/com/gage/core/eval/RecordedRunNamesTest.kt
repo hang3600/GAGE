@@ -1,10 +1,10 @@
 package com.gage.core.eval
 
 import com.gage.core.assembly.legacyNames
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.testing.RECORDED_TOOLS
 import com.gage.core.testing.TOOLS
-import com.gage.core.verify.RecordedVerifications
+import com.gage.core.safety.verify.RecordedVerifications
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test

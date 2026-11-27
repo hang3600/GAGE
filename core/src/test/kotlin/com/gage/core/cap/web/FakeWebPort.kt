@@ -1,12 +1,12 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.KeyCombo
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenCheck
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
-import com.gage.core.uistate.WebInfo
-import com.gage.core.uistate.PageDialog
+import com.gage.core.screen.uistate.KeyCombo
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenCheck
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
+import com.gage.core.screen.uistate.WebInfo
+import com.gage.core.screen.uistate.PageDialog
 
 /** 假网页端口:记录调用,结果可按测试改。读屏编号 w<tab>-<n>,和手机的永不相同。 */
 class FakeWebPort : WebPort {

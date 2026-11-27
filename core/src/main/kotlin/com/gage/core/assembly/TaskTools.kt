@@ -11,44 +11,53 @@ import com.gage.core.cap.root.RootGroup
 import com.gage.core.cap.root.RootPort
 import com.gage.core.cap.sandbox.SandboxCapability
 import com.gage.core.cap.sandbox.SANDBOX
+import com.gage.core.cap.sandbox.SANDBOX_BUDGET_MS
 import com.gage.core.cap.sandbox.SandboxGroup
 import com.gage.core.cap.sandbox.SandboxPort
+import com.gage.core.cap.sandbox.FolderFileImporter
+import com.gage.core.cap.devicefiles.DEVICE_FILES
+import com.gage.core.cap.devicefiles.DeviceFilesCapability
+import com.gage.core.cap.devicefiles.DeviceFilesGroup
 import com.gage.core.cap.web.WEB
 import com.gage.core.cap.web.WebCapability
 import com.gage.core.cap.web.WebGroup
 import com.gage.core.cap.web.WebPort
-import com.gage.core.uistate.IdleScroll
+import com.gage.core.screen.uistate.IdleScroll
 import com.gage.core.cap.web.PagePacing
-import com.gage.core.uistate.PlacePace
+import com.gage.core.screen.uistate.PlacePace
 import com.gage.core.cap.mcp.McpConnection
-import com.gage.core.plugin.PluginCapability
-import com.gage.core.plugin.PluginScriptTool
-import com.gage.core.plugin.PluginToolSpec
-import com.gage.core.plugin.ScriptRunner
+import com.gage.core.tool.PluginCapability
+import com.gage.core.tool.PluginScriptTool
+import com.gage.core.tool.PluginToolSpec
+import com.gage.core.tool.ScriptRunner
 import com.gage.core.general.GeneralGroup
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.memory.MemoryStore
-import com.gage.core.record.RunRecords
-import com.gage.core.memory.ProfileStore
-import com.gage.core.memory.UserUtterances
-import com.gage.core.skills.PersonalSkills
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.learn.memory.MemoryStore
+import com.gage.core.run.record.RunRecords
+import com.gage.core.learn.memory.ProfileStore
+import com.gage.core.learn.memory.UserUtterances
+import com.gage.core.learn.skills.PersonalSkills
+import com.gage.core.screen.uistate.ScreenPort
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.LegacyNames
 import com.gage.core.tool.ToolConfig
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.ToolIndex
-import com.gage.core.vision.ImageOps
-import com.gage.core.vision.VisionService
+import com.gage.core.screen.vision.ImageOps
+import com.gage.core.screen.vision.VisionService
 import com.gage.core.workspace.WorkspacePathCheck
 import com.gage.core.run.RunId
 import com.gage.core.run.RunSpec
+import com.gage.core.run.Attendance
+import com.gage.core.run.RunOrigin
 import com.gage.core.trigger.Scheduled
 import com.gage.core.trigger.TriggerDefinition
 import com.gage.core.trigger.ScheduleAdmin
-import com.gage.core.child.ChildRunHost
-import com.gage.core.userscreen.UserScreenSource
+import com.gage.core.run.ChildRunHost
+import com.gage.core.screen.user.UserScreenSource
 import java.io.File
+
+private val helperFileTools = DeviceFilesGroup.withSearchAndCopy(searchAndCopyTools(DEVICE_FILES))
 
 /**
  * 一个任务的工具:装上手机、网页、沙箱三种能力和核心工具。这是唯一同时认识几种能力的地方。
@@ -108,6 +117,8 @@ fun toolDispatcher(
     onSandboxPreparing: () -> Unit = {},
     /** 开始跑技能脚本时;不给就按 [onSandboxCommand] 报。 */
     onSandboxScript: ((String) -> Unit)? = null,
+    /** 这个任务里沙箱命令累计最多跑多久(设置 › 干活时的档位);默认 [SANDBOX_BUDGET_MS]。 */
+    sandboxBudgetMs: Long = SANDBOX_BUDGET_MS,
     /** 发给主模型的图统一编码用;为空时原样发。 */
     imageOps: ImageOps? = vision?.ops,
     /** 开局约束允许的能力；旧调用方不传时仍得到今天的工具。 */
@@ -123,7 +134,7 @@ fun toolDispatcher(
     /** 用户的个人技能;和 [skills]、[utterances] 都给了才提供 skill_save(用户要求时写下或改一份个人技能)。 */
     personalSkills: PersonalSkills? = null,
     /** 改 GAGE 自己设置的白名单入口;为空时不提供 settings_list、settings_set(见 [SelfConfig])。 */
-    selfConfig: com.gage.core.settings.SelfConfig? = null,
+    selfConfig: com.gage.core.self.SelfConfig? = null,
     /** 存下的运行记录;给了、而这个对话之前有记过运行的轮次时提供 history_read(查之前几轮读到的东西)。 */
     runRecords: RunRecords? = null,
     /** 声音生成/保存;为空时不装音频能力(没配置声音模型或用户没打开)。 */
@@ -134,8 +145,10 @@ fun toolDispatcher(
     audioAskBeforeSave: Boolean = true,
     /** 用户允许模型主动说话;默认关。 */
     audioSpeakTool: Boolean = false,
-    /** 音频转写;为空时不装转写能力(没配置服务商转写模型)。 */
+    /** 固定音频转写端口;为空且未给 [transcribeProvider] 时不装转写能力。 */
     transcribe: com.gage.core.cap.transcribe.TranscribePort? = null,
+    /** 随当前 STT 选择动态解析转写端口;目录和执行都重新检查,不重建任务内其他状态。 */
+    transcribeProvider: (() -> com.gage.core.cap.transcribe.TranscribePort?)? = null,
     /** 图片生成/改图/存相册;为空时不装图片能力(没配置图片模型或用户没打开)。 */
     image: com.gage.core.cap.image.ImagePort? = null,
     /** 用户允许保存图片到相册;默认关。 */
@@ -155,18 +168,24 @@ fun toolDispatcher(
     phoneCalls: com.gage.core.calls.PhoneCallPort? = null,
     smsLogin: com.gage.core.cap.phone.sms.SmsLoginPort? = null,
     /** 跨会话任务摘要;给了才提供 task_memory_search / task_memory_timeline / task_memory_step。 */
-    taskMemory: com.gage.core.memory.TaskMemoryStore? = null,
+    taskMemory: com.gage.core.learn.memory.TaskMemoryStore? = null,
     /** 这两天的通知原文和存着的各天、各周、各月的归纳(主动能力攒下的、够格带进任务的);给了才提供 notices_read。 */
     notices: com.gage.core.proactive.NoticeSource? = null,
     /** 用户在 UI 发起任务时可访问的设备文件。 */
     deviceFiles: com.gage.core.cap.devicefiles.DeviceFilesPort? = null,
+    /** 把任务结果投递到机主绑定微信的出口;为空(任务没明确要发微信)时不提供 wechat_send_owner。没绑定时出口照样在,发送照实回报不可用。 */
+    wechatOwner: com.gage.core.cap.wechat.WechatOwnerPort? = null,
     /** 启用的插件工具(名字已拼成 plugin_<id>_<name>);给了 [pluginScriptRunner] 才放进任务。 */
     pluginTools: List<PluginToolSpec> = emptyList(),
     /** 在 App 进程内跑插件脚本的入口;为空时插件工具不登记。 */
     pluginScriptRunner: ScriptRunner? = null,
     /** 插件脚本参数临时文件放哪;App 用 cacheDir,JVM 测试用 java.io.tmpdir。 */
     pluginArgsDir: File = File(System.getProperty("java.io.tmpdir"), "gage-plugin-args"),
+    /** Streams a document from a system-granted folder to this task's workspace. */
+    folderFileImporter: FolderFileImporter? = null,
 ): ToolDispatcher {
+    val attendedUi = runSpec.provenance.origin == RunOrigin.Ui && runSpec.provenance.attendance != Attendance.Unattended
+    val helper = deviceFiles?.takeIf { attendedUi && (runSpec.capabilities == null || DEVICE_FILES in runSpec.capabilities) }
     val screenshotStore = sandbox?.takeIf {
         it.status() !is com.gage.core.cap.sandbox.SandboxStatus.Unsupported &&
             !runSpec.readOnly && runSpec.provenance.origin != com.gage.core.run.RunOrigin.Child &&
@@ -188,15 +207,24 @@ fun toolDispatcher(
             override val id = SANDBOX
             override fun open(spec: RunSpec) = SandboxCapability(sandbox, workspace, visionEnabled,
                 onSandboxCommand, onSandboxProgress, onSandboxPreparing, onSandboxScript,
-                folderAccess = spec.provenance.origin == com.gage.core.run.RunOrigin.Ui &&
-                    spec.provenance.attendance != com.gage.core.run.Attendance.Unattended && !spec.readOnly)
+                folderAccess = attendedUi && !spec.readOnly,
+                folderFileImporter = folderFileImporter,
+                // When both sources are available, the helper group already registers the shared tools.
+                folderTools = if (helper == null) searchAndCopyTools(SANDBOX) else emptyList(),
+                budgetMs = sandboxBudgetMs)
         },
-    ) + listOfNotNull(transcribe?.let { port ->
+        // 端口为空时整个能力不进装配(任务没明确要发微信)
+        object : CapabilityProvider {
+            override val id = com.gage.core.cap.wechat.WechatOwnerCapability.WECHAT_OWNER
+            override fun open(spec: RunSpec) =
+                wechatOwner?.let { com.gage.core.cap.wechat.WechatOwnerCapability(it) }
+        },
+    ) + listOfNotNull(if (transcribe != null || transcribeProvider != null) {
         object : CapabilityProvider {
             override val id = com.gage.core.cap.transcribe.TRANSCRIBE
-            override fun open(spec: RunSpec) = com.gage.core.cap.transcribe.TranscribeCapability(port)
+            override fun open(spec: RunSpec) = com.gage.core.cap.transcribe.TranscribeCapability(transcribe, transcribeProvider)
         }
-    }) + listOfNotNull(audio?.let { port ->
+    } else null) + listOfNotNull(audio?.let { port ->
         object : CapabilityProvider {
             override val id = com.gage.core.cap.audio.AUDIO
             override fun open(spec: RunSpec) = com.gage.core.cap.audio.AudioCapability(port, audioSaveEnabled, audioAskBeforeSave, audioSpeakTool)
@@ -216,14 +244,12 @@ fun toolDispatcher(
     }, phoneCalls?.let { port ->
         object : CapabilityProvider {
             override val id = "calls"
-            override fun open(spec: RunSpec) = com.gage.core.calls.PhoneCallsCapability(port)
+            override fun open(spec: RunSpec) = com.gage.core.calls.PhoneCallsCapability(port, spec.threadId)
         }
-    }, deviceFiles?.let { port ->
+    }, helper?.let { port ->
         object : CapabilityProvider {
-            override val id = com.gage.core.cap.devicefiles.DEVICE_FILES
-            override fun open(spec: RunSpec) = if (spec.provenance.origin == com.gage.core.run.RunOrigin.Ui &&
-                spec.provenance.attendance != com.gage.core.run.Attendance.Unattended)
-                com.gage.core.cap.devicefiles.DeviceFilesCapability(port, workspace) else null
+            override val id = DEVICE_FILES
+            override fun open(spec: RunSpec) = DeviceFilesCapability(port, workspace, helperFileTools)
         }
     }, pluginScriptRunner?.takeIf { pluginTools.isNotEmpty() }?.let { runner ->
         object : CapabilityProvider {
@@ -276,7 +302,7 @@ fun recordedTools(): ToolIndex = legacyNames().let { legacy -> ToolIndex(allTool
 
 /** GAGE 所有可能提供的工具,按发给模型的顺序。 */
 internal fun allTools(): List<AgentTool> =
-    GeneralGroup.tools + PhoneCapability.tools() + WebGroup.tools + SandboxGroup.tools + com.gage.core.cap.audio.AudioGroup.tools + com.gage.core.cap.transcribe.TranscribeGroup.tools + com.gage.core.cap.image.ImageGroup.tools + RootGroup.tools + com.gage.core.calls.callAgentTools + com.gage.core.cap.devicefiles.DeviceFilesGroup.tools
+    GeneralGroup.tools + PhoneCapability.tools() + WebGroup.tools + SandboxGroup.tools + com.gage.core.cap.audio.AudioGroup.tools + com.gage.core.cap.transcribe.TranscribeGroup.tools + com.gage.core.cap.image.ImageGroup.tools + RootGroup.tools + com.gage.core.calls.callAgentTools + helperFileTools + com.gage.core.cap.wechat.wechatOwnerAgentTools
 
 /** GAGE 所有可能提供的工具的声明。 */
 fun knownTools(): ToolIndex = ToolIndex(allTools())

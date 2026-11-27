@@ -114,8 +114,8 @@ class RemoteTaskServiceTest {
         val task = service.start("read")
         val states = listOf(null, TaskState.Idle, TaskState.WaitingInput("Which one?"),
             TaskState.WaitingTakeover("payment", "Use the phone"),
-            TaskState.WaitingConfirmation(com.gage.core.gate.ConfirmationRequest(
-                com.gage.core.risk.IrrevAction.order, "Shop", "item", "$25", "shop")),
+            TaskState.WaitingConfirmation(com.gage.core.safety.gate.ConfirmationRequest(
+                com.gage.core.safety.gate.IrrevAction.order, "Shop", "item", "$25", "shop")),
             TaskState.Held(com.gage.core.agent.GateReason("paused")),
             TaskState.Succeeded("done"), TaskState.Failed("failed", com.gage.core.agent.FailKind.Environment), TaskState.Cancelled)
         for (state in states) {

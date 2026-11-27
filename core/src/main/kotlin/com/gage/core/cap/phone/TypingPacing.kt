@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.uistate.Pace
-import com.gage.core.uistate.TextField
+import com.gage.core.screen.uistate.Pace
+import com.gage.core.screen.uistate.TextField
 import kotlinx.coroutines.delay
 import kotlin.math.ceil
 import kotlin.math.roundToLong

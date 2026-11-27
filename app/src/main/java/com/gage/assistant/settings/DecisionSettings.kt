@@ -2,14 +2,14 @@ package com.gage.assistant.settings
 
 import android.content.Context
 import com.gage.assistant.GageApp
-import com.gage.core.decision.DecisionConfig
-import com.gage.core.decision.DecisionModel
-import com.gage.core.decision.DecisionProtocol
-import com.gage.core.decision.GoogleDecisionModel
-import com.gage.core.decision.SystemOneDecisionModel
-import com.gage.core.usage.UsagePurpose
-import com.gage.core.usage.UsageSink
-import com.gage.core.usage.UsageSource
+import com.gage.core.model.decision.DecisionConfig
+import com.gage.core.model.decision.DecisionModel
+import com.gage.core.model.decision.DecisionProtocol
+import com.gage.core.model.decision.GoogleDecisionModel
+import com.gage.core.model.decision.SystemOneDecisionModel
+import com.gage.core.model.usage.UsagePurpose
+import com.gage.core.model.usage.UsageSink
+import com.gage.core.model.usage.UsageSource
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

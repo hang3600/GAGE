@@ -1,13 +1,17 @@
 package com.gage.assistant.ui
 
-import com.gage.core.record.PlaybackMark
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.PlaybackMark
+import com.gage.core.run.record.RunEvent
 import com.gage.assistant.i18n.ChineseTexts
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import com.gage.assistant.record.RunStore
+import com.gage.assistant.task.ui.RunTimelineViewModel
+import com.gage.assistant.task.ui.TaskReport
+import com.gage.assistant.task.ui.TaskReportViewModel
+import com.gage.assistant.task.ui.replaySwipeDirection
 
 class TaskPlaybackActionsTest {
     @get:Rule val texts = ChineseTexts()
@@ -85,8 +89,8 @@ class TaskPlaybackActionsTest {
     @Test fun oldElementMarkersRemainVisibleAndDistinguishEstimatedCoordinates() {
         fun action(step: Int, call: String, args: String) = RunEvent.ActionTarget(
             1, step, "phone_tap", args, null,
-            com.gage.core.replay.Anchors(null, emptyList()),
-            com.gage.core.replay.Anchors(null, emptyList()), true, callId = call)
+            com.gage.core.learn.replay.Anchors(null, emptyList()),
+            com.gage.core.learn.replay.Anchors(null, emptyList()), true, callId = call)
         val r = report(listOf(
             action(14, "other", """{"x":746,"y":97}"""),
             action(14, "open", """{"ref":"@e423","snapshotId":"p11"}"""),

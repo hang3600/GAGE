@@ -1,9 +1,9 @@
 package com.gage.core.agent
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.record.RunEvent
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Verb
 import kotlinx.serialization.json.buildJsonObject

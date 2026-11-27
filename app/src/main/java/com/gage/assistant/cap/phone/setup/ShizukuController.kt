@@ -11,8 +11,8 @@ import android.util.Log
 import com.gage.assistant.BuildConfig
 import com.gage.assistant.cap.phone.shell.HelperHub
 import com.gage.assistant.cap.phone.shell.ShizukuShellUserService
-import com.gage.core.shell.BuiltinShellFailure
-import com.gage.core.shell.ShizukuPlatformState
+import com.gage.core.device.shell.BuiltinShellFailure
+import com.gage.core.device.shell.ShizukuPlatformState
 import com.gage.assistant.shell.IGageShell
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher

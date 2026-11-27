@@ -5,11 +5,11 @@ import android.view.WindowManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.webkit.WebViewAssetLoader
-import com.gage.core.uistate.CdpKeys
+import com.gage.core.screen.uistate.CdpKeys
 import com.gage.core.cap.web.cdp.CdpSession
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.Verification
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.Verification
 import com.gage.core.cap.web.DEVTOOLS_UNAVAILABLE
 import com.gage.core.cap.web.WebPoint
 import com.gage.assistant.cap.web.cdp.WebDevtools

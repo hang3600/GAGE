@@ -12,6 +12,9 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.gage.assistant.chat.ui.AgentPip
+import com.gage.assistant.chat.ui.PipMode
+import com.gage.assistant.chat.ui.PipUi
 
 @RunWith(AndroidJUnit4::class)
 class AgentPipResizeTest {

@@ -6,7 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs
-import com.gage.core.uistate.WebInfo
+import com.gage.core.screen.uistate.WebInfo
 
 class PageTreeTest {
     private val info = WebInfo("https://example.com/", "示例", "t1", 200)

@@ -27,6 +27,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
 import java.util.UUID
+import com.gage.assistant.chat.ui.ChatScreen
+import com.gage.assistant.chat.ui.ChatViewModel
+import com.gage.assistant.chat.ui.TaskActions
+import com.gage.assistant.chat.ui.draft
+import com.gage.assistant.settings.ui.models.use
+import com.gage.assistant.task.ui.SavedChecklistsScreen
 
 @RunWith(AndroidJUnit4::class)
 class SavedChecklistsDeviceTest {

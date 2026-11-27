@@ -9,8 +9,8 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.TextRecognizer
 import com.google.mlkit.vision.text.chinese.ChineseTextRecognizerOptions
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.gage.core.uistate.VisibleTextLine
-import com.gage.core.uistate.normalize
+import com.gage.core.screen.uistate.VisibleTextLine
+import com.gage.core.screen.uistate.normalize
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.Collections
 import java.util.concurrent.atomic.AtomicInteger

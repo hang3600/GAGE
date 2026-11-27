@@ -1,10 +1,10 @@
 package com.gage.core.agent
 
 import com.gage.core.model.Part
-import com.gage.core.userscreen.UserScreen
-import com.gage.core.userscreen.UserScreenMessage
-import com.gage.core.userscreen.UserScreenPrompt
-import com.gage.core.userscreen.UserScreenSource
+import com.gage.core.screen.user.UserScreen
+import com.gage.core.screen.user.UserScreenMessage
+import com.gage.core.screen.user.UserScreenPrompt
+import com.gage.core.screen.user.UserScreenSource
 import kotlinx.coroutines.CancellationException
 import java.time.ZoneId
 

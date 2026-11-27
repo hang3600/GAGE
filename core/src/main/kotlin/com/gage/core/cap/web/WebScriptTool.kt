@@ -2,7 +2,7 @@ package com.gage.core.cap.web
 
 import com.gage.core.prompt.Feedback
 import kotlinx.serialization.json.JsonObject
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
@@ -17,7 +17,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
-import com.gage.core.uistate.lastSnapshot
+import com.gage.core.screen.uistate.lastSnapshot
 
 /**
  * 页面脚本:自己不动页面,脚本里的每个动作经执行入口回来(守卫、关卡、不可逆判定、记录照常);

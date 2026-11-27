@@ -4,8 +4,8 @@ import com.gage.core.model.Capabilities
 import com.gage.core.model.ListedModel
 import com.gage.core.model.ModelListResult
 import com.gage.core.model.ModelRole
-import com.gage.core.oauth.AccountSession
-import com.gage.core.oauth.XaiAuth
+import com.gage.core.model.oauth.AccountSession
+import com.gage.core.model.oauth.XaiAuth
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

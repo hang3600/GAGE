@@ -7,8 +7,8 @@ import com.gage.core.agent.FailKind
 import com.gage.core.agent.GateReason
 import com.gage.core.agent.RunProgress
 import com.gage.core.agent.TaskState
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.assistant.takeover.Takeover
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals

@@ -1,10 +1,10 @@
 package com.gage.core.general
 
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.memory.TaskMemory
-import com.gage.core.memory.TaskMemoryPersistence
-import com.gage.core.memory.TaskMemoryStep
-import com.gage.core.memory.TaskMemoryStore
+import com.gage.core.learn.memory.TaskMemory
+import com.gage.core.learn.memory.TaskMemoryPersistence
+import com.gage.core.learn.memory.TaskMemoryStep
+import com.gage.core.learn.memory.TaskMemoryStore
 import com.gage.core.model.Part
 import com.gage.core.tool.ActionPass
 import com.gage.core.tool.FakeScreen

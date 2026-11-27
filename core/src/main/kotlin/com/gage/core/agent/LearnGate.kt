@@ -1,6 +1,6 @@
 package com.gage.core.agent
 
-import com.gage.core.userscreen.UserScreenMessage
+import com.gage.core.screen.user.UserScreenMessage
 
 /**
  * 一次运行能不能当成「办成了」来学:个人技能和 App 知识的起草、经验路线的记录与成功计数、

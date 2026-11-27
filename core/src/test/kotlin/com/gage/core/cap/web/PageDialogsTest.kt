@@ -1,6 +1,6 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.PageDialog
+import com.gage.core.screen.uistate.PageDialog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

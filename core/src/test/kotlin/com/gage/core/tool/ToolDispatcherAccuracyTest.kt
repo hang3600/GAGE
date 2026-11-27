@@ -1,12 +1,12 @@
 package com.gage.core.tool
 
 import com.gage.core.model.Part
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenCheck
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.ScreenState
-import com.gage.core.uistate.Verification
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenCheck
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenState
+import com.gage.core.screen.uistate.Verification
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean

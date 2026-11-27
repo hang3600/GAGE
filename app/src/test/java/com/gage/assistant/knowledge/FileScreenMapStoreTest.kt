@@ -1,7 +1,7 @@
 package com.gage.assistant.knowledge
 
-import com.gage.core.screenmap.ScreenGraph
-import com.gage.core.screenmap.ScreenNode
+import com.gage.core.screen.map.ScreenGraph
+import com.gage.core.screen.map.ScreenNode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

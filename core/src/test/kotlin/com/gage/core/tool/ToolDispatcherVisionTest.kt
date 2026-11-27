@@ -1,13 +1,13 @@
 package com.gage.core.tool
 
 import com.gage.core.model.Part
-import com.gage.core.vision.FRAME_A
-import com.gage.core.vision.FRAME_B
-import com.gage.core.vision.JvmTestImageOps
-import com.gage.core.vision.LocScreen
-import com.gage.core.vision.VisionService
-import com.gage.core.vision.says
-import com.gage.core.vision.uiEl
+import com.gage.core.screen.vision.FRAME_A
+import com.gage.core.screen.vision.FRAME_B
+import com.gage.core.screen.vision.JvmTestImageOps
+import com.gage.core.screen.vision.LocScreen
+import com.gage.core.screen.vision.VisionService
+import com.gage.core.screen.vision.says
+import com.gage.core.screen.vision.uiEl
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -19,8 +19,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.uistate.interfaces
-import com.gage.core.uistate.ScreenDiagnosis
+import com.gage.core.screen.uistate.interfaces
+import com.gage.core.screen.uistate.ScreenDiagnosis
 
 class ToolDispatcherVisionTest {
     private var seq = 0

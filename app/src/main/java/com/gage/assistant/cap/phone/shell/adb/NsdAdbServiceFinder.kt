@@ -3,7 +3,7 @@ package com.gage.assistant.cap.phone.shell.adb
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
-import com.gage.core.adb.AdbServiceFinder
+import com.gage.core.device.adb.AdbServiceFinder
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.InetAddress

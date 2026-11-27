@@ -1,10 +1,10 @@
 package com.gage.core.action
 
-import com.gage.core.gate.IrreversibleDetector
-import com.gage.core.gate.classify
-import com.gage.core.risk.IrrevAction
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.safety.gate.IrreversibleDetector
+import com.gage.core.safety.gate.classify
+import com.gage.core.safety.gate.IrrevAction
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals

@@ -15,7 +15,7 @@ import com.gage.core.cap.web.cdp.CdpSession
 import com.gage.core.cap.web.cdp.CdpStream
 import com.gage.core.cap.web.cdp.CdpTransport
 import com.gage.core.cap.web.cdp.evaluate
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.core.cap.web.CapturedResponse
 import com.gage.core.cap.web.WaitKind
 import com.gage.assistant.cap.web.cdp.NetworkTracker

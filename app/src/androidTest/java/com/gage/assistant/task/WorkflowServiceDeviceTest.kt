@@ -8,7 +8,7 @@ import com.gage.assistant.cap.phone.a11y.DeviceSupport
 import com.gage.assistant.cap.phone.a11y.DeviceSupport.pollUntil
 import com.gage.core.model.*
 import com.gage.core.prompt.Prompts
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.Verifier
 import com.gage.assistant.workflow.*
 import org.junit.Assert.*
 import org.junit.Rule

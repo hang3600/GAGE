@@ -1,9 +1,9 @@
 package com.gage.core.testing
 
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 
 /** 剧本里的一屏。 */
 data class Screen(val app: String, val elements: List<UiElement>)

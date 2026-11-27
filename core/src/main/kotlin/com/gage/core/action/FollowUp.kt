@@ -1,7 +1,7 @@
 package com.gage.core.action
 
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.guard.GuardVerdict
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.guard.GuardVerdict
 import com.gage.core.tool.ToolExecution
 import kotlinx.serialization.json.JsonObject
 

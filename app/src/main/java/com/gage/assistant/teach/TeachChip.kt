@@ -24,7 +24,7 @@ import com.gage.assistant.R
 import com.gage.assistant.cap.phone.a11y.OverlayPlacement
 import com.gage.assistant.cap.phone.a11y.OverlayWindow
 import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
-import com.gage.core.teach.TeachPhase
+import com.gage.core.learn.teach.TeachPhase
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.ui.theme.GageType
 import com.gage.assistant.ui.theme.GageRadius

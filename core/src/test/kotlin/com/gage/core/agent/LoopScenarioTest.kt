@@ -1,11 +1,11 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.KnowledgeStore
-import com.gage.core.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.KnowledgeStore
+import com.gage.core.learn.knowledge.GuideCatalog
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.cap.sandbox.FakeSandbox
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.core.testing.FakeChatModel
 import com.gage.core.testing.InterruptibleStream
 import com.gage.core.run.RunId
@@ -22,7 +22,7 @@ import com.gage.core.testing.label
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.ScriptWebPort
 import com.gage.core.tool.ToolDispatcher
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.Verifier
 import com.gage.core.agent.AttachedPage
 import com.gage.core.cap.web.FakeWebPort
 import com.gage.core.cap.web.PageText

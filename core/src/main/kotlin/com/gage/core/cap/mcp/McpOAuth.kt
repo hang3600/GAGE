@@ -1,6 +1,6 @@
 package com.gage.core.cap.mcp
 
-import com.gage.core.oauth.Pkce
+import com.gage.core.model.oauth.Pkce
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable

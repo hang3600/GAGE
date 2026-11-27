@@ -2,17 +2,17 @@ package com.gage.core.tool
 
 import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.FakeModel
-import com.gage.core.gate.IrreversibleDetector
-import com.gage.core.gate.classify
+import com.gage.core.safety.gate.IrreversibleDetector
+import com.gage.core.safety.gate.classify
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.Json
@@ -26,7 +26,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.uistate.interfaces
+import com.gage.core.screen.uistate.interfaces
 
 /** 每次读屏换下一份元素清单;端口编号每屏从 @e1 起,snapshotId 是 p1、p2…;同名元素位置不变。 */
 private class ScriptedScreen(private vararg val screens: List<String>) : ScreenPort by FakeScreen() {
@@ -162,7 +162,7 @@ class ToolDispatcherStableRefTest {
         val s = ScriptedScreen(listOf("提交订单", "返回"), listOf("新的", "提交订单", "返回"))
         kotlinx.coroutines.runBlocking {
             AgentLoop(m, toolDispatcher(s, stableRefs = true), "BASE", sink = sink,
-                confirmations = com.gage.core.gate.ConfirmationGate()).run("看看")
+                confirmations = com.gage.core.safety.gate.ConfirmationGate()).run("看看")
         }
         assertTrue(s.calls.isEmpty())
         val tap = events.filterIsInstance<RunEvent.ToolResult>().single { it.tool == "phone_tap" }

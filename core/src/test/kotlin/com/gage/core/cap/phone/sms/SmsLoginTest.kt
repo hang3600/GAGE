@@ -4,7 +4,7 @@ import com.gage.core.assembly.toolDispatcher
 import com.gage.core.cap.phone.PhoneSmsLogin
 import com.gage.core.model.Part
 import com.gage.core.tool.*
-import com.gage.core.uistate.*
+import com.gage.core.screen.uistate.*
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.*

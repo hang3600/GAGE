@@ -1,6 +1,6 @@
 package com.gage.assistant.plugin
 
-import com.gage.core.plugin.ScriptRunner
+import com.gage.core.tool.ScriptRunner
 import java.io.File
 
 /**

@@ -6,8 +6,8 @@ import com.gage.core.cap.mcp.McpConnection
 import com.gage.core.cap.mcp.McpEndpoint
 import com.gage.core.cap.mcp.McpResult
 import com.gage.core.cap.mcp.McpToolDescriptor
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.run.Attendance
 import com.gage.core.run.MemoryRunStore
 import com.gage.core.run.RunEventBus

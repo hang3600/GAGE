@@ -1,15 +1,15 @@
 package com.gage.core.eval
 
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.ToolIndex
 import com.gage.core.tool.Verb
-import com.gage.core.verify.EvidenceLedger
-import com.gage.core.observation.InputHints
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.observation.PlaceKind
-import com.gage.core.record.Redactor
+import com.gage.core.safety.verify.EvidenceLedger
+import com.gage.core.screen.observation.InputHints
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.screen.observation.PlaceKind
+import com.gage.core.run.record.Redactor
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject

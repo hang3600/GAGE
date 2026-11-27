@@ -16,10 +16,10 @@ import com.gage.core.run.ChannelPeer
 import com.gage.core.run.Delivery
 import com.gage.core.run.MemoryOwnerIdentity
 import com.gage.core.run.RunId
-import com.gage.core.wechat.WechatAccount
-import com.gage.core.wechat.WechatApi
-import com.gage.core.wechat.WechatHttpException
-import com.gage.core.wechat.WechatQrStart
+import com.gage.core.cap.wechat.WechatAccount
+import com.gage.core.cap.wechat.WechatApi
+import com.gage.core.cap.wechat.WechatHttpException
+import com.gage.core.cap.wechat.WechatQrStart
 import com.gage.assistant.settings.FeatureFlags
 import com.gage.assistant.task.TaskService
 import kotlinx.coroutines.CancellationException

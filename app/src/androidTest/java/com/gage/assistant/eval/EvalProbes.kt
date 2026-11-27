@@ -9,7 +9,7 @@ import com.gage.assistant.cap.phone.a11y.DeviceSupport
 import com.gage.core.eval.APP_CAPABILITIES
 import com.gage.core.eval.AppCapabilities
 import com.gage.core.eval.PROBE_ALLOWLIST
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.assistant.cap.phone.display.AgentDisplay
 import com.gage.core.cap.web.WebUrlPolicy
 import com.gage.assistant.cap.web.PageScript

@@ -1,6 +1,6 @@
 package com.gage.assistant.export
 
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

@@ -1,16 +1,17 @@
 package com.gage.assistant.teach
 
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.knowledge.GuideView
-import com.gage.core.skills.SkillStatus
-import com.gage.core.teach.TeachDraft
-import com.gage.core.teach.TeachEventKind
-import com.gage.core.teach.TeachObservation
-import com.gage.core.teach.TeachPhase
-import com.gage.core.teach.TeachPublish
-import com.gage.core.teach.TeachSession
-import com.gage.core.teach.TeachSkill
-import com.gage.core.teach.TeachTrace
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.GuideView
+import com.gage.core.learn.skills.SkillStatus
+import com.gage.core.learn.teach.TeachDraft
+import com.gage.core.learn.teach.TeachEventKind
+import com.gage.core.learn.teach.TeachObservation
+import com.gage.core.learn.teach.TeachPhase
+import com.gage.core.learn.teach.TeachPublish
+import com.gage.core.learn.teach.TeachRoute
+import com.gage.core.learn.teach.TeachSession
+import com.gage.core.learn.teach.TeachSkill
+import com.gage.core.learn.teach.TeachTrace
 import com.gage.assistant.i18n.ResFileTexts
 import com.gage.assistant.skills.PersonalSkillFiles
 import kotlinx.coroutines.runBlocking
@@ -49,9 +50,9 @@ class TeachFilesTest {
         assertTrue(raw.contains("筛选"))
 
         val skills = PersonalSkillFiles(File(tmp.root, "skills-root"))
-        val skill = TeachDraft.draft(session, null, emptySet(), null, emptySet(), { false }, 5L)
-        assertNotNull(skill)
-        skill!!
+        val drafted = TeachDraft.draft(session, TeachRoute.fold(session.steps, emptySet(), emptySet()) { it }, null, emptySet(), null, emptySet(), { false }, 5L)
+        assertNotNull(drafted)
+        val skill = drafted!!.skill
         assertEquals(SkillStatus.pending, skill.status)
         TeachPublish.toPending(skills, "draftc", skill)
         val hidden = GuideCatalog.withPersonal(GuideCatalog.loadBundled(), skills)

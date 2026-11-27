@@ -1,7 +1,7 @@
 package com.gage.assistant.cap.sandbox
 
 import androidx.annotation.VisibleForTesting
-import com.gage.core.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.GuideCatalog
 import com.gage.core.cap.sandbox.RootfsExtractor
 import com.gage.core.workspace.SandboxError
 import com.gage.core.workspace.SandboxPaths

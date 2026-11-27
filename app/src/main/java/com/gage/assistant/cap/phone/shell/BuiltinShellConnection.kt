@@ -1,6 +1,6 @@
 package com.gage.assistant.cap.phone.shell
 
-import com.gage.core.shell.HelperLink
+import com.gage.core.device.shell.HelperLink
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi

@@ -7,8 +7,8 @@ import android.view.accessibility.AccessibilityNodeInfo
 import com.gage.core.cap.phone.WheelDrags
 import com.gage.core.cap.phone.WheelMath
 import com.gage.core.cap.phone.WheelSteps
-import com.gage.core.uistate.VisibleTextLine
-import com.gage.core.uistate.WheelOutcome
+import com.gage.core.screen.uistate.VisibleTextLine
+import com.gage.core.screen.uistate.WheelOutcome
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.roundToInt

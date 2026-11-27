@@ -1,8 +1,8 @@
 package com.gage.core.agent
 
 import com.gage.core.tool.execute
-import com.gage.core.guard.OperationGuards
-import com.gage.core.guard.GuardVerdict
+import com.gage.core.safety.guard.OperationGuards
+import com.gage.core.safety.guard.GuardVerdict
 import com.gage.core.action.ActionExecutor
 import com.gage.core.action.ActionOutcome
 import com.gage.core.action.ActionRecorder
@@ -12,9 +12,9 @@ import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.model.StopReason
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
-import com.gage.core.uistate.UiElement
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
+import com.gage.core.screen.uistate.UiElement
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.ScriptWebPort
 import com.gage.core.tool.ToolDispatcher
@@ -62,7 +62,7 @@ class ScriptStepsTest {
     }
 
     private fun steps(d: ToolDispatcher, guards: OperationGuards = OperationGuards()) =
-        Steps(ActionExecutor(d, guards, com.gage.core.gate.ConfirmationGate(), gate = { gates++ }, recorder = ActionRecorder(sink)), step = 4)
+        Steps(ActionExecutor(d, guards, com.gage.core.safety.gate.ConfirmationGate(), gate = { gates++ }, recorder = ActionRecorder(sink)), step = 4)
 
     @Test fun ordinaryActionRunsAndIsRecordedAsScriptStep() = runTest {
         val web = shop()
@@ -97,7 +97,7 @@ class ScriptStepsTest {
     @Test fun startedActionFinishesAndIsRecordedEvenIfCancelled() = runTest {
         val web = shop()
         val slow = object : com.gage.core.cap.web.WebPort by web {
-            override suspend fun tapRef(ref: String, snapshotId: String): com.gage.core.uistate.ActionResult {
+            override suspend fun tapRef(ref: String, snapshotId: String): com.gage.core.screen.uistate.ActionResult {
                 kotlinx.coroutines.delay(5_000); return web.tapRef(ref, snapshotId)
             }
         }

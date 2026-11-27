@@ -18,10 +18,10 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import com.gage.core.uistate.CdpKey
-import com.gage.core.uistate.CdpKeys
-import com.gage.core.uistate.KeyCombo
-import com.gage.core.uistate.KeyModifier
+import com.gage.core.screen.uistate.CdpKey
+import com.gage.core.screen.uistate.CdpKeys
+import com.gage.core.screen.uistate.KeyCombo
+import com.gage.core.screen.uistate.KeyModifier
 
 class CdpInputTest {
     private fun test(block: suspend kotlinx.coroutines.CoroutineScope.() -> Unit) = runBlocking { withTimeout(30_000) { block() } }

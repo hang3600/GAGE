@@ -1,7 +1,7 @@
 package com.gage.core.general
 
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
@@ -19,10 +19,10 @@ import com.gage.core.tool.fail
 import com.gage.core.tool.okObj
 import com.gage.core.tool.str
 import kotlinx.serialization.json.put
-import com.gage.core.uistate.confirmTarget
-import com.gage.core.uistate.focus
-import com.gage.core.uistate.lastSnapshot
-import com.gage.core.uistate.session
+import com.gage.core.screen.uistate.confirmTarget
+import com.gage.core.screen.uistate.focus
+import com.gage.core.screen.uistate.lastSnapshot
+import com.gage.core.screen.uistate.session
 
 /**
  * 花钱的那一步(下单、屏上有应付金额时的提交等)前请用户同意;询问时只有这一种要问。付款本身不在这里,交给用户亲手付。

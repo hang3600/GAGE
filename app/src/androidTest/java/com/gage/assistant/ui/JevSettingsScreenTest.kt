@@ -10,7 +10,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.gage.assistant.ChineseUi
-import com.gage.core.decision.DecisionConfig
+import com.gage.core.model.decision.DecisionConfig
 import com.gage.assistant.settings.AesGcmKeyCipher
 import com.gage.assistant.settings.DecisionSettings
 import com.gage.assistant.ui.theme.GageTheme
@@ -20,6 +20,7 @@ import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import org.junit.runner.RunWith
 import javax.crypto.KeyGenerator
+import com.gage.assistant.settings.ui.JevSettingsScreen
 
 @RunWith(AndroidJUnit4::class)
 class JevSettingsScreenTest {

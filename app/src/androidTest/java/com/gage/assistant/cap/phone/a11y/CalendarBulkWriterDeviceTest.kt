@@ -5,8 +5,8 @@ import android.net.Uri
 import android.provider.CalendarContract
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.SystemAction
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.SystemAction
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue

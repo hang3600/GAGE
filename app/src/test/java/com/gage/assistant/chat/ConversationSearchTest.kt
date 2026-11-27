@@ -4,9 +4,9 @@ import com.gage.core.agent.AttachmentLines
 import com.gage.core.agent.QuoteMessage
 import com.gage.core.agent.Turn
 import com.gage.core.agent.AttachedPage
-import com.gage.core.userscreen.UserScreenMessage
-import com.gage.assistant.ui.ChatCopy
-import com.gage.assistant.ui.ChatTarget
+import com.gage.core.screen.user.UserScreenMessage
+import com.gage.assistant.chat.ui.ChatCopy
+import com.gage.assistant.chat.ui.ChatTarget
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

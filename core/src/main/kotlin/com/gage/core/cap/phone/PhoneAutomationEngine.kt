@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiTreeNode
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiTreeNode
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

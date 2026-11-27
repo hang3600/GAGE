@@ -3,11 +3,11 @@ package com.gage.core.cap.root
 import com.gage.core.action.ActionRisk
 import com.gage.core.action.Risk as ApprovalRisk
 import com.gage.core.tool.OutputClip
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.observation.Trust
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.screen.observation.Trust
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool

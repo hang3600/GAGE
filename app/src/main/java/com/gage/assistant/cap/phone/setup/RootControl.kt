@@ -1,10 +1,10 @@
 package com.gage.assistant.cap.phone.setup
 
 import android.content.Context
-import com.gage.core.shell.HelperHandoff
-import com.gage.core.shell.RootGrant
-import com.gage.core.shell.RootStart
-import com.gage.core.shell.SuAnswer
+import com.gage.core.device.shell.HelperHandoff
+import com.gage.core.device.shell.RootGrant
+import com.gage.core.device.shell.RootStart
+import com.gage.core.device.shell.SuAnswer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

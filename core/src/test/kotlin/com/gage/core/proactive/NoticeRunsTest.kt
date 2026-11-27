@@ -1,9 +1,9 @@
 package com.gage.core.proactive
 
 import com.gage.core.general.NOTICES_READ
-import com.gage.core.memory.TaskMemory
-import com.gage.core.memory.TaskMemoryRecorder
-import com.gage.core.record.RunEvent
+import com.gage.core.learn.memory.TaskMemory
+import com.gage.core.learn.memory.TaskMemoryRecorder
+import com.gage.core.run.record.RunEvent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,10 +1,10 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.KeyCombo
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.KeyCombo
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
 import kotlinx.serialization.json.JsonObject
-import com.gage.core.uistate.PageDialog
+import com.gage.core.screen.uistate.PageDialog
 
 data class TabInfo(val tabId: String, val url: String, val title: String, val current: Boolean)
 

@@ -1,14 +1,14 @@
 package com.gage.core.cap.web
 
 import com.gage.core.tool.Entry
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.observation.Trust
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.screen.observation.Trust
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.record.Redactor
+import com.gage.core.run.record.Redactor
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
 import com.gage.core.tool.CAPTURE_UNTRUSTED

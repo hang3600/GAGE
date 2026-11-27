@@ -13,11 +13,11 @@ import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Verb
 import com.gage.core.tool.argStr
 import com.gage.core.tool.str
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.WheelOutcome
-import com.gage.core.uistate.action
-import com.gage.core.uistate.screen
-import com.gage.core.uistate.withPortRef
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.WheelOutcome
+import com.gage.core.screen.uistate.action
+import com.gage.core.screen.uistate.screen
+import com.gage.core.screen.uistate.withPortRef
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put

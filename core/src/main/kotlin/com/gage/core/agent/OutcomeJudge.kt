@@ -6,8 +6,8 @@ import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.prompt.Prompts
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json

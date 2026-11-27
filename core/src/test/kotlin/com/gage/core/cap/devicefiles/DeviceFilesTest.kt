@@ -1,5 +1,9 @@
 package com.gage.core.cap.devicefiles
 
+import com.gage.core.workspace.DeviceFileEntry
+import com.gage.core.workspace.DeviceFileImport
+import com.gage.core.workspace.DeviceFileSearchQuery
+import com.gage.core.workspace.DeviceFileSearchResult
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
 import com.gage.core.run.*

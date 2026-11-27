@@ -3,7 +3,7 @@ package com.gage.core.general
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.cap.web.FakeWebPort
 import com.gage.core.model.Part
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.proactive.DigestLevel
 import com.gage.core.proactive.DigestNote
 import com.gage.core.proactive.DigestView
@@ -12,7 +12,7 @@ import com.gage.core.proactive.DigestsView
 import com.gage.core.proactive.NoticeEntry
 import com.gage.core.proactive.NoticeSource
 import com.gage.core.proactive.NoticeView
-import com.gage.core.record.Redactor
+import com.gage.core.run.record.Redactor
 import com.gage.core.run.RunId
 import com.gage.core.run.RunOrigin
 import com.gage.core.run.RunProvenance
@@ -247,9 +247,9 @@ class NoticesReadTest {
     // 走真的一整条:模型调工具 → 执行 → 运行记录。活动那条的名字就是工具名(RunLearning 靠它认「这次读过通知」);
     // 交给模型的结果里有原文,运行记录里的、跟踪里的没有
     @Test fun aRealRunRecordsTheCallButNotTheText() {
-        val events = ArrayList<com.gage.core.record.RunEvent>()
-        val sink = object : com.gage.core.record.RunSink {
-            override fun event(e: com.gage.core.record.RunEvent) { events += e }
+        val events = ArrayList<com.gage.core.run.record.RunEvent>()
+        val sink = object : com.gage.core.run.record.RunSink {
+            override fun event(e: com.gage.core.run.record.RunEvent) { events += e }
             override fun media(mediaId: Int, png: ByteArray) {}
         }
         val canary = "明天下午三点开家长会"
@@ -261,15 +261,15 @@ class NoticesReadTest {
             com.gage.core.testing.answerReply("今天有三条"),
         )
         runBlocking { com.gage.core.agent.AgentLoop(model, tools(source()), "BASE", sink = sink).run("今天收到了什么") }
-        val acts = events.filterIsInstance<com.gage.core.record.RunEvent.Activity>()
+        val acts = events.filterIsInstance<com.gage.core.run.record.RunEvent.Activity>()
         assertEquals(listOf(NOTICES_READ, NOTICES_READ, NOTICES_READ), acts.map { it.label })
         assertEquals(listOf("observe", "observe", "observe"), acts.map { it.kind })
         assertTrue(acts.all { it.obsIds.isEmpty() && it.target == null })
-        val results = events.filterIsInstance<com.gage.core.record.RunEvent.ToolResult>()
+        val results = events.filterIsInstance<com.gage.core.run.record.RunEvent.ToolResult>()
         assertEquals(3, results.size)
         assertTrue(results.all { it.tool == NOTICES_READ })
         // 调用参数照记,只是筛的那段字遮掉
-        val asked = events.filterIsInstance<com.gage.core.record.RunEvent.ModelReply>().mapNotNull { it.argsJson }
+        val asked = events.filterIsInstance<com.gage.core.run.record.RunEvent.ModelReply>().mapNotNull { it.argsJson }
         assertTrue(asked.toString(), asked.any { "微信" in it && "query" in it })
         // 模型拿到的那份里有
         val sent = model.requests.last().flatMap { it.parts }.filterIsInstance<Part.ToolResult>()
@@ -288,7 +288,7 @@ class NoticesReadTest {
                     buildJsonObject { put("role", "tool"); put("tool_call_id", r.callId); put("content", r.content) },
                 )))
             }
-            val shown = com.gage.core.trace.TracePayload.blocks(body, emptyList(), { name -> if (name == NOTICES_READ) Verb.NoticesRead else null },
+            val shown = com.gage.core.run.trace.TracePayload.blocks(body, emptyList(), { name -> if (name == NOTICES_READ) Verb.NoticesRead else null },
                 com.gage.core.model.InferenceProtocol.Chat).joinToString { it.text }
             assertTrue(shown, NOTICES_READ in shown)
             for (word in listOf(canary, "家长群", "王老师", "张三", "快递已发货")) assertFalse(word, word in shown)

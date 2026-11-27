@@ -2,7 +2,7 @@ package com.gage.assistant.cap.phone.a11y
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.gage.assistant.cap.phone.a11y.DeviceSupport.SETTINGS
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals

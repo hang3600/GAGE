@@ -1,20 +1,20 @@
 package com.gage.core.agent
 
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.knowledge.KnowledgeStore
+import com.gage.core.learn.knowledge.KnowledgeStore
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.Place
 import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Verb
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import com.gage.core.testing.answerReply
 import com.gage.core.tool.FakeScreen
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test

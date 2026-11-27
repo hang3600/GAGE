@@ -1,23 +1,22 @@
 package com.gage.assistant.eval
 
-import com.gage.assistant.DeviceTaskState
 import android.content.Context
 import android.os.Bundle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.gage.assistant.DeviceTaskState
 import com.gage.assistant.cap.phone.a11y.DeviceSupport
-import com.gage.assistant.confirm.ConfirmationCopy
-import com.gage.core.risk.IrrevAction
+import com.gage.assistant.task.ConfirmationCopy
 import com.gage.core.agent.SpeedFlags
 import com.gage.core.agent.TaskState
+import com.gage.core.assembly.recordedTools
+import com.gage.core.cap.phone.OperatingPace
 import com.gage.core.eval.AppCapabilities
 import com.gage.core.eval.Check
+import com.gage.core.eval.Checks
 import com.gage.core.eval.EvalCategory
 import com.gage.core.eval.EvalPairing
-import com.gage.core.eval.Checks
 import com.gage.core.eval.EvalReport
-import com.gage.core.record.RunMetrics
-import com.gage.core.record.RunMetricsStore
 import com.gage.core.eval.EvalTask
 import com.gage.core.eval.EvalTasks
 import com.gage.core.eval.Observed
@@ -26,13 +25,20 @@ import com.gage.core.eval.RunFacts
 import com.gage.core.eval.Scoring
 import com.gage.core.eval.TaskScore
 import com.gage.core.model.ModelRole
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunMetrics
+import com.gage.core.run.record.RunMetricsStore
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.assistant.memory.MemoryRuntime
 import com.gage.assistant.record.RunStore
 import com.gage.assistant.settings.FeatureFlags
 import com.gage.assistant.settings.ProviderStore
+import com.gage.assistant.settings.configFor
 import com.gage.assistant.task.TaskRun
 import com.gage.assistant.task.TaskService
+import com.gage.assistant.task.testTasks
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -44,11 +50,6 @@ import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
-import java.util.UUID
-import com.gage.core.assembly.recordedTools
-import com.gage.assistant.task.testTasks
-import com.gage.core.cap.phone.OperatingPace
 
 /**
  * 真机评测:经 [TaskService] 的真实路径一题一题地跑任务集,打分并写汇总。只在显式传参时运行。

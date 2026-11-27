@@ -1,7 +1,7 @@
 package com.gage.assistant.task
 
 import com.gage.core.agent.TaskState
-import com.gage.core.gate.ConfirmationRequest
+import com.gage.core.safety.gate.ConfirmationRequest
 import com.gage.core.cap.phone.OperatingPace
 
 /**

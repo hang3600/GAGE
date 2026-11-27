@@ -1,12 +1,16 @@
 package com.gage.core.agent
 
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.Place
 import com.gage.core.tool.placeOf
 import com.gage.core.model.Capabilities
 import com.gage.core.model.ChatModel
+import com.gage.core.model.GroupMember
+import com.gage.core.model.MemberKey
 import com.gage.core.model.Message
+import com.gage.core.model.ModelGroup
 import com.gage.core.model.ModelReply
 import com.gage.core.model.ToolSpec
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,6 +30,23 @@ class ModelRouterTest {
 
     @Test fun firstStepUsesMain() {
         assertSame(main, ModelRouter(main, light).pick(clean(1)))
+    }
+
+    @Test fun lightGroupPoolIsRecognizedAndActive() {
+        val tool = NamedModel("tool")
+        val plain = NamedModel("plain", toolCalls = false)
+        val g = ModelGroup("g", "轻量组", members = listOf(GroupMember("a"), GroupMember("b")))
+        val pool = GroupPool(
+            g,
+            listOf(PoolMember(MemberKey("p", "tool"), tool), PoolMember(MemberKey("p", "plain"), plain, priority = 1)),
+            ModelHealthRegistry(), StickyTable(), null,
+        )
+        val r = ModelRouter(main, pool)
+        // 只要有一个成员支持工具就启用 lightSteps;具体到需要工具的步再按成员过滤
+        assertTrue(r.active)
+        assertSame(pool, r.pick(clean(2)))
+        assertTrue(r.isLight(pool))
+        assertEquals("轻量组", r.groupOf(pool))
     }
 
     @Test fun lightAfterCleanStep() {

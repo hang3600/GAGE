@@ -14,9 +14,9 @@ import com.gage.core.cap.web.cdp.CdpSession
 import com.gage.core.cap.web.cdp.CdpStream
 import com.gage.core.cap.web.cdp.CdpTransport
 import com.gage.core.cap.web.cdp.evaluate
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import com.gage.assistant.cap.web.cdp.WebDevtools
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

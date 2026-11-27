@@ -1,10 +1,10 @@
 package com.gage.core.action
 
 import com.gage.core.prompt.Feedback
-import com.gage.core.guard.GuardVerdict
-import com.gage.core.risk.IrrevAction
-import com.gage.core.gate.Irreversible
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.safety.guard.GuardVerdict
+import com.gage.core.safety.gate.IrrevAction
+import com.gage.core.safety.gate.Irreversible
+import com.gage.core.screen.uistate.ScreenSnapshot
 import com.gage.core.tool.ToolExecution
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject

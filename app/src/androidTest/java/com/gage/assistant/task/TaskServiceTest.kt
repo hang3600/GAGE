@@ -28,7 +28,7 @@ import com.gage.core.model.ToolSpec
 import com.gage.core.personal.PersonalTask
 import com.gage.core.trigger.TriggerDefinition
 import com.gage.core.trigger.TriggerWindowState
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.Verifier
 import com.gage.assistant.settings.FeatureFlags
 import com.gage.assistant.shell.IGageShell
 import org.junit.After

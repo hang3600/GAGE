@@ -1,8 +1,8 @@
 package com.gage.assistant.plugin
 
 import com.gage.assistant.BuildConfig
-import com.gage.core.plugin.PluginToolSpec
-import com.gage.core.skills.PluginSkills
+import com.gage.core.tool.PluginToolSpec
+import com.gage.core.learn.skills.PluginSkills
 import com.gage.core.tool.Risk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -6,8 +6,8 @@ import com.gage.core.cap.sandbox.SandboxStatus
 import com.gage.core.model.Part
 import com.gage.core.run.RunId
 import com.gage.core.run.RunSpec
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.vision.JvmTestImageOps
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.vision.JvmTestImageOps
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive

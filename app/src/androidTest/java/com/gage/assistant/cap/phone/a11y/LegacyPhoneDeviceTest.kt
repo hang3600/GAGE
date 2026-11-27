@@ -8,9 +8,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.assistant.cap.phone.PhoneServices
 import com.gage.assistant.cap.phone.display.AgentDisplay
 import com.gage.assistant.cap.phone.shell.ShellService
-import com.gage.core.shell.HelperHandoff
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.Verification
+import com.gage.core.device.shell.HelperHandoff
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.Verification
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

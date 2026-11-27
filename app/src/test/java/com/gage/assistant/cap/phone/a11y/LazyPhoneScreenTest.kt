@@ -1,9 +1,9 @@
 package com.gage.assistant.cap.phone.a11y
 
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.SystemAction
-import com.gage.core.uistate.SystemActionResult
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.SystemAction
+import com.gage.core.screen.uistate.SystemActionResult
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -29,14 +29,14 @@ class LazyPhoneScreenTest {
 
     @Test fun blockedAppDoesNotConnectHelper() = runTest {
         val lazy = LazyPhoneScreen(1080, 2400, listApps = { emptyList() }) { attempts++; real }
-        val guarded = com.gage.core.uistate.AppAccessScreenPort(lazy,
-            com.gage.core.access.AppAccessPolicy {
-                com.gage.core.access.AppAccessState(blocked = setOf("bank"))
+        val guarded = com.gage.core.screen.uistate.AppAccessScreenPort(lazy,
+            com.gage.core.device.access.AppAccessPolicy {
+                com.gage.core.device.access.AppAccessState(blocked = setOf("bank"))
             }, packages = { emptyList() })
         try {
             guarded.openApp("bank")
             org.junit.Assert.fail("blocked app must be refused")
-        } catch (e: com.gage.core.access.AppAccessDenied) {
+        } catch (e: com.gage.core.device.access.AppAccessDenied) {
             assertEquals("app_blocked", e.code)
         }
         assertEquals(0, attempts)

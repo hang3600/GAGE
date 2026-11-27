@@ -1,8 +1,8 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.UiElement
-import com.gage.core.uistate.UiStates
-import com.gage.core.uistate.normalize
+import com.gage.core.screen.uistate.UiElement
+import com.gage.core.screen.uistate.UiStates
+import com.gage.core.screen.uistate.normalize
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt

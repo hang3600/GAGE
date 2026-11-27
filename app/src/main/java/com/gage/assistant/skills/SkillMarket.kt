@@ -1,8 +1,8 @@
 package com.gage.assistant.skills
 
-import com.gage.core.knowledge.FrontMatter
-import com.gage.core.skills.PersonalSkills
-import com.gage.core.skills.SkillDrafter
+import com.gage.core.learn.knowledge.FrontMatter
+import com.gage.core.learn.skills.PersonalSkills
+import com.gage.core.learn.skills.SkillDrafter
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient

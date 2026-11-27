@@ -13,7 +13,7 @@ import android.os.Process
 import android.view.Surface
 import androidx.annotation.Keep
 import com.gage.assistant.BuildConfig
-import com.gage.core.shell.HelperHandoff
+import com.gage.core.device.shell.HelperHandoff
 import com.gage.assistant.shell.IGageShell
 import kotlin.system.exitProcess
 
@@ -206,6 +206,9 @@ class ShizukuShellUserService : IGageShell.Stub {
 
     override fun startShareFile(displayId: Int, packageName: String, uri: String, mime: String, text: String): Int =
         delegate.startShareFile(displayId, packageName, uri, mime, text)
+
+    override fun resizeDisplay(displayId: Int, surface: Surface, width: Int, height: Int, dpi: Int): Boolean =
+        delegate.resizeDisplay(displayId, surface, width, height, dpi)
 
     override fun destroy() {
         runCatching { delegate.releaseAll() }

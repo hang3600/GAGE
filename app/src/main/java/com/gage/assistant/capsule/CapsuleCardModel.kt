@@ -4,12 +4,12 @@ import com.gage.assistant.R
 import com.gage.assistant.cap.web.KeptPage
 import com.gage.assistant.i18n.tr
 import com.gage.assistant.i18n.trPlural
-import com.gage.assistant.confirm.ConfirmationCopy
-import com.gage.assistant.confirm.ConfirmationNotifier
+import com.gage.assistant.task.ConfirmationCopy
+import com.gage.assistant.task.ConfirmationNotifier
 import com.gage.core.agent.TaskState
-import com.gage.assistant.ui.Exchange
-import com.gage.assistant.ui.ExchangeStatus
-import com.gage.assistant.ui.StatusCopy
+import com.gage.assistant.chat.ui.Exchange
+import com.gage.assistant.chat.ui.ExchangeStatus
+import com.gage.assistant.settings.ui.StatusCopy
 
 /**
  * 卡片里的一件事:[kind]/[line] 和胶囊上那件事的说法一致;[startedAt] 在跑、等条件时有(显示用时);

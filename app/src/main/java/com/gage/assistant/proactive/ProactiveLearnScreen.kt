@@ -57,7 +57,7 @@ import com.gage.core.proactive.TopicKind
 import com.gage.core.proactive.TopicPool
 import com.gage.core.proactive.TriageGate
 import com.gage.core.proactive.TriageTarget
-import com.gage.core.usage.ProactiveBudget
+import com.gage.core.model.usage.ProactiveBudget
 import com.gage.assistant.ui.components.EmptyNote
 import com.gage.assistant.ui.components.FooterNote
 import com.gage.assistant.ui.components.GroupCard

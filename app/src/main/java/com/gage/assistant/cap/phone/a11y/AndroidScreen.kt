@@ -22,38 +22,38 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import com.gage.core.cap.phone.GesturePacing
 import com.gage.core.cap.phone.TypingPacing
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.assistant.media.ShareableFile
-import com.gage.core.uistate.APP_IN_USE_BY_OTHER_TASK
-import com.gage.core.uistate.AppWait
-import com.gage.core.uistate.AppCopy
-import com.gage.core.uistate.AppProfiles
-import com.gage.core.uistate.LaunchChoice
-import com.gage.core.uistate.LaunchChooser
-import com.gage.core.uistate.OpenedElsewhere
-import com.gage.core.uistate.UnseenField
-import com.gage.core.uistate.normalize
-import com.gage.core.uistate.Relocation
-import com.gage.core.uistate.ScreenCheck
-import com.gage.core.uistate.ScreenDiagnosis
-import com.gage.core.uistate.ScreenFacts
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenEvent
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.VisibleTextLine
-import com.gage.core.uistate.SystemCommandResult
-import com.gage.core.uistate.SystemAction
-import com.gage.core.uistate.SystemActionResult
-import com.gage.core.uistate.WheelOutcome
+import com.gage.core.screen.uistate.APP_IN_USE_BY_OTHER_TASK
+import com.gage.core.screen.uistate.AppWait
+import com.gage.core.screen.uistate.AppCopy
+import com.gage.core.screen.uistate.AppProfiles
+import com.gage.core.screen.uistate.LaunchChoice
+import com.gage.core.screen.uistate.LaunchChooser
+import com.gage.core.screen.uistate.OpenedElsewhere
+import com.gage.core.screen.uistate.UnseenField
+import com.gage.core.screen.uistate.normalize
+import com.gage.core.screen.uistate.Relocation
+import com.gage.core.screen.uistate.ScreenCheck
+import com.gage.core.screen.uistate.ScreenDiagnosis
+import com.gage.core.screen.uistate.ScreenFacts
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenEvent
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.VisibleTextLine
+import com.gage.core.screen.uistate.SystemCommandResult
+import com.gage.core.screen.uistate.SystemAction
+import com.gage.core.screen.uistate.SystemActionResult
+import com.gage.core.screen.uistate.WheelOutcome
 import com.gage.assistant.cap.phone.shell.AsciiTextKeys
 import com.gage.assistant.cap.phone.shell.SystemIntents
-import com.gage.core.visual.FrameGrid
-import com.gage.core.uistate.Verification
-import com.gage.core.uistate.TextField
-import com.gage.core.uistate.typeAndVerify
-import com.gage.core.uistate.relocate
-import com.gage.core.uistate.RELOCATE_MAX_SHIFT
-import com.gage.core.uistate.BackAffordance
+import com.gage.core.screen.visual.FrameGrid
+import com.gage.core.screen.uistate.Verification
+import com.gage.core.screen.uistate.TextField
+import com.gage.core.screen.uistate.typeAndVerify
+import com.gage.core.screen.uistate.relocate
+import com.gage.core.screen.uistate.RELOCATE_MAX_SHIFT
+import com.gage.core.screen.uistate.BackAffordance
 import com.gage.assistant.cap.phone.display.FrameMath
 import com.gage.assistant.cap.phone.display.LazyAgentDisplay
 import com.gage.assistant.shell.IGageShell
@@ -123,7 +123,7 @@ class AndroidScreen(
     internal val beforeOpen: (packageName: String, user: Int?) -> Unit = { _, _ -> },
     /** 启动被拒、没开出来:撤回 [beforeOpen] 提前做的。 */
     internal val notOpened: (packageName: String, user: Int?) -> Unit = { _, _ -> },
-    override val appAccess: com.gage.core.access.AppAccessPolicy = com.gage.core.access.AppAccessPolicy.ALLOW,
+    override val appAccess: com.gage.core.device.access.AppAccessPolicy = com.gage.core.device.access.AppAccessPolicy.ALLOW,
     /** 把工作区里的音频变成可分享的 content URI;为空时这个屏不支持音频分享。 */
     internal val shareAudioFile: (suspend (path: String) -> ShareableFile?)? = null,
     /** 把工作区里的图片变成可分享的 content URI;为空时这个屏不支持图片分享。 */
@@ -191,7 +191,7 @@ class AndroidScreen(
     override suspend fun waitStable(timeoutMs: Long): Boolean = capture.waitStable(timeoutMs)
     override suspend fun awaitChange(timeoutMs: Long): Boolean = capture.awaitChange(timeoutMs)
     override suspend fun waitFor(condition: String, value: String?, timeoutMs: Long): Boolean = capture.waitFor(condition, value, timeoutMs)
-    internal fun containsText(node: com.gage.core.uistate.UiTreeNode, text: String): Boolean = capture.containsText(node, text)
+    internal fun containsText(node: com.gage.core.screen.uistate.UiTreeNode, text: String): Boolean = capture.containsText(node, text)
     override suspend fun nextEvent(kind: String, packageName: String?, timeoutMs: Long): ScreenEvent? = capture.nextEvent(kind, packageName, timeoutMs)
     override suspend fun watchEvents(kind: String, packageName: String?, durationMs: Long, maxEvents: Int): List<ScreenEvent> = capture.watchEvents(kind, packageName, durationMs, maxEvents)
 
@@ -1113,6 +1113,7 @@ class AndroidScreen(
             "so the text may only be displayed and the app may not have received it. Check that the app reacted (e.g. its save button became enabled) " +
             "before relying on it; if it did not, call hand_to_user so the user can type it."
         const val HINT_TAPPED_TO_FOCUS = "The element you gave is not a text field itself, so it was tapped first and the text went into the field that got focus after the tap (often a separate search page). Check which field holds your text before submitting."
+        const val HINT_FIELD_REPLACED = "Tapping the field opened a new input in its place (often a separate search page), so the text went into the field that holds focus now. Check which field holds your text before submitting."
         const val HINT_FOCUS_UNCONFIRMED = "The field did not confirm input focus after both focus and tap, so the text was written directly. Trust the readback verification, not the focus state."
         const val FOCUS_WAIT_MS = 2_000L
         const val SAME_FIELD_SIZE = 0.03

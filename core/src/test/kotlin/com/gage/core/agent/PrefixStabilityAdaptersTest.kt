@@ -14,7 +14,7 @@ import com.gage.core.model.ResponsesModel
 import com.gage.core.testing.Screen
 import com.gage.core.testing.ScriptedScreen
 import com.gage.core.testing.label
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenPort
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

@@ -6,7 +6,7 @@ import com.gage.core.model.Message
 import com.gage.core.model.ModelError
 import com.gage.core.model.Part
 import com.gage.core.model.Role
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter

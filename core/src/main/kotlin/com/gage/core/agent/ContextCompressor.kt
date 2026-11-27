@@ -1,6 +1,6 @@
 package com.gage.core.agent
 
-import com.gage.core.context.StepSummary
+import com.gage.core.agent.StepSummary
 import com.gage.core.model.Author
 import com.gage.core.model.Message
 import com.gage.core.model.Part

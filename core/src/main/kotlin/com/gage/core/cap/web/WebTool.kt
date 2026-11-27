@@ -1,7 +1,7 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.ScreenFamily
-import com.gage.core.uistate.tools.ScreenTool
+import com.gage.core.screen.uistate.ScreenFamily
+import com.gage.core.screen.uistate.tools.ScreenTool
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ToolContext
 

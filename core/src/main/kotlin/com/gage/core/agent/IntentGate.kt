@@ -6,8 +6,8 @@ import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.prompt.Prompts
-import com.gage.core.decision.DecisionModel
-import com.gage.core.decision.DecisionPolicy
+import com.gage.core.model.decision.DecisionModel
+import com.gage.core.model.decision.DecisionPolicy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.buildJsonObject

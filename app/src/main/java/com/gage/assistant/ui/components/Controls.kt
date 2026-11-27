@@ -72,8 +72,11 @@ fun GageSwitch(
     val c = GageTheme.colors
     val reduce = GageTheme.reduceMotion
     val position by animateFloatAsState(if (checked) 1f else 0f, GageMotion.switch(reduce), label = "switch")
-    val track by animateColorAsState(if (checked) c.accent else c.greySoft, GageMotion.switch(reduce), label = "switch-track")
-    val thumb = c.thumb
+    // 简约列表里打开是黑色(深色下反过来:浅色底、深色圆钮),不用强调色
+    val plain = LocalPlainList.current
+    val on = if (plain) c.ink else c.accent
+    val track by animateColorAsState(if (checked) on else c.greySoft, GageMotion.switch(reduce), label = "switch-track")
+    val thumb = if (plain && c.isDark && checked) c.surface else c.thumb
     val ring = c.floatShadow.copy(alpha = 0.12f)
     Box(
         modifier
@@ -104,6 +107,11 @@ enum class PillTone { Ok, Warn, Neutral, Accent }
 @Composable
 fun StatusPill(text: String, tone: PillTone = PillTone.Neutral, modifier: Modifier = Modifier) {
     val c = GageTheme.colors
+    // 简约列表:状态写成灰字,只有要你处理的用橙色
+    if (LocalPlainList.current) {
+        Text(text, modifier, style = GageType.Value, color = if (tone == PillTone.Warn) c.warn else c.ink3, maxLines = 1)
+        return
+    }
     val (bg, fg) = when (tone) {
         PillTone.Ok -> c.okSoft to c.ok
         PillTone.Warn -> c.warnSoft to c.warn
@@ -256,6 +264,7 @@ fun TopBar(
     subtitle: String? = null,
     subtitleColor: Color = Color.Unspecified,
     background: Color = GageTheme.colors.bg,
+    titleModifier: Modifier = Modifier,
 ) {
     val c = GageTheme.colors
     Box(Modifier.fillMaxWidth().pageBackground(background).windowInsetsPadding(WindowInsets.statusBars)) {
@@ -265,7 +274,8 @@ fun TopBar(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (left != null) BarIconButton(left, leftLabel, onLeft, badge = leftBadge) else Spacer(Modifier.size(GageSize.IconButton))
-            Column(Modifier.weight(1f).padding(horizontal = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.weight(1f).padding(horizontal = 4.dp).then(titleModifier), horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center) {
                 Text(title, style = GageType.Title, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (!subtitle.isNullOrEmpty()) {
                     Text(

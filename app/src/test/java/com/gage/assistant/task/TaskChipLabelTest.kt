@@ -4,8 +4,8 @@ import com.gage.core.agent.GateReason
 import com.gage.core.agent.RunProgress
 import com.gage.core.agent.TaskStage
 import com.gage.core.agent.TaskState
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.core.run.RunOrigin
 import com.gage.assistant.i18n.ChineseTexts
 import org.junit.Assert.*

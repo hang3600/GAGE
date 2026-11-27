@@ -10,7 +10,7 @@ import com.gage.assistant.cap.phone.a11y.DeviceSupport.TEST_PACKAGE
 import com.gage.assistant.cap.phone.a11y.DeviceSupport.pollUntil
 import com.gage.assistant.cap.phone.a11y.DeviceSupport.sh
 import com.gage.assistant.cap.phone.shell.MainScreenWatch
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -61,7 +61,7 @@ class MainScreenSpillDeviceTest {
             sh("dumpsys activity recents").lines().any { val l = it.trim(); l.startsWith("* Recent") && " A=" in l && l.substringAfter(" A=").substringAfter(':').startsWith(target) })
     }
 
-    private suspend fun spillPage(): com.gage.core.uistate.ScreenSnapshot {
+    private suspend fun spillPage(): com.gage.core.screen.uistate.ScreenSnapshot {
         screen.ensureDisplay()
         sh("am start --display ${agent.display.displayId} -n $TEST_PACKAGE/${SpillTestActivity::class.java.name} --es ${SpillTestActivity.EXTRA_TARGET} $target")
         val s = pollUntil(5_000) { runBlocking { screen.snapshot() }.takeIf { it.elements.any { e -> e.name == "open elsewhere" } } }

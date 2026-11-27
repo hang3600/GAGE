@@ -1,6 +1,6 @@
 package com.gage.assistant.cap.phone.a11y
 
-import com.gage.core.uistate.UnseenField
+import com.gage.core.screen.uistate.UnseenField
 
 internal object ContextPastePolicy {
     fun canProbe(enabled: Boolean, password: Boolean, inList: Boolean, role: String): Boolean =

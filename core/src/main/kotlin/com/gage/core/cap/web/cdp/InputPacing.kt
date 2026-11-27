@@ -6,7 +6,7 @@ import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.hypot
 import kotlin.math.sin
-import com.gage.core.uistate.Pace
+import com.gage.core.screen.uistate.Pace
 import kotlin.random.Random
 
 /**

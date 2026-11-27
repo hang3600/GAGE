@@ -1,16 +1,16 @@
 package com.gage.assistant.settings
 
-import com.gage.core.decision.DecisionConfig
-import com.gage.core.decision.DecisionError
-import com.gage.core.decision.DecisionProtocol
-import com.gage.core.decision.GoogleDecisionModel
-import com.gage.core.decision.SystemOneDecisionModel
+import com.gage.core.model.decision.DecisionConfig
+import com.gage.core.model.decision.DecisionError
+import com.gage.core.model.decision.DecisionProtocol
+import com.gage.core.model.decision.GoogleDecisionModel
+import com.gage.core.model.decision.SystemOneDecisionModel
 import com.gage.core.model.ModelError
 import com.gage.core.model.Usage
-import com.gage.core.usage.UsagePurpose
-import com.gage.core.usage.UsageSink
-import com.gage.core.usage.UsageSource
-import com.gage.assistant.ui.testDecisionConnection
+import com.gage.core.model.usage.UsagePurpose
+import com.gage.core.model.usage.UsageSink
+import com.gage.core.model.usage.UsageSource
+import com.gage.assistant.settings.ui.testDecisionConnection
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonPrimitive

@@ -2,12 +2,12 @@ package com.gage.assistant.memory
 
 import android.content.Context
 import com.gage.assistant.chat.ConversationStore
-import com.gage.core.memory.MemoryItem
-import com.gage.core.memory.MemoryNote
-import com.gage.core.memory.MemoryStore
-import com.gage.core.memory.ProfileStore
-import com.gage.core.memory.TaskMemoryStore
-import com.gage.core.skills.SkillNote
+import com.gage.core.learn.memory.MemoryItem
+import com.gage.core.learn.memory.MemoryNote
+import com.gage.core.learn.memory.MemoryStore
+import com.gage.core.learn.memory.ProfileStore
+import com.gage.core.learn.memory.TaskMemoryStore
+import com.gage.core.learn.skills.SkillNote
 import com.gage.assistant.settings.KeystoreKeyCipher
 import com.gage.assistant.settings.MemorySettings
 import com.gage.assistant.skills.PersonalSkillFiles

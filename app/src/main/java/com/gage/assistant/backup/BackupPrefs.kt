@@ -52,6 +52,9 @@ object BackupPrefs {
         "gage_call_settings.xml" to listOf(
             EncryptedPrefKey.Exact("volc_credentials_v1", "gage-volc-realtime-calls"),
         ),
+        "gage_voice_model_accounts.xml" to listOf(
+            EncryptedPrefKey.Prefix("voice_owned_", "gage-voice-model-accounts"),
+        ),
         "gage_call_voice_profiles.xml" to listOf(
             EncryptedPrefKey.Exact("encrypted_profiles_v1", "gage-call-voice-profiles"),
         ),

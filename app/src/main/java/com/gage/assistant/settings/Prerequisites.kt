@@ -1,10 +1,10 @@
 package com.gage.assistant.settings
 
-import com.gage.core.shell.BuiltinShellStatus
-import com.gage.core.shell.HelperRestart
-import com.gage.core.shell.PairingChannelHealth
-import com.gage.core.shell.ShellTransport
-import com.gage.core.shell.ShizukuPlatformState
+import com.gage.core.device.shell.BuiltinShellStatus
+import com.gage.core.device.shell.HelperRestart
+import com.gage.core.device.shell.PairingChannelHealth
+import com.gage.core.device.shell.ShellTransport
+import com.gage.core.device.shell.ShizukuPlatformState
 
 enum class AccessibilityState {
     Off,

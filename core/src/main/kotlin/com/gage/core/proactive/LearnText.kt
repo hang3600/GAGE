@@ -1,6 +1,6 @@
 package com.gage.core.proactive
 
-import com.gage.core.memory.SensitiveFilter
+import com.gage.core.learn.memory.SensitiveFilter
 import java.text.Normalizer
 
 /**

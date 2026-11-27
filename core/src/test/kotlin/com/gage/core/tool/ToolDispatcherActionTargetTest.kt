@@ -1,17 +1,17 @@
 package com.gage.core.tool
 
 import com.gage.core.model.Part
-import com.gage.core.replay.Anchors
-import com.gage.core.replay.Selector
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.learn.replay.Anchors
+import com.gage.core.learn.replay.Selector
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.uistate.interfaces
+import com.gage.core.screen.uistate.interfaces
 
 private fun el(ref: String, role: String, name: String, b: List<Int>, clickable: Boolean = false, rid: String? = null, editable: Boolean = false) =
     UiElement(ref, role, name, 0, 0, b, rid, clickable, editable, false)

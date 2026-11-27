@@ -1,9 +1,9 @@
 package com.gage.assistant.skills
 
-import com.gage.core.skills.PersonalSkill
-import com.gage.core.skills.PersonalSkills
-import com.gage.core.skills.SkillStatus
-import com.gage.core.skills.SkillRevision
+import com.gage.core.learn.skills.PersonalSkill
+import com.gage.core.learn.skills.PersonalSkills
+import com.gage.core.learn.skills.SkillStatus
+import com.gage.core.learn.skills.SkillRevision
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray

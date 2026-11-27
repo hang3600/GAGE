@@ -17,7 +17,7 @@ api() {
 }
 
 echo "=== 建 Release v0.1.47（耐心重试 ×15）===" > $LOG
-BODY=$(api https://api.github.com/repos/hang3600/GAGE/releases/latest | python3 -c "
+BODY=$(api https://api.github.com/repos/wangzan101/Mika/releases/latest | python3 -c "
 import sys, json
 try:
     d = json.load(sys.stdin)

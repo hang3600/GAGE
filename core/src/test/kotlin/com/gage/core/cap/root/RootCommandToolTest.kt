@@ -5,13 +5,13 @@ import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.FakeModel
 import com.gage.core.assembly.knownToolNames
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.gate.ConfirmationGate
+import com.gage.core.safety.gate.ConfirmationGate
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.model.StopReason
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.run.Attendance
 import com.gage.core.run.RunId
 import com.gage.core.run.RunInbox

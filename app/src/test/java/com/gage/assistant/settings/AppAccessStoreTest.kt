@@ -1,6 +1,6 @@
 package com.gage.assistant.settings
 
-import com.gage.core.access.*
+import com.gage.core.device.access.*
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test

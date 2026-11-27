@@ -1,8 +1,8 @@
 package com.gage.core.cap.phone
 
 import com.gage.core.tool.Entry
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
@@ -26,11 +26,11 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import com.gage.core.tool.LinkPolicy
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.APP_IN_USE_BY_OTHER_TASK
-import com.gage.core.uistate.AppWait
-import com.gage.core.uistate.action
-import com.gage.core.uistate.session
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.APP_IN_USE_BY_OTHER_TASK
+import com.gage.core.screen.uistate.AppWait
+import com.gage.core.screen.uistate.action
+import com.gage.core.screen.uistate.session
 
 /** 列出、打开手机上的 App:永远作用于手机。 */
 internal object ListApps : PhoneTool {

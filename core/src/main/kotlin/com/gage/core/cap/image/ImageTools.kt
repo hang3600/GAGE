@@ -2,13 +2,13 @@ package com.gage.core.cap.image
 
 import com.gage.core.action.ActionRisk
 import com.gage.core.action.Risk as ApprovalRisk
-import com.gage.core.gate.ConfirmationRequest
+import com.gage.core.safety.gate.ConfirmationRequest
 import com.gage.core.model.ImageAspect
 import com.gage.core.model.ImageError
 import com.gage.core.model.ImageRequest
 import com.gage.core.model.ModelError
 import com.gage.core.prompt.Prompts
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args

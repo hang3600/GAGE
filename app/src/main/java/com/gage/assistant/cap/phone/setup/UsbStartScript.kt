@@ -5,7 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Process
 import android.util.Log
 import com.gage.assistant.cap.phone.shell.HelperHub
-import com.gage.core.shell.HelperHandoff
+import com.gage.core.device.shell.HelperHandoff
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

@@ -1,14 +1,14 @@
 package com.gage.assistant.about
 
-import com.gage.core.adb.ConnectCandidates
-import com.gage.core.shell.BuiltinShellFailure
-import com.gage.core.shell.BuiltinShellStatus
-import com.gage.core.shell.HelperRestart
-import com.gage.core.shell.PairingChannelHealth
-import com.gage.core.shell.PairingDiscovery
-import com.gage.core.shell.RecoveryCapability
-import com.gage.core.shell.RecoveryConsent
-import com.gage.core.shell.SetupStep
+import com.gage.core.device.adb.ConnectCandidates
+import com.gage.core.device.shell.BuiltinShellFailure
+import com.gage.core.device.shell.BuiltinShellStatus
+import com.gage.core.device.shell.HelperRestart
+import com.gage.core.device.shell.PairingChannelHealth
+import com.gage.core.device.shell.PairingDiscovery
+import com.gage.core.device.shell.RecoveryCapability
+import com.gage.core.device.shell.RecoveryConsent
+import com.gage.core.device.shell.SetupStep
 import com.gage.assistant.settings.AccessibilityState
 import com.gage.assistant.settings.ChatGptSignInFailureRecord
 import com.gage.assistant.settings.SystemStatus
@@ -240,8 +240,8 @@ class DiagnosticsTest {
         assertTrue(none, none.contains("restored by helper: never"))
         assertTrue(none, none.contains("accessibility on start: ok"))
         val t = Diagnostics.render(base.copy(recovery = base.recovery.copy(
-            helperRestores = com.gage.core.shell.HelperRestoreReport(now - 3 * 60_000, 2, now - 60_000),
-            lastA11yLoss = com.gage.core.shell.A11yLossRecord(com.gage.core.shell.A11yLoss.Removed, now - 2 * 3_600_000),
+            helperRestores = com.gage.core.device.shell.HelperRestoreReport(now - 3 * 60_000, 2, now - 60_000),
+            lastA11yLoss = com.gage.core.device.shell.A11yLossRecord(com.gage.core.device.shell.A11yLoss.Removed, now - 2 * 3_600_000),
         )))
         assertTrue(t, t.contains("restored by helper: 3m ago, 2 recently, backed off 1m ago"))
         assertTrue(t, t.contains("accessibility on start: removed 2h ago"))

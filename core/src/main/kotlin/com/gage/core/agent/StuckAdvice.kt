@@ -1,7 +1,7 @@
 package com.gage.core.agent
 
-import com.gage.core.guard.GuardVerdict
-import com.gage.core.guard.Severity
+import com.gage.core.safety.guard.GuardVerdict
+import com.gage.core.safety.guard.Severity
 import com.gage.core.prompt.Feedback
 import com.gage.core.tool.Verb
 import kotlinx.serialization.json.JsonObject

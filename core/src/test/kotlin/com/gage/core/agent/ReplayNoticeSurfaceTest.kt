@@ -3,15 +3,15 @@ package com.gage.core.agent
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
-import com.gage.core.replay.MemRoutes
-import com.gage.core.replay.Notes
-import com.gage.core.replay.PagedScreen
-import com.gage.core.replay.RouteMatcher
-import com.gage.core.replay.RouteStep
-import com.gage.core.replay.Selector
-import com.gage.core.replay.ui
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.learn.replay.MemRoutes
+import com.gage.core.learn.replay.Notes
+import com.gage.core.learn.replay.PagedScreen
+import com.gage.core.learn.replay.RouteMatcher
+import com.gage.core.learn.replay.RouteStep
+import com.gage.core.learn.replay.Selector
+import com.gage.core.learn.replay.ui
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
 import com.gage.core.testing.PromptSurface
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
@@ -31,7 +31,7 @@ class ReplayNoticeSurfaceTest {
     }
 
     /** 交还时补进对话的说明(带「按以往」的那段文字)。 */
-    private fun notice(screen: ScreenPort, route: com.gage.core.replay.Route = Notes.route()): String {
+    private fun notice(screen: ScreenPort, route: com.gage.core.learn.replay.Route = Notes.route()): String {
         val main = FakeModel(text("写好了"))
         runBlocking {
             AgentLoop(main, toolDispatcher(screen), "BASE", flags = SpeedFlags(replay = true),

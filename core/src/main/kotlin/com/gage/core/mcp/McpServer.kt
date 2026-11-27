@@ -5,9 +5,9 @@ import com.gage.core.action.ActionRecorder
 import com.gage.core.action.ApprovalSettings
 import com.gage.core.action.Origin
 import com.gage.core.action.execution
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.guard.OperationGuards
 import com.gage.core.model.Part
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.run.Attendance
 import com.gage.core.run.MemoryRunStore
 import com.gage.core.run.RunEventBus

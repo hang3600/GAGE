@@ -48,9 +48,9 @@ import com.gage.core.export.ExportProgress
 import com.gage.core.export.ExportRedactor
 import com.gage.core.export.ExportSelection
 import com.gage.core.export.RedactionLevel
-import com.gage.core.userscreen.UserScreenMessage
-import com.gage.assistant.ui.AttachmentMessage
-import com.gage.assistant.ui.ScreenCopy
+import com.gage.core.screen.user.UserScreenMessage
+import com.gage.assistant.chat.ui.AttachmentMessage
+import com.gage.assistant.chat.ui.ScreenCopy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job

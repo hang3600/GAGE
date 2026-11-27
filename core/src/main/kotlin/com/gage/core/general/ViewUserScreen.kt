@@ -1,10 +1,10 @@
 package com.gage.core.general
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Place
-import com.gage.core.observation.Trust
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Place
+import com.gage.core.screen.observation.Trust
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool
@@ -18,9 +18,9 @@ import com.gage.core.tool.Verb
 import com.gage.core.tool.fail
 import com.gage.core.tool.okObj
 import com.gage.core.tool.str
-import com.gage.core.userscreen.UserScreen
-import com.gage.core.userscreen.UserScreenMessage
-import com.gage.core.userscreen.UserScreenPrompt
+import com.gage.core.screen.user.UserScreen
+import com.gage.core.screen.user.UserScreenMessage
+import com.gage.core.screen.user.UserScreenPrompt
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.put
 import java.time.ZoneId

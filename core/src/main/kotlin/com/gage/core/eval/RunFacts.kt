@@ -1,9 +1,9 @@
 package com.gage.core.eval
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.PlaceKind
-import com.gage.core.record.RunEvent
-import com.gage.core.verify.EvidenceLedger
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.PlaceKind
+import com.gage.core.run.record.RunEvent
+import com.gage.core.safety.verify.EvidenceLedger
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement

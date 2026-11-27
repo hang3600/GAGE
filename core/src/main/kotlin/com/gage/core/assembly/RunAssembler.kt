@@ -10,7 +10,7 @@ import com.gage.core.tool.Verb
 import com.gage.core.tool.Risk
 import com.gage.core.tool.ToolConfig
 import com.gage.core.tool.ToolDispatcher
-import com.gage.core.uistate.Interfaces
+import com.gage.core.screen.uistate.Interfaces
 
 /** 每个 Run 在开局由 Provider 打开能力；Provider 捕获自己的端口与资源，不进入核心循环。 */
 internal interface CapabilityProvider {
@@ -38,6 +38,7 @@ internal class RunAssembler(private val providers: List<CapabilityProvider>) {
             it.capability == "web" && it.verb == Verb.Navigate }
         return ToolDispatcher(capabilities, general + capabilityTools,
             listOf(CoreSections) + capabilities, config, { ctx -> Interfaces.attach(ctx, capabilities.mapNotNull { it.surface }, stableRefs) },
-            formerPrefix, renamed, retired, moved)
+            formerPrefix, renamed, retired, moved,
+            dynamicCapabilities = capabilities.filter { it.dynamicAvailability }.map { it.id }.toSet())
     }
 }

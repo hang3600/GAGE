@@ -1,7 +1,7 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.KnowledgeStore
-import com.gage.core.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.KnowledgeStore
+import com.gage.core.learn.knowledge.GuideCatalog
 import com.gage.core.model.Part
 import com.gage.core.model.ToolSpec
 import com.gage.core.tool.FakeScreen

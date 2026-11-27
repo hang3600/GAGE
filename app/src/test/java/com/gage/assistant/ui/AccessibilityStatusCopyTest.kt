@@ -9,6 +9,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import com.gage.assistant.settings.ui.Fix
+import com.gage.assistant.settings.ui.StatusCopy
 
 class AccessibilityStatusCopyTest {
     @get:Rule val texts = ChineseTexts()

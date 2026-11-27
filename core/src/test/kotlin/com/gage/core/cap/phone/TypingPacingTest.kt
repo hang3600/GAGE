@@ -1,6 +1,6 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.uistate.TextField
+import com.gage.core.screen.uistate.TextField
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

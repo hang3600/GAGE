@@ -2,13 +2,13 @@ package com.gage.core.tool
 
 import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.FakeModel
-import com.gage.core.gate.ConfirmationGate
+import com.gage.core.safety.gate.ConfirmationGate
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.model.StopReason
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.UiElement
 import com.gage.core.cap.web.DEVTOOLS_UNAVAILABLE
 import com.gage.core.cap.web.FakeWebPort
 import kotlinx.coroutines.test.runTest

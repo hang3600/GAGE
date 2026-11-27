@@ -4,9 +4,9 @@ import com.gage.core.action.ActionExecutor
 import com.gage.core.action.ActionRecorder
 import com.gage.core.action.Origin
 import com.gage.core.action.execution
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.guard.OperationGuards
 import com.gage.core.model.Part
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunSink
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.ToolExecution
 

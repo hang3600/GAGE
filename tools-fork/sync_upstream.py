@@ -5,13 +5,35 @@ Incorporates every corrective pass learned from the v0.1.38 sync:
 compound rename, gage/gage dir fix, slash paths, README re-copy,
 author rebrand, real-repo URLs, version sync, local.properties guard.
 """
+import hashlib
 import os
 import re
 import shutil
 import sys
 
-SRC = "/tmp/mika-upstream"   # upstream clone (checked out at v0.1.40)
-GAGE = "/Users/Titansong/Documents/Trae-CN/GAGE"
+SRC = os.environ.get("MIKA_SRC", "/tmp/mika-upstream")   # 上游树的检出目录（目标 tag）
+GAGE = os.environ.get("GAGE_DIR", "/Users/Titansong/Documents/Trae-CN/GAGE")
+
+# GAGE 自己的文件：上游树里同一路径放的是别人的东西，同步后必须原样放回。
+# 值是维护者本人那张图的 sha256；对不上就停——宁可不同步，也不能把别人的码带出去。
+OVERRIDES = {
+    "app/src/main/res/drawable-nodpi/wechat_qr.jpg":
+        "ce6e1035a5af738eb81da16b85b7eb8159592b43a317666389094afe58d00058",
+}
+
+# 流水线自己住的目录和构建产物目录：不换牌、不扫残留。
+# 换牌会把脚本里的上游地址改坏（wangzan101/Mika → hang3600/GAGE）。
+SKIP_TOP = {".git", ".gradle", ".kotlin", ".mimosa", "tools-fork"}
+
+def skip_dir(dirpath):
+    rel = os.path.relpath(dirpath, GAGE).replace("\\", "/")
+    return rel.split("/")[0] in SKIP_TOP or rel in {"app/build", "core/build", "build"}
+
+# 作者名只在中文里写「郭哥」，其他语言用拉丁拼写（资源规范测试：非中文 locale 不许有中文）
+AUTHOR_STRINGS = {"strings_about.xml", "strings_chat.xml"}
+
+def is_zh_locale(path):
+    return "/values-zh/" in path or "zh+Hant" in path
 
 TEXT_EXT = {
     ".kt", ".java", ".aidl", ".xml", ".kts", ".gradle", ".toml",
@@ -48,12 +70,32 @@ RULES = [
     ("Wang Zan", "郭哥"),
     ("王贊", "郭哥"),
     ("王赞", "郭哥"),
+    # 架构自检测试里转义写法的包名正则（上面的规则把 mika 换成 gage 后是第二种形态）
+    ("com\\.wangzan101\\.mika\\.", "com\\.gage\\.(?:core|assistant)\\."),
+    ("com\\.wangzan101\\.gage\\.", "com\\.gage\\.(?:core|assistant)\\."),
 ]
 
 def transform(content):
     for r in RULES:
         content = content.replace(r[0], r[1]) if isinstance(r[0], str) else r[0].sub(r[1], content)
     return content
+
+# ---------- 0) GAGE 自有文件：清树前先记下（放在清树之前，停下时树还是完整的） ----------
+saved = {}
+for rel, want in OVERRIDES.items():
+    p = os.path.join(GAGE, rel)
+    if not os.path.isfile(p):
+        raise SystemExit(f"停：GAGE 自有文件不见了：{rel}。先恢复它再同步，否则会把上游那张带出去。")
+    with open(p, "rb") as f:
+        data = f.read()
+    got = hashlib.sha256(data).hexdigest()
+    if got != want:
+        raise SystemExit(
+            f"停：{rel} 不是登记的那一份（sha256 {got[:12]}…，应为 {want[:12]}…）。"
+            f"多半是被上一次同步冲回了上游那张，先恢复再同步。"
+        )
+    saved[rel] = data
+print(f"[0] 记下 GAGE 自有文件 {len(saved)} 个")
 
 # ---------- 1) 清空现有源码树 ----------
 for rel in ["app/src", "core/src", "docs", "tools", "eval", "licenses", ".github",
@@ -84,7 +126,8 @@ print(f"[1] 拷贝 {n} 个文件")
 # ---------- 3) 文本换牌（排除 local.properties 防止 sdk.dir 误伤） ----------
 touched = 0
 for dirpath, dirnames, filenames in os.walk(GAGE):
-    if "/.git/" in dirpath.replace("\\", "/"):
+    dirnames[:] = [d for d in dirnames if not skip_dir(os.path.join(dirpath, d))]
+    if skip_dir(dirpath):
         continue
     for fn in filenames:
         if os.path.splitext(fn)[1].lower() not in TEXT_EXT:
@@ -97,6 +140,8 @@ for dirpath, dirnames, filenames in os.walk(GAGE):
         except (UnicodeDecodeError, OSError):
             continue
         new = transform(content)
+        if fn in AUTHOR_STRINGS and not is_zh_locale(p):
+            new = new.replace("郭哥", "Guo Ge")
         if new != content:
             open(p, "w", encoding="utf-8").write(new)
             touched += 1
@@ -166,6 +211,18 @@ for base in ["main/java", "main/aidl", "test/java", "androidTest/java"]:
             os.rmdir(dd)
 print(f"[4] gage/gage 归位 {moves} 处")
 
+# ---------- 4b) 放回 GAGE 自有文件（覆盖上游树里同路径的那张） ----------
+for rel, data in saved.items():
+    p = os.path.join(GAGE, rel)
+    if not os.path.isfile(p):
+        raise SystemExit(
+            f"停：上游树里已经没有 {rel}（改名或挪走了），放回会落到一个没人用的路径上。"
+            f"先确认它现在在哪，再更新本文件的 OVERRIDES。"
+        )
+    with open(p, "wb") as f:
+        f.write(data)
+print(f"[4b] 放回 GAGE 自有文件 {len(saved)} 个")
+
 # ---------- 5) 补拷树内 README.md（prompts/tools 等）+ 根 README ----------
 def xf(c):
     for a, b in [("com.wangzan101.mika.core", "com.gage.core"),
@@ -220,7 +277,8 @@ if "mika-tooling" not in content:
 # ---------- 8) 残留终检 ----------
 bad = 0
 for dirpath, dirnames, filenames in os.walk(GAGE):
-    if "/.git/" in dirpath.replace("\\", "/") or "/build/" in dirpath.replace("\\", "/"):
+    dirnames[:] = [d for d in dirnames if not skip_dir(os.path.join(dirpath, d))]
+    if skip_dir(dirpath):
         continue
     for fn in filenames:
         if os.path.splitext(fn)[1].lower() not in TEXT_EXT:

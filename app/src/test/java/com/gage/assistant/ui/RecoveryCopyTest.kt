@@ -2,14 +2,15 @@ package com.gage.assistant.ui
 
 import org.junit.Rule
 import com.gage.assistant.i18n.ChineseTexts
-import com.gage.core.shell.AutoOnBlock
-import com.gage.core.shell.HelperRestart
-import com.gage.core.shell.RecoveryCapability
-import com.gage.core.shell.RecoveryConsent
+import com.gage.core.device.shell.AutoOnBlock
+import com.gage.core.device.shell.HelperRestart
+import com.gage.core.device.shell.RecoveryCapability
+import com.gage.core.device.shell.RecoveryConsent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
+import com.gage.assistant.settings.ui.RecoveryCopy
 
 class RecoveryCopyTest {
     @get:Rule val texts = ChineseTexts()

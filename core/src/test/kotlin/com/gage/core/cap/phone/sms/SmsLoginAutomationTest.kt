@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone.sms
 
 import com.gage.core.tool.FakeScreen
-import com.gage.core.uistate.*
+import com.gage.core.screen.uistate.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*

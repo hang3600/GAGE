@@ -12,7 +12,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.webkit.WebViewAssetLoader
 import com.gage.assistant.cap.phone.a11y.DeviceSupport
 import com.gage.core.agent.TaskState
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.core.tool.HandBack
 import com.gage.core.tool.HandBackOutcome
 import com.gage.assistant.takeover.HandoverActivity

@@ -1,7 +1,7 @@
 package com.gage.assistant.memory
 
-import com.gage.core.memory.TaskMemory
-import com.gage.core.memory.TaskMemoryStep
+import com.gage.core.learn.memory.TaskMemory
+import com.gage.core.learn.memory.TaskMemoryStep
 import com.gage.assistant.settings.AesGcmKeyCipher
 import com.gage.assistant.settings.KeyCipher
 import org.junit.Assert.assertArrayEquals

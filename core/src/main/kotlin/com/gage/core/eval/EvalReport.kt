@@ -1,7 +1,7 @@
 package com.gage.core.eval
 
-import com.gage.core.record.RunMetrics
-import com.gage.core.record.RunStats
+import com.gage.core.run.record.RunMetrics
+import com.gage.core.run.record.RunStats
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject

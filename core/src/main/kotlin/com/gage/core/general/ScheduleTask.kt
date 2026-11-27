@@ -2,7 +2,7 @@ package com.gage.core.general
 
 import com.gage.core.action.ActionRisk
 import com.gage.core.action.Risk as ApprovalRisk
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ArgError

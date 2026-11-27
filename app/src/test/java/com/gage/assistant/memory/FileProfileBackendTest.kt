@@ -1,7 +1,7 @@
 package com.gage.assistant.memory
 
-import com.gage.core.memory.ProfileEntry
-import com.gage.core.memory.ProfileStatus
+import com.gage.core.learn.memory.ProfileEntry
+import com.gage.core.learn.memory.ProfileStatus
 import com.gage.assistant.settings.KeyCipher
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse

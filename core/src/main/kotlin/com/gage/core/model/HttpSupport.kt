@@ -2,8 +2,8 @@ package com.gage.core.model
 
 import com.gage.core.net.NetProxy
 import com.gage.core.net.ProxyFailure
-import com.gage.core.trace.TraceCall
-import com.gage.core.usage.ModelHttpAttempts
+import com.gage.core.run.trace.TraceCall
+import com.gage.core.model.usage.ModelHttpAttempts
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.suspendCancellableCoroutine
 import okhttp3.Call

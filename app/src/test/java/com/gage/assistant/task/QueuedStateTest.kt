@@ -8,10 +8,10 @@ import com.gage.assistant.capsule.CardRun
 import com.gage.core.agent.GateReason
 import com.gage.core.agent.TaskState
 import com.gage.assistant.i18n.ChineseTexts
-import com.gage.assistant.ui.ChatCopy
-import com.gage.assistant.ui.ChatViewModel
-import com.gage.assistant.ui.Exchange
-import com.gage.assistant.ui.ExchangeStatus
+import com.gage.assistant.chat.ui.ChatCopy
+import com.gage.assistant.chat.ui.ChatViewModel
+import com.gage.assistant.chat.ui.Exchange
+import com.gage.assistant.chat.ui.ExchangeStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Rule

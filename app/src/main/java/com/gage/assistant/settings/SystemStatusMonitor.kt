@@ -14,8 +14,8 @@ import android.os.UserManager
 import android.provider.Settings
 import com.gage.assistant.cap.phone.PhoneServices
 import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
-import com.gage.core.shell.BuiltinShellControl
-import com.gage.core.shell.ShizukuPlatformState
+import com.gage.core.device.shell.BuiltinShellControl
+import com.gage.core.device.shell.ShizukuPlatformState
 import com.gage.assistant.cap.phone.setup.DeveloperSettings
 import com.gage.assistant.cap.phone.setup.PairingNotifier
 import kotlinx.coroutines.CoroutineScope

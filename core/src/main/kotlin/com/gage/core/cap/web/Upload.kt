@@ -1,6 +1,6 @@
 package com.gage.core.cap.web
 
-import com.gage.core.risk.GateTarget
+import com.gage.core.safety.gate.GateTarget
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
@@ -19,8 +19,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
 import com.gage.core.workspace.WorkspacePathCheck
-import com.gage.core.uistate.action
-import com.gage.core.uistate.session
+import com.gage.core.screen.uistate.action
+import com.gage.core.screen.uistate.session
 
 /** 页面脚本给文件选择控件(input type=file)的角色。 */
 private const val FILE_ROLE = "file"

@@ -1,12 +1,12 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.KNOWLEDGE_KINDS
-import com.gage.core.knowledge.KnowledgeIndex
-import com.gage.core.knowledge.PERSONAL_KIND
-import com.gage.core.knowledge.RECOMMEND_MIN_SCORE
-import com.gage.core.knowledge.SKILL_KINDS
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.knowledge.GuideInfo
+import com.gage.core.learn.knowledge.KNOWLEDGE_KINDS
+import com.gage.core.learn.knowledge.KnowledgeIndex
+import com.gage.core.learn.knowledge.PERSONAL_KIND
+import com.gage.core.learn.knowledge.RECOMMEND_MIN_SCORE
+import com.gage.core.learn.knowledge.SKILL_KINDS
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.GuideInfo
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull

@@ -1,12 +1,15 @@
 package com.gage.assistant.task
 
 import android.content.Context
+import com.gage.core.model.decision.DecisionModel
 import com.gage.core.model.ChatModel
 import com.gage.core.model.ModelRole
 import com.gage.core.model.ModelSession
-import com.gage.assistant.settings.ProviderStore
 import com.gage.assistant.settings.DecisionSettings
-import com.gage.core.decision.DecisionModel
+import com.gage.assistant.settings.ProviderStore
+import com.gage.assistant.settings.lightFallbackChain
+import com.gage.assistant.settings.modelFor
+import com.gage.assistant.settings.visionFallbackChain
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine

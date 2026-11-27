@@ -2,9 +2,9 @@ package com.gage.core.agent
 
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.prompt.Feedback
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunRecords
-import com.gage.core.record.RunSummary
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunRecords
+import com.gage.core.run.record.RunSummary
 import com.gage.core.run.RunId
 import com.gage.core.run.RunSpec
 import com.gage.core.testing.answerReply

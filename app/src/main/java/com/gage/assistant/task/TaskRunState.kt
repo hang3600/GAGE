@@ -8,7 +8,7 @@ import com.gage.core.chat.GeneratedAudio
 import com.gage.core.chat.GeneratedPhoto
 import com.gage.core.cap.image.SavedImage
 import com.gage.core.model.SavedAudio
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.assistant.takeover.Takeover
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

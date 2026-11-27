@@ -1,6 +1,6 @@
 package com.gage.assistant.plugin
 
-import com.gage.core.plugin.ScriptResult
+import com.gage.core.tool.ScriptResult
 import com.gage.core.tool.Risk
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

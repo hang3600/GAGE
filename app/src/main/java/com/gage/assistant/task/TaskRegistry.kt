@@ -6,7 +6,7 @@ import com.gage.core.run.RunId
 import com.gage.core.run.RunPhase
 import com.gage.core.run.RunStore
 import com.gage.core.run.StoredRun
-import com.gage.core.uistate.AppWait
+import com.gage.core.screen.uistate.AppWait
 
 sealed interface StartResult<out R> {
     data class Started<R>(val run: R) : StartResult<R>

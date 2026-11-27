@@ -80,4 +80,5 @@
     <string name="tool_gage_login_site">Masuk ke situs</string>
     <string name="tool_gage_confirm_login">Konfirmasi login</string>
     <string name="tool_gage_favorites">Situs sering dipakai</string>
+    <string name="tool_wechat_owner">Kirim ke WeChat saya</string>
 </resources>

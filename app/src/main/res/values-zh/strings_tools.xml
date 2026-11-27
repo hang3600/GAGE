@@ -80,4 +80,5 @@
     <string name="tool_gage_login_site">请你登录网站</string>
     <string name="tool_gage_confirm_login">核对登录</string>
     <string name="tool_gage_favorites">常用网站</string>
+    <string name="tool_wechat_owner">发送到我的微信</string>
 </resources>

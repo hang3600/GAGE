@@ -10,6 +10,7 @@ import com.gage.assistant.ChineseUi
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.gage.assistant.settings.ui.AppAccessScreen
 
 @RunWith(AndroidJUnit4::class)
 class AppAccessScreenTest {

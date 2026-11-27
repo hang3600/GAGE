@@ -3,14 +3,14 @@ package com.gage.assistant.cap.phone.a11y
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityWindowInfo
-import com.gage.core.uistate.OpenedElsewhere
-import com.gage.core.uistate.ScreenCheck
-import com.gage.core.uistate.ScreenDiagnosis
-import com.gage.core.uistate.ScreenEvent
-import com.gage.core.uistate.ScreenFacts
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.VisibleTextLine
-import com.gage.core.visual.FrameGrid
+import com.gage.core.screen.uistate.OpenedElsewhere
+import com.gage.core.screen.uistate.ScreenCheck
+import com.gage.core.screen.uistate.ScreenDiagnosis
+import com.gage.core.screen.uistate.ScreenEvent
+import com.gage.core.screen.uistate.ScreenFacts
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.VisibleTextLine
+import com.gage.core.screen.visual.FrameGrid
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -241,7 +241,7 @@ internal class ScreenCapture(private val screen: AndroidScreen) {
         }
     }
 
-    internal fun containsText(node: com.gage.core.uistate.UiTreeNode, text: String): Boolean =
+    internal fun containsText(node: com.gage.core.screen.uistate.UiTreeNode, text: String): Boolean =
         (!node.secret && (node.text?.contains(text, true) == true || node.description?.contains(text, true) == true)) ||
             node.children.any { containsText(it, text) }
 

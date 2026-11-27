@@ -8,11 +8,11 @@ import com.gage.core.run.ChannelInputSink
 import com.gage.core.run.ChannelPeer
 import com.gage.core.run.Delivery
 import com.gage.core.run.SendOutcome
-import com.gage.core.wechat.WechatApi
-import com.gage.core.wechat.WechatApiException
-import com.gage.core.wechat.WechatAccount
-import com.gage.core.wechat.WechatUserContent
-import com.gage.core.wechat.WechatUpdates
+import com.gage.core.cap.wechat.WechatApi
+import com.gage.core.cap.wechat.WechatApiException
+import com.gage.core.cap.wechat.WechatAccount
+import com.gage.core.cap.wechat.WechatUserContent
+import com.gage.core.cap.wechat.WechatUpdates
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -61,6 +61,8 @@ class WechatChannel(
         return withContext(Dispatchers.IO) {
             val started = System.nanoTime()
             val outcome = try {
+                // 与图片路径同款复查:排队到真正调 API 之间暂停或换绑,旧投递不能发出。
+                if (!store.accepts(peer, account)) return@withContext SendOutcome.Failed
                 api.sendText(account, peer.peerId, delivery.id, text, store.contextToken(peer.peerId))
                 SendOutcome.Delivered
             } catch (e: CancellationException) {

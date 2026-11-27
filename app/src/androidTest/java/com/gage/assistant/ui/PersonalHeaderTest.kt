@@ -26,6 +26,9 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import com.gage.assistant.personal.ui.PersonalHeader
+import com.gage.assistant.personal.ui.PersonalPreviewPlayer
+import com.gage.assistant.settings.ui.models.use
 
 @RunWith(AndroidJUnit4::class)
 class PersonalHeaderTest {

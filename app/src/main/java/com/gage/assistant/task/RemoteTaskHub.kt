@@ -17,7 +17,7 @@ import com.gage.core.remote.RemoteTaskService
 import com.gage.core.remote.RemoteTasks
 import com.gage.core.remote.RunRecordExport
 import com.gage.core.remote.StartOutcome
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.run.Attendance
 import com.gage.core.run.RunEventBus
 import com.gage.core.run.RunId

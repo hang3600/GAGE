@@ -2,12 +2,20 @@ package com.gage.assistant.ui
 
 import com.gage.core.model.ListedModel
 import com.gage.core.model.ModelListResult
-import com.gage.core.oauth.OpenRouterAuth
+import com.gage.core.model.oauth.OpenRouterAuth
 import com.gage.assistant.i18n.ChineseTexts
 import com.gage.assistant.settings.AesGcmKeyCipher
 import com.gage.assistant.settings.ChatGptSignIns
 import com.gage.assistant.settings.ProviderConfig
 import com.gage.assistant.settings.ProviderStore
+import com.gage.assistant.settings.configFor
+import com.gage.assistant.settings.connect
+import com.gage.assistant.settings.connectOpenRouter
+import com.gage.assistant.settings.openRouterAccount
+import com.gage.assistant.settings.providerKey
+import com.gage.assistant.settings.signOutOpenRouter
+import java.io.File
+import javax.crypto.KeyGenerator
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -29,8 +37,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
-import javax.crypto.KeyGenerator
+import com.gage.assistant.settings.ui.models.AccountProvider
+import com.gage.assistant.settings.ui.models.ModelSetupViewModel
+import com.gage.assistant.settings.ui.models.SignInBrowser
+import com.gage.assistant.settings.ui.models.signInWithAccount
+import com.gage.assistant.settings.ui.models.signOutAccount
+import com.gage.assistant.settings.ui.models.signedInShown
 
 /**
  * 用 OpenRouter 账号登录走一遍:浏览器(假的)打开授权页,带着 code 回到本机回调,换到 Key,
@@ -52,12 +64,14 @@ class OpenRouterSignInTest {
         server.shutdown()
     }
 
-    private fun store() = ProviderStore(
+    private fun store(
+        models: List<ListedModel> = listOf(ListedModel("openai/gpt-x"), ListedModel("anthropic/claude-x")),
+    ) = ProviderStore(
         tmp.root, AesGcmKeyCipher { key },
         openRouterAuth = OpenRouterAuth(http, keysUrl = server.url("/api/v1/auth/keys").toString()),
         modelLister = { _, url, apiKey, _ ->
             synchronized(listCalls) { listCalls += url to apiKey }
-            ModelListResult.Ok(listOf(ListedModel("openai/gpt-x"), ListedModel("anthropic/claude-x")))
+            ModelListResult.Ok(models)
         },
     )
 
@@ -128,6 +142,27 @@ class OpenRouterSignInTest {
         assertEquals(listOf<String?>("已取消登录。"), browser.pages)
         assertTrue(s.providers.value.isEmpty())
         assertEquals(0, server.requestCount)
+    }
+
+    @Test fun accountSignInPicksAUsableMainModel() {
+        val models = listOf(
+            ListedModel("fishaudio/drama-3-int4"),
+            ListedModel("vendor/synth", unsupportedApis = listOf("/v1/audio/speech")),
+            ListedModel("vendor/opaque"),
+        )
+        val s = store(models)
+        val existing = s.connectOpenRouter("old-key", models)
+        server.enqueue(MockResponse().setHeader("Content-Type", "application/json").setBody("""{"key":"sk-or-v1-NEW"}"""))
+        val vm = ModelSetupViewModel(s, scope, io = Dispatchers.IO, browser = Browser(), signIns = ChatGptSignIns(scope))
+
+        val ui = vm.signInAndWait(AccountProvider.OpenRouter)
+
+        assertEquals(existing.id, ui.signedInProvider)
+        assertTrue(ui.openRouterAccount!!.signedIn)
+        assertEquals(models, s.openRouterAccount()?.models)
+        // 不再按 ttsModels 标记排除:第一个可用的对话模型成为主模型
+        assertNotNull(ui.roles.main)
+        assertEquals("fishaudio/drama-3-int4", s.configFor(com.gage.core.model.ModelRole.Main)?.model)
     }
 
     /**

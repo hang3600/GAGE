@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
 import com.gage.core.model.Part
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.Args
 import com.gage.core.tool.Risk
@@ -19,7 +19,7 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
-import com.gage.core.uistate.session
+import com.gage.core.screen.uistate.session
 
 /** 不截屏地按文字、资源 ID 或控件类型查询当前无障碍树,结果保留父子线索。 */
 internal object PhoneQuery : PhoneTool {

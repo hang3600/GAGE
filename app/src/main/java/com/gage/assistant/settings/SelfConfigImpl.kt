@@ -1,7 +1,7 @@
 package com.gage.assistant.settings
 
 import com.gage.core.cap.phone.OperatingPace
-import com.gage.core.settings.SelfConfig
+import com.gage.core.self.SelfConfig
 
 /**
  * 模型能改的那几项设置。[FeatureFlags] 是存储,这里只挑可逆的偏好交给模型:

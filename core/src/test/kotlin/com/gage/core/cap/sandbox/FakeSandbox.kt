@@ -4,7 +4,7 @@ import java.io.File
 import java.nio.file.Files
 import com.gage.core.workspace.NioFdSys
 import com.gage.core.workspace.SandboxPaths
-import com.gage.core.knowledge.ScriptEntry
+import com.gage.core.learn.knowledge.ScriptEntry
 import com.gage.core.workspace.WorkspaceFileGate
 import com.gage.core.workspace.SandboxTree
 

@@ -1,6 +1,6 @@
 package com.gage.assistant.proactive
 
-import com.gage.core.access.AppAccessState
+import com.gage.core.device.access.AppAccessState
 import com.gage.core.proactive.NoticeDecision
 import com.gage.core.proactive.NoticeFilter
 import com.gage.core.proactive.NoticeInbox

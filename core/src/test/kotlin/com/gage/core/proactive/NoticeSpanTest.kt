@@ -8,7 +8,7 @@ import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
 import com.gage.core.model.ToolSpec
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Prompts
 import java.time.LocalDate
 import kotlinx.coroutines.test.runTest

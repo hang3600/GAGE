@@ -6,7 +6,7 @@ import com.gage.core.agent.Conversation
 import com.gage.core.agent.QuoteMessage
 import com.gage.core.export.json.JsonExportBackend
 import com.gage.core.export.markdown.MarkdownExportBackend
-import com.gage.core.userscreen.UserScreenMessage
+import com.gage.core.screen.user.UserScreenMessage
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray

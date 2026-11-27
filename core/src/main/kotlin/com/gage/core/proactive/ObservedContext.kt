@@ -1,7 +1,7 @@
 package com.gage.core.proactive
 
 import com.gage.core.agent.TokenEstimate
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import java.time.LocalDate
 
 /**

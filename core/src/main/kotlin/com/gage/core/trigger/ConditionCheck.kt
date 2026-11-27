@@ -1,6 +1,6 @@
 package com.gage.core.trigger
 
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter

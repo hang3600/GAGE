@@ -7,10 +7,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.webkit.WebViewAssetLoader
 import com.gage.assistant.cap.phone.a11y.DeviceSupport
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.ScreenState
-import com.gage.core.uistate.Verification
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenState
+import com.gage.core.screen.uistate.Verification
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking

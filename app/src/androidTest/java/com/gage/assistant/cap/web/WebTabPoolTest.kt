@@ -9,8 +9,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.webkit.WebViewAssetLoader
 import com.gage.assistant.cap.phone.a11y.DeviceSupport
 import com.gage.core.cap.web.PageRead
-import com.gage.core.resource.ResourceScope
-import com.gage.core.uistate.ActionResult
+import com.gage.core.run.ResourceScope
+import com.gage.core.screen.uistate.ActionResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers

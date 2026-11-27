@@ -1,6 +1,6 @@
 package com.gage.assistant.settings
 
-import com.gage.core.usage.TokenBudgetLimits
+import com.gage.core.model.usage.TokenBudgetLimits
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

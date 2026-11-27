@@ -2,7 +2,7 @@ package com.gage.core.general
 
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
-import com.gage.core.observation.Trust
+import com.gage.core.screen.observation.Trust
 import com.gage.core.search.WebSearch
 import com.gage.core.search.WebSearchHit
 import com.gage.core.search.WebSearchResult

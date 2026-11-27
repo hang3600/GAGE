@@ -1,29 +1,30 @@
 package com.gage.core.agent
 
-import com.gage.core.memory.MemoryItem
-import com.gage.core.memory.MemoryPersistence
-import com.gage.core.memory.MemoryStore
-import com.gage.core.memory.UserUtterances
+import com.gage.core.learn.memory.MemoryItem
+import com.gage.core.learn.memory.MemoryPersistence
+import com.gage.core.learn.memory.MemoryStore
+import com.gage.core.learn.memory.UserUtterances
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
 import com.gage.core.cap.sandbox.FakeSandbox
 import com.gage.core.cap.sandbox.SandboxStatus
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenCheck
-import com.gage.core.uistate.ScreenDiagnosis
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenState
-import com.gage.core.uistate.Verification
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenCheck
+import com.gage.core.screen.uistate.ScreenDiagnosis
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenState
+import com.gage.core.screen.uistate.Verification
 import com.gage.core.testing.PromptSurface
+import com.gage.core.prompt.Feedback
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.execute
 import com.gage.core.cap.web.FakeWebPort
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.JsonObject
-import com.gage.core.guard.GuardVerdict
-import com.gage.core.guard.Severity
+import com.gage.core.safety.guard.GuardVerdict
+import com.gage.core.safety.guard.Severity
 import com.gage.core.tool.Verb
 import com.gage.core.assembly.toolDispatcher
 
@@ -128,15 +129,15 @@ internal object PromptSurfaceFeedback {
         }, clock = { 1L }, ids = { "m" })
         val withMem = toolDispatcher(FakeScreen(), memory = mem, utterances = UserUtterances().apply { add("帮我看看订单") })
         add("memory quote not from user", withMem, "memory_save", """{"kind":"fact","content":"x","quote":"别的话"}""")
-        val withSkills = toolDispatcher(FakeScreen(), skills = com.gage.core.knowledge.GuideCatalog.loadBundled(), utterances = UserUtterances().apply { add("帮我建一个技能") },
-            personalSkills = com.gage.core.skills.InMemoryPersonalSkills())
+        val withSkills = toolDispatcher(FakeScreen(), skills = com.gage.core.learn.knowledge.GuideCatalog.loadBundled(), utterances = UserUtterances().apply { add("帮我建一个技能") },
+            personalSkills = com.gage.core.learn.skills.InMemoryPersonalSkills())
         add("skill save missing section", withSkills, "skill_save",
             """{"markdown":"---\nname: order-coffee\ndisplay: 点咖啡\ndescription: 点咖啡时用\n---\n## 入口\n打开 App","quote":"帮我建一个技能"}""")
 
         val withHistory = toolDispatcher(FakeScreen(), runSpec = com.gage.core.run.RunSpec(com.gage.core.run.RunId("t"), "t", "thread",
-            priorTurns = listOf(Turn("之前", "好", "succeeded", runId = "r1"))), runRecords = object : com.gage.core.record.RunRecords {
-                override suspend fun summary(runId: String): com.gage.core.record.RunSummary? = null
-                override suspend fun events(runId: String) = emptyList<com.gage.core.record.RunEvent>()
+            priorTurns = listOf(Turn("之前", "好", "succeeded", runId = "r1"))), runRecords = object : com.gage.core.run.record.RunRecords {
+                override suspend fun summary(runId: String): com.gage.core.run.record.RunSummary? = null
+                override suspend fun events(runId: String) = emptyList<com.gage.core.run.record.RunEvent>()
             })
         add("history turn not found", withHistory, "history_read", """{"turn":5}""")
         add("history not recorded", withHistory, "history_read", """{"turn":1}""")
@@ -205,6 +206,7 @@ internal object PromptSurfaceFeedback {
             "no_handback_note" to UserExchange.NO_HANDBACK_NOTE,
             "user_finished_note" to AgentLoop.USER_FINISHED_NOTE,
             "user_finished_prompt" to UserExchange.USER_FINISHED_PROMPT,
+            "loop.repeating_items" to Feedback.format("loop.repeating_items", "count" to EachLoopDetector.REPEATS),
         )
         return PromptSurface.entries(items + loopResults())
     }

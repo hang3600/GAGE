@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
@@ -17,10 +17,10 @@ import com.gage.core.tool.bool
 import com.gage.core.tool.int
 import com.gage.core.tool.str
 import com.gage.core.tool.strArray
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.SystemAction
-import com.gage.core.uistate.SystemActionResult
-import com.gage.core.uistate.action
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.SystemAction
+import com.gage.core.screen.uistate.SystemActionResult
+import com.gage.core.screen.uistate.action
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonObjectBuilder

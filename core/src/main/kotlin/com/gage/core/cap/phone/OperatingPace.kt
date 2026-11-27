@@ -1,6 +1,6 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.uistate.PlacePace
+import com.gage.core.screen.uistate.PlacePace
 import kotlin.random.Random
 
 /**

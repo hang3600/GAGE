@@ -22,7 +22,7 @@ import com.gage.assistant.task.AudioMute
 import com.gage.assistant.task.MarkerStore
 import com.gage.assistant.task.PrefsMarker
 import com.gage.assistant.task.ShellAudio
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking

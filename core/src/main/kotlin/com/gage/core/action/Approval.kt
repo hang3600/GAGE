@@ -1,6 +1,6 @@
 package com.gage.core.action
 
-import com.gage.core.gate.ConfirmationRequest
+import com.gage.core.safety.gate.ConfirmationRequest
 import com.gage.core.run.Attendance
 import com.gage.core.run.RunOrigin
 import com.gage.core.run.RunProvenance

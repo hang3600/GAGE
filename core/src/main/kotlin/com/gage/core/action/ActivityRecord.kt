@@ -1,7 +1,7 @@
 package com.gage.core.action
 
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.Risk
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.ToolExecution
@@ -42,6 +42,7 @@ internal object ActivityRecord {
             exec.observations.map { it.id }.filter { it > 0 }.distinct(), source, callId,
             exec.observations.lastOrNull { !it.title.isNullOrBlank() }?.title?.let { RunEvent.clip(Redactor.text(it)) },
             failed, outward,
+            mcpConnector = (exec.record["mcpConnector"] as? JsonPrimitive)?.contentOrNull?.let { RunEvent.clip(Redactor.text(it)) },
         )
     }
 }

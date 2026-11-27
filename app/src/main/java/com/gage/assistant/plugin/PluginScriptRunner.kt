@@ -1,7 +1,7 @@
 package com.gage.assistant.plugin
 
-import com.gage.core.plugin.ScriptResult
-import com.gage.core.plugin.ScriptRunner
+import com.gage.core.tool.ScriptResult
+import com.gage.core.tool.ScriptRunner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

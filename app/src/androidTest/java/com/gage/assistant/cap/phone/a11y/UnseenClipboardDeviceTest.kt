@@ -8,7 +8,7 @@ import com.gage.assistant.cap.phone.shell.AsciiTextKeys
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
 import com.gage.core.tool.ToolDispatcher
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.UiElement
 import com.gage.assistant.runAction
 import com.gage.assistant.shell.IGageShell
 import kotlinx.coroutines.delay

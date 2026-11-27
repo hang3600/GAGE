@@ -1,15 +1,15 @@
 package com.gage.core.agent
 
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.ToolDispatcher
-import com.gage.core.verify.AnswerSource
-import com.gage.core.verify.AnswerSources
-import com.gage.core.verify.Criteria
-import com.gage.core.verify.Grounding
-import com.gage.core.verify.Verdict
-import com.gage.core.verify.Verification
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.AnswerSource
+import com.gage.core.safety.verify.AnswerSources
+import com.gage.core.safety.verify.Criteria
+import com.gage.core.safety.verify.Grounding
+import com.gage.core.safety.verify.Verdict
+import com.gage.core.safety.verify.Verification
+import com.gage.core.safety.verify.Verifier
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject

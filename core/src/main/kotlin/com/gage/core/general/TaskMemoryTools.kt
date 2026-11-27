@@ -1,10 +1,10 @@
 package com.gage.core.general
 
-import com.gage.core.memory.TaskMemory
-import com.gage.core.memory.TaskMemoryIndex
-import com.gage.core.memory.TaskMemoryStore
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
+import com.gage.core.learn.memory.TaskMemory
+import com.gage.core.learn.memory.TaskMemoryIndex
+import com.gage.core.learn.memory.TaskMemoryStore
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool

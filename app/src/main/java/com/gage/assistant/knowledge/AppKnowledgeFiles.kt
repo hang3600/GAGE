@@ -1,11 +1,11 @@
 package com.gage.assistant.knowledge
 
-import com.gage.core.knowledge.AppKnowledgeDraft
-import com.gage.core.knowledge.AppKnowledgeDraftStore
-import com.gage.core.knowledge.AppKnowledgeStage
-import com.gage.core.knowledge.AppKnowledgeTrial
-import com.gage.core.knowledge.LearnedNote
-import com.gage.core.knowledge.FrontMatter
+import com.gage.core.learn.knowledge.AppKnowledgeDraft
+import com.gage.core.learn.knowledge.AppKnowledgeDraftStore
+import com.gage.core.learn.knowledge.AppKnowledgeStage
+import com.gage.core.learn.knowledge.AppKnowledgeTrial
+import com.gage.core.learn.knowledge.LearnedNote
+import com.gage.core.learn.knowledge.FrontMatter
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.nio.file.Files

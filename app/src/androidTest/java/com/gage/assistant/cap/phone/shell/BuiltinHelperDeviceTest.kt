@@ -7,7 +7,7 @@ import android.media.ImageReader
 import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.gage.core.shell.BuiltinShellStatus
+import com.gage.core.device.shell.BuiltinShellStatus
 import com.gage.assistant.cap.phone.PhoneServices
 import com.gage.assistant.cap.phone.setup.BuiltinShellManager
 import com.gage.assistant.cap.sandbox.WorkspaceKey

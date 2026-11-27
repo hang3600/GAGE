@@ -3,7 +3,7 @@ package com.gage.assistant.capsule
 import org.junit.Rule
 import com.gage.assistant.i18n.ChineseTexts
 import com.gage.core.agent.TaskState
-import com.gage.assistant.ui.ScreenCopy
+import com.gage.assistant.chat.ui.ScreenCopy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

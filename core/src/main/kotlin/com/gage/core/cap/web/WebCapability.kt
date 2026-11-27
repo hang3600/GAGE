@@ -5,22 +5,22 @@ import com.gage.core.capability.Capability
 import com.gage.core.capability.CapabilityKey
 import com.gage.core.capability.CapabilityStatus
 import com.gage.core.capability.PromptEnv
-import com.gage.core.uistate.Surface
-import com.gage.core.observation.Look
+import com.gage.core.screen.uistate.Surface
+import com.gage.core.screen.observation.Look
 import com.gage.core.net.UrlHost
 import com.gage.core.prompt.Prompts
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.ToolContext
 import com.gage.core.workspace.WorkspacePathCheck
 import kotlinx.coroutines.CancellationException
-import com.gage.core.uistate.sessions
-import com.gage.core.uistate.DwellStop
-import com.gage.core.uistate.IdleScroll
-import com.gage.core.uistate.PlacePace
+import com.gage.core.screen.uistate.sessions
+import com.gage.core.screen.uistate.DwellStop
+import com.gage.core.screen.uistate.IdleScroll
+import com.gage.core.screen.uistate.PlacePace
 
 private const val EVIDENCE_PAGE_CHARS = 3000
 private val HOST_RE = Regex("^[a-z0-9-]+(\\.[a-z0-9-]+)+$")

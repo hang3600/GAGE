@@ -6,11 +6,11 @@ import android.view.Display
 import android.view.accessibility.AccessibilityNodeInfo
 import com.gage.assistant.cap.phone.a11y.ScreenAccessibility
 import com.gage.assistant.cap.phone.a11y.SystemPickers
-import com.gage.core.shell.BuiltinShellControl
-import com.gage.core.shell.PairingDiscovery
-import com.gage.core.shell.PairingScreen
-import com.gage.core.shell.PhoneSetupFlow
-import com.gage.core.shell.PairingScreenReading
+import com.gage.core.device.shell.BuiltinShellControl
+import com.gage.core.device.shell.PairingDiscovery
+import com.gage.core.device.shell.PairingScreen
+import com.gage.core.device.shell.PhoneSetupFlow
+import com.gage.core.device.shell.PairingScreenReading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.conflate

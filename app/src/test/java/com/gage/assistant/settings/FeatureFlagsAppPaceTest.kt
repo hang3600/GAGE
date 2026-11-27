@@ -1,7 +1,7 @@
 package com.gage.assistant.settings
 
 import com.gage.core.cap.phone.OperatingPace
-import com.gage.core.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.GuideCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

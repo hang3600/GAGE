@@ -1,11 +1,11 @@
 package com.gage.core.tool
 
-import com.gage.core.observation.ObsKind
+import com.gage.core.screen.observation.ObsKind
 import com.gage.core.model.Part
 import com.gage.core.cap.sandbox.CommandResult
 import com.gage.core.cap.sandbox.FakeSandbox
 import com.gage.core.cap.sandbox.SandboxStatus
-import com.gage.core.knowledge.ScriptEntry
+import com.gage.core.learn.knowledge.ScriptEntry
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
@@ -27,9 +27,9 @@ import java.io.File
 import com.gage.core.cap.sandbox.SandboxTools
 import com.gage.core.cap.sandbox.SearchLimits
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.vision.JvmTestImageOps
-import com.gage.core.vision.VisionService
-import com.gage.core.vision.says
+import com.gage.core.screen.vision.JvmTestImageOps
+import com.gage.core.screen.vision.VisionService
+import com.gage.core.screen.vision.says
 
 private var seq = 0
 private fun call(name: String, args: JsonObject) = Part.ToolCall("c${++seq}", name, args.toString())
@@ -146,9 +146,9 @@ class ToolDispatcherSandboxTest {
 
     // 沙箱就绪时看个人技能:照常返回正文,不列脚本(个人技能不在沙箱的技能目录里)
     @Test fun personalSkillViewWithSandboxReady() = runTest {
-        val catalog = com.gage.core.knowledge.GuideCatalog.withPersonal(
-            com.gage.core.knowledge.GuideCatalog.loadBundled(),
-            com.gage.core.skills.InMemoryPersonalSkills(com.gage.core.skills.personalSkill("my-trip")),
+        val catalog = com.gage.core.learn.knowledge.GuideCatalog.withPersonal(
+            com.gage.core.learn.knowledge.GuideCatalog.loadBundled(),
+            com.gage.core.learn.skills.InMemoryPersonalSkills(com.gage.core.learn.skills.personalSkill("my-trip")),
         )
         val d = toolDispatcher(FakeScreen(), false, catalog, sandbox = sb, workspace = { "conv1" })
         val r = d.execute(call("skill_read", buildJsonObject { put("name", "my-trip") })).content

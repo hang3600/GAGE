@@ -1,12 +1,12 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.CdpKeys
-import com.gage.core.uistate.KeyModifier
-import com.gage.core.risk.GateTarget
+import com.gage.core.screen.uistate.CdpKeys
+import com.gage.core.screen.uistate.KeyModifier
+import com.gage.core.safety.gate.GateTarget
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.Resolved
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.Resolved
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
 import com.gage.core.tool.PAGE_REF_RE
@@ -20,15 +20,15 @@ import com.gage.core.tool.failCode
 import com.gage.core.tool.int
 import com.gage.core.tool.refExpired
 import com.gage.core.tool.str
-import com.gage.core.uistate.toPx
+import com.gage.core.screen.uistate.toPx
 import kotlinx.serialization.json.JsonObject
-import com.gage.core.uistate.action
-import com.gage.core.uistate.lastOrSnapshot
-import com.gage.core.uistate.lastSnapshot
-import com.gage.core.uistate.session
-import com.gage.core.uistate.withPortRef
-import com.gage.core.uistate.DwellStop
-import com.gage.core.uistate.dwellStopped
+import com.gage.core.screen.uistate.action
+import com.gage.core.screen.uistate.lastOrSnapshot
+import com.gage.core.screen.uistate.lastSnapshot
+import com.gage.core.screen.uistate.session
+import com.gage.core.screen.uistate.withPortRef
+import com.gage.core.screen.uistate.DwellStop
+import com.gage.core.screen.uistate.dwellStopped
 
 /** 复制、剪切、粘贴。 */
 private val CLIPBOARD_KEYS = setOf("KeyC", "KeyX", "KeyV")

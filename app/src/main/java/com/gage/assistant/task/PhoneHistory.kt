@@ -2,16 +2,18 @@ package com.gage.assistant.task
 
 import com.gage.assistant.chat.ConversationStore
 import com.gage.assistant.chat.ConversationSummary
+import com.gage.core.agent.Conversation
+import com.gage.core.agent.DeskTurn
 import com.gage.core.agent.NoticeTurn
 import com.gage.core.agent.Turn
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
 import com.gage.core.remote.RemoteHistory
 import com.gage.core.remote.RunRecordExport
 import com.gage.core.remote.RemoteStatus
 import com.gage.core.remote.RemoteTask
-import com.gage.core.trace.TraceRow
-import com.gage.core.trace.TraceStore
+import com.gage.core.run.trace.TraceRow
+import com.gage.core.run.trace.TraceStore
 import com.gage.assistant.record.RunStore
 import kotlinx.serialization.json.*
 
@@ -78,12 +80,14 @@ class PhoneHistory(
         val answer = if (NoticeTurn.isNotice(turn)) "" else turn.outcome
         put("goal", turn.userText.take(TEXT_LIMIT)); put("answer", answer.take(TEXT_LIMIT))
         put("text_truncated", turn.userText.length > TEXT_LIMIT || answer.length > TEXT_LIMIT)
-        put("status", when (turn.status) {
-            "succeeded", "unverified" -> "done"
-            "cancelled" -> "cancelled"
+        // 前台回的话、前台的汇报都算办完了的回话;前台那句没回出来时,原因记在 note 里
+        put("status", when {
+            Conversation.replied(turn) -> "done"
+            turn.status == "cancelled" -> "cancelled"
             else -> "failed"
         })
-        if (turn.status == "failed") put("reason", turn.outcome.take(TEXT_LIMIT))
+        val failure = DeskTurn.failure(turn) ?: turn.outcome.takeIf { turn.status == "failed" }
+        failure?.let { put("reason", it.take(TEXT_LIMIT)) }
         turn.verified?.let { put("verified", it) }
         turn.note?.let { put("verification_note", it.take(TEXT_LIMIT)) }
         turn.result?.let { put("result", it) }

@@ -1,12 +1,12 @@
 package com.gage.core.eval
 
 import com.gage.core.agent.RunOutcome
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.testing.RECORDED_TOOLS
-import com.gage.core.verify.RecordedVerifications
-import com.gage.core.verify.Verdict
-import com.gage.core.verify.Grounding
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.RecordedVerifications
+import com.gage.core.safety.verify.Verdict
+import com.gage.core.safety.verify.Grounding
+import com.gage.core.safety.verify.Verifier
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject

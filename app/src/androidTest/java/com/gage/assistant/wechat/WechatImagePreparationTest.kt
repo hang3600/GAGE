@@ -3,8 +3,8 @@ package com.gage.assistant.wechat
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
-import com.gage.core.wechat.WechatDownloadedImage
-import com.gage.core.wechat.WechatImages
+import com.gage.core.cap.wechat.WechatDownloadedImage
+import com.gage.core.cap.wechat.WechatImages
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.ByteArrayOutputStream

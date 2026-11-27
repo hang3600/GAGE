@@ -1,10 +1,10 @@
 package com.gage.core.agent
 
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.Place
 import com.gage.core.model.Author
-import com.gage.core.knowledge.KnowledgeEntry
-import com.gage.core.knowledge.Link
-import com.gage.core.knowledge.Surface
+import com.gage.core.learn.knowledge.KnowledgeEntry
+import com.gage.core.learn.knowledge.Link
+import com.gage.core.learn.knowledge.Surface
 import com.gage.core.model.Message
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
@@ -175,6 +175,30 @@ class ContextBuilderTest {
         assertEquals(observed, ContextBuilder.bodyOf(piece))
         assertTrue(ContextBuilder.bodyOf(piece)!!.endsWith("</untrusted>"))
     }
+
+    // 前台的补充说明:GAGE 写的、套着自己的外壳(不是用户原话),排在通知那一段之后、用户的话之前;压缩折叠旧步骤时留着
+    @Test fun deskNoteIsPinnedGagePieceNotUserWords() {
+        val b = ContextBuilder(zone = utc)
+        val s = b.start("帮我订明早的票", memory = "记忆", observed = "Today so far:\n- x", deskNote = "用户刚才说要靠窗", channel = "可用渠道:…")
+        assertEquals(listOf(ContextKind.Memory, ContextKind.Observed, ContextKind.DeskNote, null, ContextKind.Channel), s.messages.map { ContextBuilder.kindOf(it) })
+        val note = s.messages[2]
+        assertTrue(text(note).startsWith("<context kind=\"desk_note\""))
+        assertTrue(Trust.GAGE.label in text(note))
+        assertEquals(Author.GAGE, note.author)
+        assertEquals("用户刚才说要靠窗", ContextBuilder.bodyOf(note))
+        assertEquals("帮我订明早的票", text(s.messages[3]))
+        assertTrue(ContextKind.DeskNote.pinned)
+        // 没给就不带
+        assertTrue(ContextBuilder().start("帮我订票").messages.none { ContextBuilder.kindOf(it) == ContextKind.DeskNote })
+        // 压缩:旧步骤折叠了,这一段还在
+        fun round(i: Int) = listOf(
+            Message(Role.Assistant, listOf(Part.ToolCall("c$i", "phone_tap", """{"target":"按钮$i"}""")), Author.GAGE),
+            Message(Role.Tool, listOf(Part.ToolResult("c$i", """{"ok":true,"changed":true,"pad":"${"x".repeat(400)}"}""", false)), Author.GAGE),
+        )
+        val c = ContextCompressor(TOOLS).compress(s.messages + (1..30).flatMap(::round), contextTokens = 1000)
+        assertTrue(c.foldedSteps > 0)
+        assertTrue(note in c.messages)
+    }
 }
 
 /**
@@ -279,10 +303,10 @@ class RuntimeStateHistoryTest {
 /** 开局已列出全部技能:前台到了关联技能的 App 也不再补技能索引,开局那份不改。 */
 class ForegroundAddsNoSkillsIndexTest {
     @Test fun foregroundAppAddsNoSkillLines() = runBlocking {
-        val catalog = com.gage.core.knowledge.GuideCatalog.loadBundled()
-        val store = com.gage.core.knowledge.KnowledgeStore(com.gage.core.knowledge.KnowledgeStore.loadBundled())
-        val screen = object : com.gage.core.uistate.ScreenPort by FakeScreen() {
-            override suspend fun snapshot() = com.gage.core.uistate.ScreenSnapshot("s", "com.tencent.mm", emptyList(), 1080, 2400)
+        val catalog = com.gage.core.learn.knowledge.GuideCatalog.loadBundled()
+        val store = com.gage.core.learn.knowledge.KnowledgeStore(com.gage.core.learn.knowledge.KnowledgeStore.loadBundled())
+        val screen = object : com.gage.core.screen.uistate.ScreenPort by FakeScreen() {
+            override suspend fun snapshot() = com.gage.core.screen.uistate.ScreenSnapshot("s", "com.tencent.mm", emptyList(), 1080, 2400)
         }
         fun tools(vararg c: Part.ToolCall) = ModelReply(c.toList(), StopReason.ToolUse, null)
         val m = FakeModel(tools(Part.ToolCall("o1", "phone_observe", "{}")), tools(Part.ToolCall("o2", "phone_observe", "{}")),

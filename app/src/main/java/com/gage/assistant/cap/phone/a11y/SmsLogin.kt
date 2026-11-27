@@ -1,7 +1,7 @@
 package com.gage.assistant.cap.phone.a11y
 
 import android.view.accessibility.AccessibilityNodeInfo
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenSnapshot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

@@ -1,9 +1,9 @@
 package com.gage.assistant.settings
 
-import com.gage.core.shell.BuiltinShellFailure
-import com.gage.core.shell.BuiltinShellStatus
-import com.gage.core.shell.ShellTransport
-import com.gage.core.shell.ShizukuPlatformState
+import com.gage.core.device.shell.BuiltinShellFailure
+import com.gage.core.device.shell.BuiltinShellStatus
+import com.gage.core.device.shell.ShellTransport
+import com.gage.core.device.shell.ShizukuPlatformState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

@@ -1,17 +1,17 @@
 package com.gage.core.agent
 
 import com.gage.core.tool.execute
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.guard.OperationGuards
 import com.gage.core.action.ActionExecutor
 import com.gage.core.action.ActionRecorder
-import com.gage.core.gate.ConfirmationGate
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.Verification
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.safety.gate.ConfirmationGate
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.Verification
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.Until

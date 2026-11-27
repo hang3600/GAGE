@@ -20,7 +20,7 @@ class RemoteCliContractTest {
         val directory = Files.createTempDirectory("gage-cli-contract").toFile()
         val token = File(directory, "token").apply { writeText("contract-test-token") }
         val errors = File(directory, "stderr")
-        val script = File("../tools/gage/scripts/gage_cli.py").canonicalPath
+        val script = File("../companions/gage/scripts/gage_cli.py").canonicalPath
         server.start()
         try {
             fun cli(vararg args: String, exit: Int = 0): JsonObject {

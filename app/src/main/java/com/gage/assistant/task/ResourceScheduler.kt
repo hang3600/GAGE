@@ -1,7 +1,7 @@
 package com.gage.assistant.task
 
 import com.gage.assistant.cap.web.TabBudget
-import com.gage.core.uistate.AppWait
+import com.gage.core.screen.uistate.AppWait
 import com.gage.assistant.takeover.TakeoverQueue
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first

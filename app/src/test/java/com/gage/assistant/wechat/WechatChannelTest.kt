@@ -9,8 +9,8 @@ import com.gage.core.run.Delivery
 import com.gage.core.run.MemoryOwnerIdentity
 import com.gage.core.run.RunId
 import com.gage.core.run.SendOutcome
-import com.gage.core.wechat.WechatAccount
-import com.gage.core.wechat.WechatApi
+import com.gage.core.cap.wechat.WechatAccount
+import com.gage.core.cap.wechat.WechatApi
 import com.gage.assistant.settings.KeyCipher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.cancelAndJoin

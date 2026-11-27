@@ -1,6 +1,6 @@
 package com.gage.core.cap.phone.sms
 
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenSnapshot
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive

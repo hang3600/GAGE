@@ -1,9 +1,9 @@
 package com.gage.core.action
 
-import com.gage.core.gate.Irreversible
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.safety.gate.Irreversible
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import kotlinx.coroutines.CancellationException
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

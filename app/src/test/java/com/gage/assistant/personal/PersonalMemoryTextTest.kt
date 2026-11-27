@@ -1,10 +1,10 @@
 package com.gage.assistant.personal
 
-import com.gage.core.memory.MemoryContext
-import com.gage.core.memory.MemoryItem
-import com.gage.core.memory.MemoryKind
-import com.gage.core.memory.MemorySource
-import com.gage.core.memory.MemoryStatus
+import com.gage.core.learn.memory.MemoryContext
+import com.gage.core.learn.memory.MemoryItem
+import com.gage.core.learn.memory.MemoryKind
+import com.gage.core.learn.memory.MemorySource
+import com.gage.core.learn.memory.MemoryStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

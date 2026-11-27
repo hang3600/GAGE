@@ -1,9 +1,9 @@
 package com.gage.assistant.teach
 
-import com.gage.core.teach.TeachCodec
-import com.gage.core.teach.TeachSession
-import com.gage.core.teach.TeachSkill
-import com.gage.core.teach.TeachTrace
+import com.gage.core.learn.teach.TeachCodec
+import com.gage.core.learn.teach.TeachSession
+import com.gage.core.learn.teach.TeachSkill
+import com.gage.core.learn.teach.TeachTrace
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption

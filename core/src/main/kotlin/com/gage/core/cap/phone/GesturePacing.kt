@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.uistate.DOUBLE_TAP_GAP_MS
-import com.gage.core.uistate.Pace
+import com.gage.core.screen.uistate.DOUBLE_TAP_GAP_MS
+import com.gage.core.screen.uistate.Pace
 import kotlin.math.ceil
 import kotlin.math.hypot
 import kotlin.math.roundToInt

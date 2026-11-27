@@ -19,7 +19,7 @@ Below, `<tag>` is that value (e.g. `v0.1.31`) and `<ver>` is the version without
 ## 2. CLI or Skill
 
 - Agent supports skills: **install the Skill by default**; it bundles the CLI script.
-- Otherwise install the CLI: `pipx install 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=tools/gage'`.
+- Otherwise install the CLI: `pipx install 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=companions/gage'`.
 
 ## 3. Install the Skill
 
@@ -30,7 +30,7 @@ POSIX:
 ```sh
 curl -L -o gage.zip https://github.com/hang3600/GAGE/archive/refs/tags/<tag>.zip
 unzip -q gage.zip -d gage-src
-mkdir -p <skills-directory> && cp -R gage-src/GAGE-<ver>/tools/gage <skills-directory>/gage
+mkdir -p <skills-directory> && cp -R gage-src/GAGE-<ver>/companions/gage <skills-directory>/gage
 python3 <skills-directory>/gage/scripts/gage_cli.py --version
 ```
 

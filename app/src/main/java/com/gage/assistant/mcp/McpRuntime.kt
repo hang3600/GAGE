@@ -16,7 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import com.gage.core.mcp.McpUsb
-import com.gage.core.shell.HelperHandoff
+import com.gage.core.device.shell.HelperHandoff
 import com.gage.assistant.device.AndroidDeviceAccess
 import com.gage.core.remote.RemoteTasks
 import com.gage.core.remote.RunExportSource

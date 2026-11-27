@@ -19,7 +19,7 @@ curl -s https://api.github.com/repos/hang3600/GAGE/releases/latest   # 取 tag_n
 ## 2. 选 CLI 还是 Skill
 
 - Agent 支持 Skill：**默认装 Skill**，它自带 CLI 脚本。
-- 否则装 CLI：`pipx install 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=tools/gage'`。
+- 否则装 CLI：`pipx install 'git+https://github.com/hang3600/GAGE.git@<tag>#subdirectory=companions/gage'`。
 
 ## 3. 安装 Skill
 
@@ -30,7 +30,7 @@ POSIX：
 ```sh
 curl -L -o gage.zip https://github.com/hang3600/GAGE/archive/refs/tags/<tag>.zip
 unzip -q gage.zip -d gage-src
-mkdir -p <技能目录> && cp -R gage-src/GAGE-<ver>/tools/gage <技能目录>/gage
+mkdir -p <技能目录> && cp -R gage-src/GAGE-<ver>/companions/gage <技能目录>/gage
 python3 <技能目录>/gage/scripts/gage_cli.py --version
 ```
 

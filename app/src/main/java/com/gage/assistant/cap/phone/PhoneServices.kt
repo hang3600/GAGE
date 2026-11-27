@@ -8,7 +8,7 @@ import com.gage.assistant.cap.phone.setup.PhoneSetupPrompt
 import com.gage.assistant.cap.phone.shell.BuiltinShellConnection
 import com.gage.assistant.cap.phone.shell.HelperHub
 import com.gage.assistant.cap.phone.shell.SharedShell
-import com.gage.core.shell.BuiltinShellControl
+import com.gage.core.device.shell.BuiltinShellControl
 import com.gage.assistant.settings.RecoverySettings
 
 /**

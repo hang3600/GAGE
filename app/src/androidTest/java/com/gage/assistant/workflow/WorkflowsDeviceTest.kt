@@ -8,7 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.assistant.ChineseUi
 import com.gage.assistant.settings.AesGcmKeyCipher
 import com.gage.assistant.settings.KeyCipher
-import com.gage.assistant.ui.WorkflowsScreen
+import com.gage.assistant.workflow.ui.WorkflowsScreen
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Rule

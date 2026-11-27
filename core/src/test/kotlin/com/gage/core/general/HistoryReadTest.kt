@@ -1,15 +1,15 @@
 package com.gage.core.general
 
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.agent.NoticeTurn
 import com.gage.core.agent.Turn
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.Part
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Trust
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunRecords
-import com.gage.core.record.RunSummary
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Trust
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunRecords
+import com.gage.core.run.record.RunSummary
 import com.gage.core.run.RunId
 import com.gage.core.run.RunSpec
 import com.gage.core.tool.ActionPass
@@ -184,7 +184,7 @@ class HistoryReadTest {
             val result = runBlocking { dispatcher.execute(Part.ToolCall("h", HISTORY_READ, args), ActionPass()) }
             assertTrue(args, secret in result.content.toString())
             val emitted = mutableListOf<RunEvent>()
-            val recorder = com.gage.core.action.ActionRecorder(object : com.gage.core.record.RunSink {
+            val recorder = com.gage.core.action.ActionRecorder(object : com.gage.core.run.record.RunSink {
                 override fun event(e: RunEvent) { emitted += e }
             })
             recorder.result(1, HISTORY_READ, com.gage.core.tool.Verb.HistoryRead, result.content, JsonObject(emptyMap()), null, null, 0, "model", "h")
@@ -208,7 +208,7 @@ class HistoryReadTest {
         }
         // 不是通知提醒的那一轮:单读时结果照记
         val plain = runBlocking { dispatcher.execute(Part.ToolCall("h", HISTORY_READ, """{"turn":2}"""), ActionPass()) }
-        val kept = com.gage.core.record.Redactor.result(com.gage.core.tool.Verb.HistoryRead, plain.content)
+        val kept = com.gage.core.run.record.Redactor.result(com.gage.core.tool.Verb.HistoryRead, plain.content)
         assertEquals(JsonPrimitive("没找到"), kept["outcome"])
     }
 }

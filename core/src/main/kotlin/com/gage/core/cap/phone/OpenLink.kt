@@ -1,6 +1,6 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.gate.IrreversibleDetector
+import com.gage.core.safety.gate.IrreversibleDetector
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.Args
@@ -16,8 +16,8 @@ import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import com.gage.core.tool.LinkPolicy
-import com.gage.core.uistate.action
-import com.gage.core.uistate.session
+import com.gage.core.screen.uistate.action
+import com.gage.core.screen.uistate.session
 
 /**
  * 打开链接或设置页;只在提速开关 deepLinks 打开时提供。不可逆判定里它只是打开页面;

@@ -1,6 +1,6 @@
 package com.gage.core.cap.phone.sms
 
-import com.gage.core.uistate.*
+import com.gage.core.screen.uistate.*
 
 /** Private during login; after verified success restore native text observations with code redaction.
  * Images remain local for the rest of this run. Only a task-local fingerprint is retained, never SMS/code text.

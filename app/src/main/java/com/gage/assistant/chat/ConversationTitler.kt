@@ -7,7 +7,7 @@ import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.prompt.Prompts
-import com.gage.core.userscreen.UserScreenMessage
+import com.gage.core.screen.user.UserScreenMessage
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull
 

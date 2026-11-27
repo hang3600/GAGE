@@ -1,7 +1,7 @@
 package com.gage.assistant.cap.phone.a11y
 
-import com.gage.core.gate.IrreversibleDetector
-import com.gage.core.uistate.Hant
+import com.gage.core.safety.gate.IrreversibleDetector
+import com.gage.core.screen.uistate.Hant
 import kotlin.math.hypot
 
 /**

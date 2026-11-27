@@ -1,15 +1,26 @@
 package com.gage.assistant
 
-import com.gage.assistant.record.DetailedTraces
-import com.gage.assistant.R
-import com.gage.assistant.i18n.ResourceTexts
-import com.gage.assistant.i18n.UiText
-import com.gage.assistant.i18n.AppLanguage
-import com.gage.assistant.i18n.tr
-import com.gage.assistant.ui.ChatCopy
 import android.app.Application
 import android.net.Uri
 import android.util.Log
+import com.gage.assistant.R
+import com.gage.assistant.cap.phone.PhoneServices
+import com.gage.assistant.cap.sandbox.AndroidSandbox
+import com.gage.assistant.cap.sandbox.AttachmentLimits
+import com.gage.assistant.cap.sandbox.Attachments
+import com.gage.assistant.cap.sandbox.RuntimePreparer
+import com.gage.assistant.cap.sandbox.SandboxDirs
+import com.gage.assistant.cap.sandbox.SandboxOwner
+import com.gage.assistant.cap.sandbox.SandboxState
+import com.gage.assistant.cap.sandbox.ShareExporter
+import com.gage.assistant.cap.sandbox.SkillsSync
+import com.gage.assistant.cap.sandbox.WorkspaceKey
+import com.gage.assistant.cap.web.SiteRegistry
+import com.gage.assistant.cap.web.WebFiles
+import com.gage.assistant.cap.web.WebOwner
+import com.gage.assistant.cap.web.cdp.WebDevtools
+import com.gage.assistant.capsule.AppForeground
+import com.gage.assistant.capsule.CapsuleController
 import com.gage.assistant.chat.AndroidBranchWorkspace
 import com.gage.assistant.chat.AutoArchive
 import com.gage.assistant.chat.ConversationDeleter
@@ -19,62 +30,58 @@ import com.gage.assistant.chat.ProjectDeleter
 import com.gage.assistant.chat.ProjectStore
 import com.gage.assistant.chat.SharedDraftStore
 import com.gage.assistant.chat.WorkspaceResolver
+import com.gage.assistant.frontdesk.DeskRegistry
+import com.gage.assistant.task.ConfirmationNotifier
+import com.gage.core.agent.TaskState
 import com.gage.core.cap.sandbox.SandboxStatus
-import com.gage.assistant.cap.sandbox.AndroidSandbox
-import com.gage.assistant.cap.sandbox.Attachments
-import com.gage.assistant.cap.sandbox.WorkspaceKey
-import com.gage.assistant.ui.AttachFiles
-import com.gage.assistant.cap.sandbox.ShareExporter
-import com.gage.assistant.cap.web.WebFiles
-import com.gage.assistant.cap.sandbox.RuntimePreparer
-import com.gage.assistant.cap.sandbox.SandboxDirs
-import com.gage.assistant.cap.sandbox.SandboxState
-import com.gage.assistant.cap.sandbox.SkillsSync
-import com.gage.assistant.capsule.AppForeground
-import com.gage.assistant.capsule.CapsuleController
-import com.gage.assistant.confirm.ConfirmationNotifier
+import com.gage.core.run.Outbox
+import com.gage.core.run.RunStore
+import com.gage.core.model.usage.UsageLedger
+import com.gage.core.workspace.SandboxTree
+import com.gage.assistant.i18n.AppLanguage
+import com.gage.assistant.i18n.ResourceTexts
+import com.gage.assistant.i18n.UiText
+import com.gage.assistant.i18n.tr
 import com.gage.assistant.memory.AppLearningActions
 import com.gage.assistant.memory.MemoryRuntime
+import com.gage.assistant.record.DetailedTraces
+import com.gage.assistant.knowledge.FileRouteStore
 import com.gage.assistant.settings.ApprovalControl
 import com.gage.assistant.settings.ApprovalStore
 import com.gage.assistant.settings.FeatureFlags
-import com.gage.assistant.cap.phone.PhoneServices
-import com.gage.assistant.replay.FileRouteStore
 import com.gage.assistant.settings.ProviderStore
-import com.gage.core.run.Outbox
-import com.gage.core.run.RunStore
-import com.gage.core.usage.UsageLedger
+import com.gage.assistant.settings.modelFor
+import com.gage.assistant.settings.proactiveTarget
+import com.gage.assistant.settings.proactiveTargeted
+import com.gage.assistant.settings.ttsModel
+import com.gage.assistant.task.FileChildRunStore
 import com.gage.assistant.task.FileOutboxStore
 import com.gage.assistant.task.FileRunStateStore
 import com.gage.assistant.task.LocalChannel
+import com.gage.assistant.task.RemoteTaskHub
+import com.gage.assistant.task.ResourceScheduler
 import com.gage.assistant.task.RunRecovery
-import com.gage.assistant.task.TaskRecovery
-import com.gage.assistant.task.TriggerOutcomes
-import com.gage.assistant.task.TaskService
 import com.gage.assistant.task.TaskCenterState
+import com.gage.assistant.task.TaskEnvironment
+import com.gage.assistant.task.TaskRecovery
+import com.gage.assistant.task.TaskService
+import com.gage.assistant.task.TriggerOutcomes
+import com.gage.assistant.task.TriggerRuntime
 import com.gage.assistant.teach.TeachRuntime
-import com.gage.assistant.ui.ChatViewModel
-import com.gage.assistant.ui.TaskActions
+import com.gage.assistant.chat.ui.AttachFiles
+import com.gage.assistant.chat.ui.ChatCopy
+import com.gage.assistant.chat.ui.ChatViewModel
+import com.gage.assistant.chat.ui.TaskActions
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import com.gage.assistant.cap.web.cdp.WebDevtools
-import com.gage.assistant.cap.web.WebOwner
-import com.gage.assistant.cap.web.SiteRegistry
-import com.gage.assistant.cap.sandbox.SandboxOwner
-import com.gage.core.workspace.SandboxTree
-import com.gage.assistant.task.TaskEnvironment
-import com.gage.assistant.task.ResourceScheduler
-import com.gage.assistant.task.RemoteTaskHub
-import com.gage.assistant.task.FileChildRunStore
-import com.gage.assistant.task.TriggerRuntime
 
 /**
  * App 容器:进程里共用的服务都在这里建一份,经各自的 Owner 接口交给安卓入口(界面、服务、广播、provider),
@@ -84,6 +91,9 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     MemoryRuntime.Owner, ProviderStore.Owner, FileRouteStore.Owner, TaskRecovery.Owner,
     com.gage.assistant.settings.VoiceSettings.Owner {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** 比页面长寿的作用域:页面销毁后仍要跑完的收尾(如通话转写写回)放这里。 */
+    val appScope: CoroutineScope get() = scope
 
     /** 手机能力的服务:内置助手、共用的 shell 连接、配对、「去设置」提示。 */
     override val phone: PhoneServices by lazy { PhoneServices(this) }
@@ -110,7 +120,9 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
 
 
     /** 通话功能：设置页负责开关与凭证；CallRuntime 是本地状态与实时语音的宿主，AndroidPhoneCallPort 是交给模型的工具入口。 */
-    val calls by lazy { com.gage.assistant.calls.CallRuntime(this) }
+    private val callRuntime = lazy { com.gage.assistant.calls.CallRuntime(this) }
+    val calls by callRuntime
+    internal val runningCalls get() = if (callRuntime.isInitialized()) calls else null
     val callPort by lazy { com.gage.assistant.calls.AndroidPhoneCallPort(calls) }
 
     /** Web 控制台读的对话与运行中任务;只读,不参与任务执行。 */
@@ -153,8 +165,8 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         com.gage.assistant.settings.McpServerStore(
             java.io.File(filesDir, "settings"),
             com.gage.assistant.settings.KeystoreKeyCipher("gage-mcp-servers"),
-            stdio = com.gage.core.cap.mcp.McpStdioLauncher { workspace, argv ->
-                val process = AndroidSandbox(this, SandboxState.get(this)).openProcess(workspace, argv, null)
+            stdio = com.gage.core.cap.mcp.McpStdioLauncher { workspace, argv, environment ->
+                val process = AndroidSandbox(this, SandboxState.get(this)).openProcess(workspace, argv, null, environment)
                 object : com.gage.core.cap.mcp.McpStdioProcess {
                     override val stdin get() = process.stdin
                     override val stdout get() = process.stdout
@@ -162,6 +174,8 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                     override fun close() = process.close()
                 }
             },
+            catalog = com.gage.assistant.settings.McpCatalogAssets.load(this),
+            packageProvisioner = com.gage.assistant.mcp.McpPackageManager(AndroidSandbox(this, SandboxState.get(this))),
         )
     }
     /** 已安装的插件:zip 安装、启停与只读技能;任务开始时给技能目录一份固定快照。 */
@@ -198,7 +212,12 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     override val providers: ProviderStore by lazy {
         ProviderStore.create(this, usage, "GAGE/${BuildConfig.VERSION_NAME}", usage::providerTokensToday,
             proactiveUsage = usage::proactiveTokensToday, proactiveLimit = { FeatureFlags.get(this).proactiveDailyTokenBudget() },
-            proactiveCalls = usage::proactiveCallsToday)
+            proactiveCalls = usage::proactiveCallsToday).also { store ->
+            voiceSettings.reconcileTtsChoice(store)
+            scope.launch(Dispatchers.Main.immediate) {
+                store.providers.collect { voiceSettings.reconcileTtsChoice(store) }
+            }
+        }
     }
 
     /** 语音转文字的选择:整个进程一份,设置页改了输入框立刻看得到(两份实例互相看不到对方的 set)。 */
@@ -245,7 +264,7 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             override fun delivered(key: String) = TriggerRuntime.delivered(app, key)
             override fun actionFailed(key: String, reason: String) = TriggerRuntime.actionFailed(app, key, reason)
         }, conversations, scope, records = com.gage.assistant.record.RunStore(app).reader(), label = labels::label,
-            appLabel = { com.gage.assistant.confirm.ConfirmationNotifier.appLabel(app, it) },
+            appLabel = { com.gage.assistant.task.ConfirmationNotifier.appLabel(app, it) },
             languageTag = { com.gage.assistant.i18n.AppLanguage.resolved(app).tag },
             scheduledLocalChannel = localChannel(scheduled = true))
     }
@@ -265,13 +284,29 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     /** 对话记录:整个进程一份,任务服务、聊天界面、结果卡片的按钮共用。 */
     val conversations: ConversationStore by lazy { ConversationStore(this) }
 
+    /**
+     * 电话里还没回的请示:问题写进所属会话,主人在会话里或通知里回,先到的算数。
+     * 写会话放在一条单独的 IO 线上,问题和回答按先后落盘。
+     */
+    val ownerQuestions: com.gage.assistant.calls.OwnerQuestions by lazy {
+        val io = kotlinx.coroutines.Dispatchers.IO.limitedParallelism(1)
+        com.gage.assistant.calls.OwnerQuestions(
+            write = { id, turn -> scope.launch(io) { runCatching { conversations.append(id, turn) } } },
+            askedLine = { question, notified ->
+                tr(R.string.calls_owner_ask_line, question) + if (notified) "" else "\n" + tr(R.string.calls_owner_ask_notify_off)
+            },
+            answeredLine = { tr(R.string.calls_owner_ask_answered) },
+            withdrawnLine = { tr(R.string.calls_owner_ask_withdrawn) },
+        )
+    }
+
     /** 项目定义:整个进程一份。 */
     val projects: ProjectStore by lazy { ProjectStore(this) }
 
     /** 对话编号到工作区的解析器(不依赖 [chat] 避免循环 lazy)。 */
     val workspaceResolver: WorkspaceResolver by lazy { WorkspaceResolver(conversations, projects) }
 
-    /** 最近一次系统分享尚未发送的草稿和它的私有图片副本。 */
+    /** 系统分享尚未发送的草稿和它的私有附件副本。 */
     val sharedDrafts: SharedDraftStore by lazy { SharedDraftStore(java.io.File(filesDir, "shared-drafts")) }
 
     /** 用户自己打开的终端(按工作区):只从界面进,不交给任何任务,也不写运行记录。 */
@@ -297,6 +332,18 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             },
         )
     }
+
+    private val deskRegistry = lazy { DeskRegistry(this) }
+
+    /** 每条会话一个常驻前台:聊天页、语音通话等入口从这里拿同一个前台、它的工具执行器和背景。 */
+    val desks: DeskRegistry by deskRegistry
+
+    /**
+     * 给任务服务问的:运行 runKey 以 end 收尾时,是不是有前台正跟着这次运行、会把结局说出来(见 [DeskRegistry.reportsEnding]);
+     * 是的话任务不再自己发「任务完成」。一个前台都还没建过时不为这一问去建。
+     */
+    val deskReportsEnding: (runKey: String, end: TaskState) -> Boolean =
+        { runKey, end -> deskRegistry.isInitialized() && desks.reportsEnding(runKey, end) }
 
     /** 删对话(侧栏长按):停掉它的当前任务并删工作区(同项目对话保留共享工作区),保留定时任务。 */
     val conversationDeleter: ConversationDeleter by lazy {
@@ -415,12 +462,23 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
     internal suspend fun speak(
         text: String,
         synthesize: suspend (String) -> Unit = { words ->
-            com.gage.assistant.media.readAloud(
-                words,
-                voiceSettings,
-                model = { choice, caps -> ProviderStore.get(this).ttsModel(choice, caps) },
-                play = { voicePlayer.play(it.bytes, it.mime) },
-            )
+            val voiceModels = com.gage.assistant.voice.model.VoiceModelEnvironment.get(this)
+            if (voiceModels.tts.migrated) {
+                com.gage.assistant.media.readAloudMigrated(
+                    words,
+                    voiceSettings,
+                    this,
+                    voiceModels.tts,
+                    play = { model, requests, streaming -> voicePlayer.playRequests(model, requests, streaming) },
+                )
+            } else {
+                com.gage.assistant.media.readAloud(
+                    words,
+                    voiceSettings,
+                    model = { choice, caps -> ProviderStore.get(this).ttsModel(choice, caps) },
+                    play = { model, requests, streaming -> voicePlayer.playRequests(model, requests, streaming) },
+                )
+            }
         },
     ) = synthesize(text)
 
@@ -470,6 +528,8 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                 override fun togglePipSoundIn(conversationId: String) { taskState.run(conversationId)?.togglePipSound() }
             },
             conversations,
+            // 通话里在等主人回话时,这个对话里的下一句就是回话
+            ownerAnswer = { id, text -> ownerQuestions.answerIn(id, text) },
             followUps = followUpQueue.changes,
             serviceBusy = taskState.busy,
             appLabel = { ConfirmationNotifier.appLabel(app, it) },
@@ -485,6 +545,7 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             activeConversations = taskState.activeConversations,
             runGoal = { taskState.run(it)?.goal },
             runState = { taskState.run(it)?.state },
+            runStage = { taskState.run(it)?.takeoverStage },
             runNotes = memory.notes,
             learning = AppLearningActions(app, memory),
             memoryItems = memory.items(),
@@ -502,7 +563,10 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
                 val sandbox = AndroidSandbox(app, SandboxState.get(app))
                 val dirs = SandboxDirs(app)
                 val key = workspaceResolver.resolve(id)
-                Attachments.importInto(app, uris.map(Uri::parse), dirs.workspace(key), dirs.gate, dirs.tree, sandbox::freeBytes) { sandbox.workspaceBytes(key) }
+                val flags = FeatureFlags.get(app)
+                Attachments.importInto(app, uris.map(Uri::parse), dirs.workspace(key), dirs.gate, dirs.tree,
+                    freeBytes = sandbox::freeBytes, workspaceBytes = { sandbox.workspaceBytes(key) },
+                    limits = AttachmentLimits(flags.attachmentMaxBytes(), flags.workspaceMaxBytes()))
             },
             describeAttachments = { uris -> AttachFiles.describe(app, uris) },
             deletionImpact = conversationDeleter::impact,
@@ -513,9 +577,11 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             // 标题后面加当前界面语言的「分支」后缀;源标题太长时先截短,后缀留着
             branchTitle = { base -> ChatCopy.branchTitle(base, tr(R.string.chat_branch_title_suffix)) },
             sharedDrafts = sharedDrafts,
-            sharedDraftUri = { name ->
-                sharedDrafts.imageFile(name)?.let { file ->
-                    androidx.core.content.FileProvider.getUriForFile(app, com.gage.assistant.chat.AttachFilesProvider.authority(app.packageName), file).toString()
+            sharedDraftUri = { attachment ->
+                sharedDrafts.attachmentFile(attachment.fileName)?.let { file ->
+                    androidx.core.content.FileProvider.getUriForFile(
+                        app, com.gage.assistant.chat.AttachFilesProvider.authority(app.packageName), file, attachment.name,
+                    ).toString()
                 }.orEmpty()
             },
             teaching = { teach.blocksTasks() },
@@ -530,19 +596,51 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
             speakText = { text -> speak(text) },
             stopVoice = { voicePlayer.stop() },
             voiceFailed = voicePlayer::fail,
-            personaStore = if (FeatureFlags.get(this).persona()) personas else null,
             projectStore = projects,
             projectDeletionImpact = projectDeleter::impact,
             removeProject = { pid ->
-                conversations.list(includeArchived = true).filter { it.projectId == pid }.forEach { followUpQueue.dropConversation(it.id) }
+                projectDeleter.memberConversationIds(pid).forEach(followUpQueue::dropConversation)
                 projectDeleter.delete(pid)
             },
             workspaceResolver = workspaceResolver,
+            // 聊天走前台:和通话共用这条会话的前台与账本;没配思考模型时为 null,发出去会引导去设置
+            desk = com.gage.assistant.chat.ui.DeskChatDeps(
+                desk = { id -> desks.desk(id) },
+                executor = { id, words -> desks.executor(id, words) },
+                brain = { id ->
+                    com.gage.assistant.frontdesk.deskModel(app)?.let { model ->
+                        com.gage.core.frontdesk.LlmBrain(
+                            model,
+                            com.gage.core.frontdesk.DeskPrompt.user(
+                                spoken = false, persona = com.gage.assistant.frontdesk.deskPersona(app),
+                            ),
+                            com.gage.core.frontdesk.DeskTools.specs(com.gage.core.frontdesk.DeskToolSet.User)
+                                .map(com.gage.core.frontdesk.LlmBrain::toolSpec),
+                            background = desks.background(id),
+                            log = { Log.w("GageDesk", it) },
+                        )
+                    }
+                },
+                // 前台接的新对话不经任务那边起标题,这里按第一句话起一次;轻量模型在前,主模型兜底,用量记在这条对话上
+                title = { id, first ->
+                    kotlinx.coroutines.withContext(conversations.meter(id)) {
+                        com.gage.assistant.chat.ConversationTitler.ensure(conversations, id, first) {
+                            val session = com.gage.core.model.ModelSession.of(id)
+                            listOfNotNull(
+                                providers.modelFor(com.gage.core.model.ModelRole.Light, session),
+                                providers.modelFor(com.gage.core.model.ModelRole.Main, session),
+                            )
+                        }
+                    }
+                },
+            ),
         )
     }
 
     override fun onCreate() {
         super.onCreate()
+        // One-time legacy voice migration before any migrated consumer is initialized; a failure retains legacy behavior.
+        runCatching { migrateLegacyVoice() }
         // 上次进程在复制或绑定分享草稿途中退出时留下的临时文件;目录至多保留一份有效草稿。
         runCatching { sharedDrafts.cleanup() }
         scope.launch(Dispatchers.IO) {
@@ -630,7 +728,22 @@ class GageApp : Application(), WebOwner, SandboxOwner, TaskEnvironment.Owner, Ph
         }
     }
 
-    /** 用户重新打开 GAGE:补上退出时略过的启动工作(见 [com.gage.assistant.quit.GageQuit])。 */
+    /** One-time legacy voice migration; builds the read-only snapshot without initializing [calls]. */
+    private fun migrateLegacyVoice() {
+        val environment = com.gage.assistant.voice.model.VoiceModelEnvironment.get(this)
+        val source = com.gage.assistant.voice.model.LegacyVoiceSnapshotSource {
+            val profileStore = com.gage.assistant.calls.CallVoiceProfileStore.create(this)
+            val activeProfileId = com.gage.assistant.calls.CallSettings.create(this).state.value.activeVoiceProfileId
+            com.gage.assistant.voice.model.LegacyVoiceSnapshot(
+                speech = speech.legacySnapshot(),
+                tts = voiceSettings.legacySnapshot(),
+                realtime = profileStore.legacySnapshot(activeProfileId),
+            )
+        }
+        environment.migrateLegacy(source)
+    }
+
+    /** 用户重新打开 GAGE:补上退出时略过的启动工作(见 [com.gage.assistant.GageQuit])。 */
     fun resumeAfterQuit() {
         runRecovery.recover()
         RuntimePreparer.ensure(this)

@@ -1,7 +1,7 @@
 package com.gage.assistant.settings
 
-import com.gage.core.chatgpt.SignInException
-import com.gage.core.chatgpt.SignInFailure
+import com.gage.core.model.chatgpt.SignInException
+import com.gage.core.model.chatgpt.SignInFailure
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.awaitCancellation

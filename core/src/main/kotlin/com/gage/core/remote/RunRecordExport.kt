@@ -1,8 +1,8 @@
 package com.gage.core.remote
 
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSummary
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSummary
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull

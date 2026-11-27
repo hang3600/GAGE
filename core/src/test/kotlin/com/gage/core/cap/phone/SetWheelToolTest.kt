@@ -5,8 +5,8 @@ import com.gage.core.model.Part
 import com.gage.core.tool.FAILURE_MESSAGES
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.execute
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.WheelOutcome
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.WheelOutcome
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive

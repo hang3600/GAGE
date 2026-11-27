@@ -5,13 +5,13 @@ import com.gage.core.action.ConfirmChoice
 import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.GateReason
 import com.gage.core.agent.TaskState
-import com.gage.core.child.ChildAgentRunner
+import com.gage.core.run.ChildAgentRunner
 import com.gage.core.run.Delivery
 import com.gage.core.run.InputReceipt
 import com.gage.core.run.RunInbox
 import com.gage.core.run.RunInput
 import com.gage.core.run.RunId
-import com.gage.assistant.confirm.ConfirmationNotifier
+import com.gage.assistant.task.ConfirmationNotifier
 import com.gage.assistant.i18n.tr
 import com.gage.assistant.i18n.trPlural
 import com.gage.assistant.takeover.Takeover

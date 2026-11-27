@@ -1,19 +1,19 @@
 package com.gage.core.tool
 
-import com.gage.core.observation.ObsKind
+import com.gage.core.screen.observation.ObsKind
 import com.gage.core.model.Author
 import com.gage.core.agent.HistoryPruner
 import com.gage.core.agent.visibleReads
 import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
-import com.gage.core.vision.JvmTestImageOps
-import com.gage.core.vision.VisionService
-import com.gage.core.vision.says
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.vision.JvmTestImageOps
+import com.gage.core.screen.vision.VisionService
+import com.gage.core.screen.vision.says
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean

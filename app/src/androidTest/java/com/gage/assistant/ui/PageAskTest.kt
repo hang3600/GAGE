@@ -30,6 +30,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.gage.assistant.browser.ui.PageAskBar
+import com.gage.assistant.browser.ui.PageAskCopy
+import com.gage.assistant.browser.ui.PageAskOverlay
+import com.gage.assistant.browser.ui.PageChat
+import com.gage.assistant.chat.ui.ConversationRowContent
+import com.gage.assistant.chat.ui.DrawerConversation
 
 /**
  * 浏览器页上「问 GAGE」那一块的几种样子:平时的输入条 → 干活中的半屏面板(光边、步骤、停止)→ 你在页面上动手后收成小卡片、

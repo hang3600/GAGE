@@ -1,8 +1,8 @@
 package com.gage.assistant.task
 
-import com.gage.core.memory.MemoryItem
-import com.gage.core.memory.MemoryPersistence
-import com.gage.core.memory.MemoryStore
+import com.gage.core.learn.memory.MemoryItem
+import com.gage.core.learn.memory.MemoryPersistence
+import com.gage.core.learn.memory.MemoryStore
 import com.gage.core.model.Capabilities
 import com.gage.core.model.ChatModel
 import com.gage.core.model.Message
@@ -10,9 +10,9 @@ import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
 import com.gage.core.model.ToolSpec
-import com.gage.core.skills.PersonalSkill
-import com.gage.core.skills.PersonalSkills
-import com.gage.core.skills.SkillStatus
+import com.gage.core.learn.skills.PersonalSkill
+import com.gage.core.learn.skills.PersonalSkills
+import com.gage.core.learn.skills.SkillStatus
 
 /** 按顺序回复固定文字的模型;记下每次请求。 */
 class TextModel(vararg replies: String) : ChatModel {

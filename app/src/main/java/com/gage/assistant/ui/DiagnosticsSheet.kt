@@ -39,6 +39,7 @@ import com.gage.assistant.ui.theme.GageRadius
 import com.gage.assistant.ui.theme.GageShapes
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.gage.assistant.about.ui.AboutCopy
 
 /**
  * 诊断信息的预览:整段文字先给用户看,点「复制」才进剪贴板,点「分享」才交给系统的分享面板;什么都不会自己发出去。

@@ -10,7 +10,7 @@ import com.gage.assistant.ChineseUi
 import com.gage.assistant.GageApp
 import com.gage.assistant.R
 import com.gage.core.agent.Turn
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.assistant.mcp.McpServerState
 import com.gage.assistant.record.RunStore
 import com.gage.assistant.ui.theme.GageTheme
@@ -22,6 +22,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
+import com.gage.assistant.mcp.ui.McpScreen
+import com.gage.assistant.settings.ui.models.use
 
 /** Uses the installed app's settings and computer server with locally created run data. */
 @RunWith(AndroidJUnit4::class)

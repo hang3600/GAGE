@@ -1,7 +1,7 @@
 package com.gage.core.run
 
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import kotlinx.coroutines.CancellationException
 import java.util.concurrent.CopyOnWriteArrayList
 

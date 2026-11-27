@@ -2,7 +2,7 @@ package com.gage.assistant.memory
 
 import android.content.Context
 import com.gage.assistant.chat.ConversationStore
-import com.gage.assistant.ui.LearningActions
+import com.gage.assistant.chat.ui.LearningActions
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

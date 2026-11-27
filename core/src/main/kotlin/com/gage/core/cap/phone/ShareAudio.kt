@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
@@ -12,7 +12,7 @@ import com.gage.core.tool.ToolDef
 import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Verb
 import com.gage.core.tool.str
-import com.gage.core.uistate.action
+import com.gage.core.screen.uistate.action
 import com.gage.core.workspace.SandboxPaths
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

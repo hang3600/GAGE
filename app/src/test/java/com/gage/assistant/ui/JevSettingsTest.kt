@@ -1,12 +1,14 @@
 package com.gage.assistant.ui
 
-import com.gage.core.decision.DecisionChoice
-import com.gage.core.decision.DecisionConfig
-import com.gage.core.decision.DecisionModel
+import com.gage.core.model.decision.DecisionChoice
+import com.gage.core.model.decision.DecisionConfig
+import com.gage.core.model.decision.DecisionModel
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.*
 import org.junit.Test
+import com.gage.assistant.settings.ui.JevPreset
+import com.gage.assistant.settings.ui.testDecisionConnection
 
 class JevSettingsTest {
     @Test fun connectionProbeOnlySendsTheFixedSyntheticInputAndChecksItsAnswer() = runTest {

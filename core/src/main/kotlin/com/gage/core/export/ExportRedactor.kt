@@ -1,6 +1,6 @@
 package com.gage.core.export
 
-import com.gage.core.record.Redactor
+import com.gage.core.run.record.Redactor
 
 /**
  * 导出前脱敏。密钥样式永远按运行记录那套规则处理([Redactor.text]);

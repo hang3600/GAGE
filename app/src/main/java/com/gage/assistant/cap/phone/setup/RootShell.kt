@@ -1,7 +1,7 @@
 package com.gage.assistant.cap.phone.setup
 
-import com.gage.core.shell.SuAnswer
-import com.gage.core.shell.SuProbe
+import com.gage.core.device.shell.SuAnswer
+import com.gage.core.device.shell.SuProbe
 import java.io.File
 import java.io.InputStream
 import java.util.concurrent.CompletableFuture

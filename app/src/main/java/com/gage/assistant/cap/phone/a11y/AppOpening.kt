@@ -4,9 +4,9 @@ import android.content.Intent
 import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.AppWait
-import com.gage.core.uistate.LaunchChooser
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.AppWait
+import com.gage.core.screen.uistate.LaunchChooser
 import com.gage.assistant.cap.phone.shell.ShellService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay

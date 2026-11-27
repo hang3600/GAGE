@@ -4,12 +4,12 @@ import android.graphics.Bitmap
 import android.util.Log
 import android.view.Display
 import android.view.accessibility.AccessibilityWindowInfo
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.normalize
-import com.gage.core.userscreen.CapturedScreen
-import com.gage.core.userscreen.UserScreen
-import com.gage.core.userscreen.UserScreenText
-import com.gage.assistant.vision.BitmapImageOps
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.normalize
+import com.gage.core.screen.user.CapturedScreen
+import com.gage.core.screen.user.UserScreen
+import com.gage.core.screen.user.UserScreenText
+import com.gage.assistant.media.BitmapImageOps
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -80,7 +80,7 @@ internal object MainScreenCapture {
                     val ocr = if (snap != null && UserScreenText.needsOcr(snap)) recognize(bmp) else null
                     val (lines, fromOcr) = snap?.let {
                         UserScreenText.lines(it, ocr, top = normalize(topInset, bmp.height), bottom = normalize(bmp.height - bottomInset, bmp.height))
-                    } ?: (emptyList<com.gage.core.userscreen.ScreenLine>() to false)
+                    } ?: (emptyList<com.gage.core.screen.user.ScreenLine>() to false)
                     Result.Captured(CapturedScreen(jpeg, UserScreen("", now, pkg, label, lines = lines, fromOcr = fromOcr)))
                 } finally {
                     bmp.recycle()

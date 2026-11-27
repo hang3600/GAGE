@@ -1,6 +1,6 @@
 package com.gage.core.testing
 
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject

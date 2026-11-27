@@ -5,9 +5,9 @@ import com.gage.core.model.ChatModel
 import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
-import com.gage.core.observation.ObsKind
+import com.gage.core.screen.observation.ObsKind
 import com.gage.core.prompt.Prompts
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.PACKAGE_NAME_RE
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withTimeoutOrNull

@@ -1,15 +1,15 @@
 package com.gage.core.general
 
 import com.gage.core.agent.DO_STEPS_TOOL
-import com.gage.core.knowledge.FrontMatter
-import com.gage.core.knowledge.PERSONAL_KIND
-import com.gage.core.memory.SensitiveFilter
+import com.gage.core.learn.knowledge.FrontMatter
+import com.gage.core.learn.knowledge.PERSONAL_KIND
+import com.gage.core.learn.memory.SensitiveFilter
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.skills.PersonalSkill
-import com.gage.core.skills.PersonalSkills
-import com.gage.core.skills.SkillDrafter
-import com.gage.core.skills.SkillStatus
+import com.gage.core.learn.skills.PersonalSkill
+import com.gage.core.learn.skills.PersonalSkills
+import com.gage.core.learn.skills.SkillDrafter
+import com.gage.core.learn.skills.SkillStatus
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.Args
 import com.gage.core.tool.Risk

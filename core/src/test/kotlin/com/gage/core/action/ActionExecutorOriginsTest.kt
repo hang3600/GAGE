@@ -1,15 +1,15 @@
 package com.gage.core.action
 
 import com.gage.core.tool.execute
-import com.gage.core.guard.OperationGuards
-import com.gage.core.gate.ConfirmationGate
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.guard.OperationGuards
+import com.gage.core.safety.gate.ConfirmationGate
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.core.model.Part
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import com.gage.core.tool.FakeScreen
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -28,7 +28,7 @@ private class OneButton(label: String) : ScreenPort by FakeScreen() {
     )
     override suspend fun snapshot() = ScreenSnapshot("s1", "com.chat", shown, 1080, 2400)
     override suspend fun peek() = snapshot()
-    override suspend fun tapRef(ref: String, snapshotId: String) = com.gage.core.uistate.ActionResult.Ok(changed = true).also { taps += ref }
+    override suspend fun tapRef(ref: String, snapshotId: String) = com.gage.core.screen.uistate.ActionResult.Ok(changed = true).also { taps += ref }
 }
 
 /**

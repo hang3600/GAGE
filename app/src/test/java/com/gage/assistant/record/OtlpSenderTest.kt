@@ -1,7 +1,7 @@
 package com.gage.assistant.record
 
-import com.gage.core.record.RunEvent
-import com.gage.core.trace.TraceStore
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.trace.TraceStore
 import io.opentelemetry.proto.collector.trace.v1.ExportTracePartialSuccess
 import io.opentelemetry.proto.collector.trace.v1.ExportTraceServiceResponse
 import kotlinx.coroutines.runBlocking

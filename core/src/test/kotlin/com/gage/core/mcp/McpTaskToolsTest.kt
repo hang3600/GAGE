@@ -5,8 +5,8 @@ import com.gage.core.remote.RemoteTask
 import com.gage.core.agent.FailKind
 import com.gage.core.agent.GateReason
 import com.gage.core.agent.TaskState
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.risk.IrrevAction
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.gate.IrrevAction
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest

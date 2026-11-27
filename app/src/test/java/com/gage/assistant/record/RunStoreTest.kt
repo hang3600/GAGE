@@ -1,6 +1,6 @@
 package com.gage.assistant.record
 
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.jsonObject

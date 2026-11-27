@@ -291,7 +291,7 @@
     <string name="chat_branch_retry">اسأل مجددًا من هنا</string>
     <string name="chat_branch_attachments_readd">أعد إضافة المرفقات التي تريد تضمينها</string>
     <string name="chat_attach_unavailable">تعذّرت إضافة: %1$s. تأكد من توفر الملفات وأن حجمها ضمن الحد المسموح.</string>
-    <string name="chat_attach_too_large">%1$s: يتجاوز حد 200 MiB</string>
+    <string name="chat_attach_too_large">%1$s: يتجاوز حد %2$s</string>
     <string name="chat_attach_low_device_space">%1$s: مساحة تخزين الهاتف غير كافية؛ أفرغ بعض المساحة وحاول مجددًا</string>
     <string name="chat_attach_workspace_limit">%1$s: بلغت مساحة تخزين مساحة العمل الحد الأقصى؛ احذف ملفات من مساحة العمل وحاول مجددًا</string>
     <string name="chat_attach_io_error">%1$s: تعذّرت قراءة الملف أو نسخه؛ تأكد من توفره وحاول مجددًا</string>
@@ -355,7 +355,7 @@
     <string name="chat_example_schedule_title">اضبط تذكيرًا يوميًا</string>
     <string name="chat_example_pdf">لخّص ملف PDF الذي سأرسله في ملخص قصير</string>
     <string name="chat_example_schedule">كل صباح في الثامنة، ذكّرني بمراجعة الطقس</string>
-    <string name="chat_empty_value">قلها بجملة واحدة، وسأشغّل تطبيقاتك وأتصفح الويب وأنجزها.</string>
+    <string name="chat_empty_value">قل جملة واحدة وسأتولى الأمر على هاتفك</string>
     <string name="saved_task_save">حفظ كمهمة</string>
     <string name="task_field_add">إضافة حقل</string>
     <string name="task_field_name">اسم الحقل</string>
@@ -368,4 +368,37 @@
     <string name="chat_audio">Audio</string>
     <string name="chat_audio_play">Play</string>
     <string name="chat_audio_stop">Stop</string>
+    <string name="plus_sub_album">اختر من صورك، يمكن اختيار عدة صور</string>
+    <string name="plus_sub_files">مستندات وملفات PDF وأرشيفات</string>
+    <string name="plus_sub_device">تصفّح مجلدات هذا الهاتف</string>
+    <string name="plus_clipboard">الحافظة</string>
+    <string name="plus_sub_clipboard">الصق ما نسخته للتو</string>
+    <string name="plus_sub_teach">أظهرها مرة واحدة ليتعلّمها GAGE</string>
+    <string name="plus_sub_skills">استخدم مهارة لهذه الجولة</string>
+    <string name="plus_sub_tasks">املأ مهمة محفوظة في حقل الإدخال</string>
+    <string name="plus_sub_browser">المتصفح المدمج</string>
+    <string name="plus_skills_empty">لا توجد مهارات شخصية بعد. المهارات التي يتعلّمها GAGE من المهام المكتملة ستظهر هنا.</string>
+    <string name="plus_clipboard_empty">لا يوجد نص للصقه من الحافظة</string>
+    <string name="plus_skill_directive">استخدم مهارة «%1$s»: </string>
+    <string name="plus_reuse">المحفوظات</string>
+    <string name="plus_reuse_hint">عبارات · قوائم · مسارات</string>
+    <string name="plus_reuse_phrases">العبارات المحفوظة</string>
+    <string name="drawer_calls">مكالمات الذكاء الاصطناعي</string>
+    <!-- 空对话滚动条里的灵感示例;点了填进输入框 -->
+    <string name="chat_idea_maps">وجّهني إلى أقرب مقهى</string>
+    <string name="chat_idea_camera">افتح الكاميرا والتقط صورة</string>
+    <string name="chat_idea_sms">أرسل لأمي: وصلت إلى البيت</string>
+    <string name="chat_idea_news">ابحث عن أخبار التقنية اليوم</string>
+    <string name="chat_idea_dark">فعّل الوضع الداكن</string>
+    <string name="chat_idea_music">شغّل موسيقى هادئة</string>
+    <string name="chat_idea_email">ماذا تقول أحدث رسائل بريدي؟</string>
+    <string name="chat_idea_screenshot">اعثر على آخر لقطة شاشة</string>
+    <string name="chat_idea_meeting">أضف اجتماعًا غدًا الساعة 3 مساءً</string>
+    <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
+    <string name="chat_example_github_star_blurb">ادعم مشروع GAGE مفتوح المصدر</string>
+    <string name="chat_example_follow_blurb">تابع المطوّر وانضم إلى المحادثة</string>
+    <string name="chat_example_group_summary_blurb">ملخّص رسائل اليوم غير المقروءة في سطر</string>
+    <string name="chat_example_share_title">شارك GAGE مع صديق</string>
+    <string name="chat_example_share_blurb">انصح به من سيستفيد منه</string>
+    <string name="chat_example_share">شارك رابط مشروع GAGE https://github.com/gage/assistant مع صديق، وأخبره أنه يستطيع تشغيل الهاتف نيابةً عنه.</string>
 </resources>

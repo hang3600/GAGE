@@ -1,6 +1,6 @@
 package com.gage.assistant.skills
 
-import com.gage.core.skills.PersonalSkills
+import com.gage.core.learn.skills.PersonalSkills
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response

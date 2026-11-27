@@ -2,11 +2,11 @@ package com.gage.core.agent
 
 import com.gage.core.cap.root.RootPort
 import com.gage.core.cap.root.RootRun
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.memory.MemoryItem
-import com.gage.core.memory.MemoryPersistence
-import com.gage.core.memory.MemoryStore
-import com.gage.core.memory.UserUtterances
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.learn.memory.MemoryItem
+import com.gage.core.learn.memory.MemoryPersistence
+import com.gage.core.learn.memory.MemoryStore
+import com.gage.core.learn.memory.UserUtterances
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
@@ -15,14 +15,14 @@ import com.gage.core.cap.sandbox.SandboxStatus
 import com.gage.core.testing.PromptSurface
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.ToolDispatcher
-import com.gage.core.vision.JvmTestImageOps
-import com.gage.core.vision.VisionService
-import com.gage.core.vision.says
+import com.gage.core.screen.vision.JvmTestImageOps
+import com.gage.core.screen.vision.VisionService
+import com.gage.core.screen.vision.says
 import com.gage.core.cap.web.FakeWebPort
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.knowledge.KnowledgeStore
+import com.gage.core.learn.knowledge.KnowledgeStore
 
 /**
  * 模型能看到的全部提示词表面:每种能力组合的完整系统提示词、每个工具的定义(名字、说明、参数 schema)、
@@ -58,12 +58,12 @@ class PromptSurfaceTest {
                     FakeScreen(), visionEnabled = true, skills = GuideCatalog.loadBundled(), vision = VisionService(says(), JvmTestImageOps),
                     web = FakeWebPort(), inlineScreen = true, deepLinks = true,
                     memory = mem, utterances = UserUtterances(), sandbox = FakeSandbox(SandboxStatus.Ready(network = false)), workspace = { "w" },
-                    personalSkills = com.gage.core.skills.InMemoryPersonalSkills(),
+                    personalSkills = com.gage.core.learn.skills.InMemoryPersonalSkills(),
                     // 子任务和之前几轮的记录:之前有记过运行的一轮时才有 history_read
                     runSpec = com.gage.core.run.RunSpec(com.gage.core.run.RunId("t"), "t", "thread",
                         priorTurns = listOf(Turn("之前", "好", "succeeded", runId = "r1"))),
-                    childHost = com.gage.core.child.ChildRunHost { spec, _ ->
-                        com.gage.core.child.ChildResult(spec.id, com.gage.core.child.ChildPhase.Completed, "") },
+                    childHost = com.gage.core.run.ChildRunHost { spec, _ ->
+                        com.gage.core.run.ChildResult(spec.id, com.gage.core.run.ChildPhase.Completed, "") },
                     runRecords = NoRecords,
                 )
             }, SpeedFlags(inlineScreen = true, batchSteps = true, deepLinks = true), mem)
@@ -124,6 +124,24 @@ class PromptSurfaceTest {
         PromptSurface.check("persona/layer", com.gage.core.prompt.PersonaPrompt.layer("测试人格", "先给结论,再展开;少用感叹号。")!!)
     }
 
+    /** 改了称呼之后模型多看到、看到不一样的那几段:身份那一段、「GAGE 是 App 的名字」的说明、人格层的固定头。 */
+    @Test fun personaRenamed() {
+        val identity = SystemPrompt.identity("辉夜").substringBefore("\n\nPrinciples:")
+        val layer = com.gage.core.prompt.PersonaPrompt.layer("测试人格", "先给结论。", assistant = "辉夜")!!.substringBefore("\n\nWhat the persona may change")
+        PromptSurface.check("persona/renamed", identity + "\n\n---\n\n" + layer)
+    }
+
+    /** 带选项的人格层:固定头尾 + 选项的句子 + 用户写的。 */
+    @Test fun personaLayerWithOptions() {
+        val style = com.gage.core.prompt.PersonaStyle(
+            base = com.gage.core.prompt.PersonaStyle.Base.Crisp,
+            emoji = com.gage.core.prompt.PersonaStyle.Level.Less,
+            length = com.gage.core.prompt.PersonaStyle.Level.Less,
+            progress = com.gage.core.prompt.PersonaStyle.Level.Less,
+        )
+        PromptSurface.check("persona/layer-options", com.gage.core.prompt.PersonaPrompt.layer("测试人格", "先给结论,再展开;少用感叹号。", style)!!)
+    }
+
     @Test fun feedbackFromTools() {
         PromptSurface.check("feedback-tools", runBlocking { PromptSurfaceFeedback.tools() })
     }
@@ -132,9 +150,9 @@ class PromptSurfaceTest {
         PromptSurface.check("feedback-loop", PromptSurfaceFeedback.loop())
     }
 
-    private object NoRecords : com.gage.core.record.RunRecords {
-        override suspend fun summary(runId: String): com.gage.core.record.RunSummary? = null
-        override suspend fun events(runId: String) = emptyList<com.gage.core.record.RunEvent>()
+    private object NoRecords : com.gage.core.run.record.RunRecords {
+        override suspend fun summary(runId: String): com.gage.core.run.record.RunSummary? = null
+        override suspend fun events(runId: String) = emptyList<com.gage.core.run.record.RunEvent>()
     }
 
     /** 只回一个 finish:记下开工那次请求的系统提示词和工具。 */

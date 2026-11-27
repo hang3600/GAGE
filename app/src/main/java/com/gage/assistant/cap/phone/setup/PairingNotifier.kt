@@ -10,13 +10,13 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import com.gage.assistant.R
-import com.gage.core.shell.BuiltinShellFix
-import com.gage.core.shell.BuiltinShellStatus
-import com.gage.core.shell.PairingChannelHealth
-import com.gage.core.shell.PairingDiscovery
-import com.gage.core.shell.PhoneSetupFlow
+import com.gage.core.device.shell.BuiltinShellFix
+import com.gage.core.device.shell.BuiltinShellStatus
+import com.gage.core.device.shell.PairingChannelHealth
+import com.gage.core.device.shell.PairingDiscovery
+import com.gage.core.device.shell.PhoneSetupFlow
 import com.gage.assistant.ui.MainActivity
-import com.gage.assistant.ui.PhoneSetupCopy
+import com.gage.assistant.settings.ui.PhoneSetupCopy
 import com.gage.assistant.setup.PairingCodeReceiver
 
 /** 配对通知此刻该显示什么。 */

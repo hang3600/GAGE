@@ -32,12 +32,12 @@ import com.gage.core.proactive.NoticeSource
 import com.gage.core.proactive.NoticeTalk
 import com.gage.core.proactive.TriageConsent
 import com.gage.core.proactive.TriageTarget
-import com.gage.core.shell.ShellCommandRunner
+import com.gage.core.device.shell.ShellCommandRunner
 import com.gage.assistant.i18n.AppLanguage
 import com.gage.assistant.i18n.tr
 import com.gage.assistant.settings.FeatureFlags
 import com.gage.assistant.settings.KeystoreKeyCipher
-import com.gage.assistant.ui.classifierLanguage
+import com.gage.assistant.settings.ui.classifierLanguage
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -148,7 +148,7 @@ class ProactiveRuntime(
         digest = { _learnDigest.value },
         journalStore = NoticeJournalFile(app.filesDir, KeystoreKeyCipher(NoticeJournalFile.KEY_ALIAS)),
         digestStore = DigestFile(app.filesDir, KeystoreKeyCipher(DigestFile.KEY_ALIAS)),
-        appLabel = { com.gage.assistant.confirm.ConfirmationNotifier.appLabel(app, it) },
+        appLabel = { com.gage.assistant.task.ConfirmationNotifier.appLabel(app, it) },
         contactStore = ContactPoolFile(app.filesDir, KeystoreKeyCipher(ContactPoolFile.KEY_ALIAS)),
         purges = prefs,
         log = { Log.i(TAG, it) },
@@ -327,7 +327,7 @@ class ProactiveRuntime(
         if (!tasksMayReadNotices(_enabled.value && FeatureFlags.get(app).proactive(), _learnDigest.value, _learnLevel.value)) return null
         return object : NoticeSource {
             override val zone: java.time.ZoneId get() = java.time.ZoneId.systemDefault()
-            override fun appLabel(packageName: String) = com.gage.assistant.confirm.ConfirmationNotifier.appLabel(app, packageName)
+            override fun appLabel(packageName: String) = com.gage.assistant.task.ConfirmationNotifier.appLabel(app, packageName)
             // 等太久、存着的那份读不出、任务跑着的时候被关掉:null,工具报读不出来(不是「什么都没收到」)
             override suspend fun read(fromMs: Long, toMs: Long): NoticeView? =
                 kotlinx.coroutines.withTimeoutOrNull(NOTICES_WAIT_MS) {
@@ -637,7 +637,7 @@ class ProactiveRuntime(
 
     /** App 名按包名从系统读(不用通知里的字);时间是当天的只写几点几分。 */
     private fun talkItem(h: com.gage.core.proactive.NoticeHint, now: Long) = NoticeTalk.Item(
-        app = com.gage.assistant.confirm.ConfirmationNotifier.appLabel(app, h.packageName),
+        app = com.gage.assistant.task.ConfirmationNotifier.appLabel(app, h.packageName),
         time = DateUtils.formatSameDayTime(h.postedAtMs, now, java.text.DateFormat.SHORT, java.text.DateFormat.SHORT).toString(),
         title = h.title, text = h.text, reason = h.reason,
     )

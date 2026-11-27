@@ -4,8 +4,8 @@ import com.gage.core.assembly.allTools
 import com.gage.core.assembly.knownToolNames
 import com.gage.core.assembly.knownTools
 import com.gage.core.assembly.legacyNames
-import com.gage.core.knowledge.KnowledgeIndex
-import com.gage.core.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.KnowledgeIndex
+import com.gage.core.learn.knowledge.GuideCatalog
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import com.gage.core.tool.Verb

@@ -16,7 +16,7 @@ import com.gage.core.cap.web.cdp.CdpDiscovery
 import com.gage.core.cap.web.cdp.CdpSession
 import com.gage.core.cap.web.cdp.CdpTransport
 import com.gage.core.cap.web.cdp.evaluate
-import com.gage.core.shell.DevtoolsSocket
+import com.gage.core.device.shell.DevtoolsSocket
 import com.gage.core.cap.web.WebUrlPolicy
 import android.os.ParcelFileDescriptor
 import com.gage.assistant.cap.web.WebHost

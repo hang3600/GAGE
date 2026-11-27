@@ -1,11 +1,11 @@
 package com.gage.core.cap.web
 
 import com.gage.core.tool.Entry
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.uistate.dialogJson
+import com.gage.core.screen.uistate.dialogJson
 import com.gage.core.tool.ArgError
 import com.gage.core.tool.Args
 import com.gage.core.tool.EvidenceLog
@@ -26,9 +26,9 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.put
-import com.gage.core.uistate.session
-import com.gage.core.uistate.DwellStop
-import com.gage.core.uistate.dwellStopped
+import com.gage.core.screen.uistate.session
+import com.gage.core.screen.uistate.DwellStop
+import com.gage.core.screen.uistate.dwellStopped
 
 /** 打开网页。跳 App 的链接(含应用商店的网页链接)不在内置浏览器里打开。 */
 internal object Navigate : WebTool {

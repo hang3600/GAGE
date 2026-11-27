@@ -1,6 +1,6 @@
 package com.gage.core.general
 
-import com.gage.core.memory.ProfileChange
+import com.gage.core.learn.memory.ProfileChange
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.ArgError

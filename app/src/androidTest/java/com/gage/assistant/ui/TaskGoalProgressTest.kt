@@ -15,6 +15,10 @@ import com.gage.assistant.ui.theme.GageTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.gage.assistant.chat.ui.ChatViewModel
+import com.gage.assistant.chat.ui.Exchange
+import com.gage.assistant.chat.ui.ExchangeStatus
+import com.gage.assistant.chat.ui.WorkBlock
 
 @RunWith(AndroidJUnit4::class)
 class TaskGoalProgressTest {

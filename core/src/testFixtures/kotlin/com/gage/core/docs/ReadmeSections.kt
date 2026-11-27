@@ -1,7 +1,7 @@
 package com.gage.core.docs
 
-import com.gage.core.knowledge.IndexEntry
-import com.gage.core.knowledge.KnowledgeIndex
+import com.gage.core.learn.knowledge.IndexEntry
+import com.gage.core.learn.knowledge.KnowledgeIndex
 import java.io.File
 
 /**

@@ -29,7 +29,7 @@ import com.gage.core.self.SelfResult
 import com.gage.core.self.SelfScreen
 import com.gage.core.self.SelfSite
 import com.gage.core.self.SelfStatus
-import com.gage.core.shell.BuiltinShellStatus
+import com.gage.core.device.shell.BuiltinShellStatus
 import com.gage.core.cap.web.WebUrlPolicy
 import com.gage.assistant.settings.AccessibilityState
 import com.gage.assistant.settings.FeatureFlags

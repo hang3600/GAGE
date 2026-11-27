@@ -16,7 +16,7 @@ import com.gage.core.proactive.TriageDecision
 import com.gage.core.proactive.TriageMark
 import com.gage.core.proactive.TriagePlanner
 import com.gage.core.proactive.TriageTarget
-import com.gage.core.usage.ProactiveBudget
+import com.gage.core.model.usage.ProactiveBudget
 import java.time.ZoneOffset
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi

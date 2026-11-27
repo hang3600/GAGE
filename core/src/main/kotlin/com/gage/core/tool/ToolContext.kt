@@ -1,20 +1,20 @@
 package com.gage.core.tool
 
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.memory.Change
-import com.gage.core.memory.MemoryStore
-import com.gage.core.memory.ProfileStore
-import com.gage.core.memory.UserUtterances
-import com.gage.core.vision.ImageOps
-import com.gage.core.vision.VisionService
-import com.gage.core.visual.Shots
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.learn.memory.Change
+import com.gage.core.learn.memory.MemoryStore
+import com.gage.core.learn.memory.ProfileStore
+import com.gage.core.learn.memory.UserUtterances
+import com.gage.core.screen.vision.ImageOps
+import com.gage.core.screen.vision.VisionService
+import com.gage.core.screen.visual.Shots
 import com.gage.core.capability.CapabilityKey
-import com.gage.core.knowledge.BundledScripts
+import com.gage.core.learn.knowledge.BundledScripts
 import com.gage.core.trigger.Scheduled
 import com.gage.core.trigger.TriggerDefinition
 import com.gage.core.trigger.ScheduleAdmin
-import com.gage.core.child.ChildRunHost
+import com.gage.core.run.ChildRunHost
 import com.gage.core.run.RunSpec
 
 /** 本任务的配置(模型、技能、记忆、开关);能力各自的端口与开关在能力里。 */
@@ -37,13 +37,13 @@ internal class ToolConfig(
     val runSpec: RunSpec? = null,
     val childHost: ChildRunHost? = null,
     /** 这个对话里用户发来的屏幕;没有时不提供 view_user_screen。 */
-    val userScreens: com.gage.core.userscreen.UserScreenSource? = null,
+    val userScreens: com.gage.core.screen.user.UserScreenSource? = null,
     /** 用户的个人技能;给了(且有技能目录、用户本次说的话)才提供 skill_save。 */
-    val personalSkills: com.gage.core.skills.PersonalSkills? = null,
+    val personalSkills: com.gage.core.learn.skills.PersonalSkills? = null,
     /** 改 GAGE 自己设置的白名单入口;为空(用户没允许)时不提供 settings_list、settings_set。 */
-    val selfConfig: com.gage.core.settings.SelfConfig? = null,
+    val selfConfig: com.gage.core.self.SelfConfig? = null,
     /** 存下的运行记录;给了、而这个对话之前有记过运行的轮次时提供 history_read。 */
-    val runRecords: com.gage.core.record.RunRecords? = null,
+    val runRecords: com.gage.core.run.record.RunRecords? = null,
     /** 用户配置并启用的网页搜索;为空时不提供 web_search。 */
     val webSearch: com.gage.core.search.WebSearch? = null,
     /** 读 GAGE 自己的状态;只对手机上、有用户的 UI 主任务给。 */
@@ -53,7 +53,7 @@ internal class ToolConfig(
     /** Save a captured PNG in this task's workspace; screen tools do not depend on the sandbox capability. */
     val saveScreenshot: (suspend (String, ByteArray) -> String)? = null,
     /** 跨会话任务摘要;给了才提供 task_memory_search / task_memory_timeline / task_memory_step。 */
-    val taskMemory: com.gage.core.memory.TaskMemoryStore? = null,
+    val taskMemory: com.gage.core.learn.memory.TaskMemoryStore? = null,
     /** 这两天的通知原文和存着的各天、各周、各月的归纳(主动能力攒下的);给了才提供 notices_read。 */
     val notices: com.gage.core.proactive.NoticeSource? = null,
 )
@@ -88,6 +88,10 @@ internal class ToolContext(
     var appOpened = false
     /** 本次调用的编号;页面脚本里的动作按它编号。 */
     var callId = ""
+    /** 这次调用走到了哪个外部 MCP 连接器(配置里的名字);只在分发进入 MCP 操作期间非空,进运行记录。 */
+    var mcpConnector: String? = null
+    /** MCP 调用开始时通知一次(界面把任务标成「正在调用 X MCP」);返回的闭包在调用结束时收回。 */
+    var onMcpCallStarted: ((String) -> (() -> Unit))? = null
     /** 自己不动界面的工具(页面脚本)里的动作经它回到执行入口;只读调用、测试里不给时里面的动作一律不做。 */
     var sub: SubActions? = null
     /** 自身工具的当次同意;由 AgentLoop 把等用户回答的那条路接进来,测试里换成假实现。 */
@@ -128,7 +132,7 @@ internal class ToolContext(
     /** 这次调用里能力为节奏有意停下的时间(见 [ToolExecution.waitMs]);能力在停下时往上加,分发器每次调用清零后交进结果。 */
     var pacedWaitMs = 0L
 
-    /** 这次调用里停留时轻轻滚了几下页面(见 [com.gage.core.uistate.IdleScroll]);和 [pacedWaitMs] 一样每次调用清零,只进运行记录。 */
+    /** 这次调用里停留时轻轻滚了几下页面(见 [com.gage.core.screen.uistate.IdleScroll]);和 [pacedWaitMs] 一样每次调用清零,只进运行记录。 */
     var idleScrolls = 0
 }
 

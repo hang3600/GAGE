@@ -3,12 +3,12 @@ name: Feishu connector
 on:
   pull_request:
     paths:
-      - 'tools/gage-feishu/**'
+      - 'companions/gage-feishu/**'
       - '.github/workflows/feishu-connector.yml'
   push:
     branches: [main]
     paths:
-      - 'tools/gage-feishu/**'
+      - 'companions/gage-feishu/**'
       - '.github/workflows/feishu-connector.yml'
 
 permissions:
@@ -28,5 +28,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install ./tools/gage-feishu
-      - run: python -m unittest discover -s tools/gage-feishu/tests -v
+      - run: python -m pip install ./companions/gage-feishu
+      - run: python -m unittest discover -s companions/gage-feishu/tests -v

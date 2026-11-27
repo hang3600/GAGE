@@ -1,7 +1,7 @@
 package com.gage.assistant.cap.web
 
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenSnapshot
 import com.gage.core.cap.web.DownloadInfo
 import com.gage.core.cap.web.EvalJs
 import com.gage.core.cap.web.NavResult
@@ -96,7 +96,7 @@ class LazyWebPortTest {
 
     @Test
     fun interactionsWaitForTheFirstNavigation() = runTest {
-        val combo = com.gage.core.uistate.CdpKeys.parseCombo("Escape")!!
+        val combo = com.gage.core.screen.uistate.CdpKeys.parseCombo("Escape")!!
         val at = com.gage.core.cap.web.WebPoint.Xy(1, 1)
         assertEquals("no_tab_open", (lazy.hover(at) as ActionResult.Failed).reason)
         assertEquals("no_tab_open", (lazy.pressCombo(combo) as ActionResult.Failed).reason)

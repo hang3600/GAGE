@@ -1,9 +1,9 @@
 package com.gage.assistant.settings
 
-import com.gage.core.access.AppAccessPolicy
-import com.gage.core.access.AppAccessState
-import com.gage.core.access.AppCategory
-import com.gage.core.access.AppClassification
+import com.gage.core.device.access.AppAccessPolicy
+import com.gage.core.device.access.AppAccessState
+import com.gage.core.device.access.AppCategory
+import com.gage.core.device.access.AppClassification
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption

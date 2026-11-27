@@ -9,7 +9,7 @@ import androidx.webkit.WebViewAssetLoader
 import com.gage.core.cap.web.cdp.CdpSession
 import com.gage.core.cap.web.cdp.dispatchMouseEvent
 import com.gage.core.cap.web.cdp.evaluate
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.assistant.cap.phone.PhoneServices
 import com.gage.assistant.cap.web.cdp.WebDevtools
 import kotlinx.coroutines.Dispatchers

@@ -1,7 +1,7 @@
 package com.gage.assistant.capsule
 
-import com.gage.core.userscreen.CapturedScreen
-import com.gage.core.userscreen.UserScreen
+import com.gage.core.screen.user.CapturedScreen
+import com.gage.core.screen.user.UserScreen
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

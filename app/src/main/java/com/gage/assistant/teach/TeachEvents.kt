@@ -1,8 +1,8 @@
 package com.gage.assistant.teach
 
 import android.view.accessibility.AccessibilityEvent
-import com.gage.core.teach.TeachEventKind
-import com.gage.core.teach.TeachObservation
+import com.gage.core.learn.teach.TeachEventKind
+import com.gage.core.learn.teach.TeachObservation
 
 /** 把一次无障碍事件抄成纯数据。不保留节点，也不在这里写日志。 */
 object TeachEvents {

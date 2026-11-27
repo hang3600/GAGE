@@ -1,7 +1,7 @@
 package com.gage.core.model
 
-import com.gage.core.trace.TraceCall
-import com.gage.core.usage.ModelHttpAttempts
+import com.gage.core.run.trace.TraceCall
+import com.gage.core.model.usage.ModelHttpAttempts
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.serialization.json.*
 import okhttp3.MediaType.Companion.toMediaType

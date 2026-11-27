@@ -1,14 +1,14 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.KnowledgeEntry
-import com.gage.core.knowledge.KnowledgeStore
-import com.gage.core.knowledge.Link
-import com.gage.core.knowledge.Surface
-import com.gage.core.knowledge.UNAVAILABLE_TOOLS_NOTE
+import com.gage.core.learn.knowledge.KnowledgeEntry
+import com.gage.core.learn.knowledge.KnowledgeStore
+import com.gage.core.learn.knowledge.Link
+import com.gage.core.learn.knowledge.Surface
+import com.gage.core.learn.knowledge.UNAVAILABLE_TOOLS_NOTE
 import com.gage.core.model.Message
 import com.gage.core.model.Part
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
 import com.gage.core.tool.FakeScreen
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals

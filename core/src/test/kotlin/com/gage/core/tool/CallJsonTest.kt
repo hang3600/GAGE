@@ -1,6 +1,6 @@
 package com.gage.core.tool
 
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.Place
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject

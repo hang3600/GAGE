@@ -1,17 +1,17 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.GuideCatalog
+import com.gage.core.learn.knowledge.GuideCatalog
 import com.gage.core.model.Message
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.model.StopReason
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
-import com.gage.core.skills.InMemoryPersonalSkills
-import com.gage.core.skills.PersonalSkill
-import com.gage.core.skills.SkillStatus
-import com.gage.core.skills.personalSkill
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
+import com.gage.core.learn.skills.InMemoryPersonalSkills
+import com.gage.core.learn.skills.PersonalSkill
+import com.gage.core.learn.skills.SkillStatus
+import com.gage.core.learn.skills.personalSkill
 import com.gage.core.tool.FakeScreen
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

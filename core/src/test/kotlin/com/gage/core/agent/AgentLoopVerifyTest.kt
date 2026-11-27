@@ -10,12 +10,12 @@ import com.gage.core.model.Role
 import com.gage.core.model.StopReason
 import com.gage.core.model.ToolSpec
 import com.gage.core.prompt.Feedback
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
-import com.gage.core.uistate.ActionResult
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
+import com.gage.core.screen.uistate.ActionResult
 import com.gage.core.testing.answerReply
 import com.gage.core.tool.FakeScreen
-import com.gage.core.verify.Verifier
+import com.gage.core.safety.verify.Verifier
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
@@ -147,8 +147,8 @@ class AgentLoopVerifyTest {
         lateinit var l: AgentLoop
         var seen: TaskState? = null
         val base = FakeScreen()
-        val screen = object : com.gage.core.uistate.ScreenPort by base {
-            override suspend fun snapshot(): com.gage.core.uistate.ScreenSnapshot = base.snapshot().also { if (seen == null) seen = l.state.value }
+        val screen = object : com.gage.core.screen.uistate.ScreenPort by base {
+            override suspend fun snapshot(): com.gage.core.screen.uistate.ScreenSnapshot = base.snapshot().also { if (seen == null) seen = l.state.value }
         }
         val main = FakeModel(ModelReply(listOf(Part.Text("先看看首页"), call("phone_observe")), StopReason.ToolUse, null), text(GROUNDED))
         l = AgentLoop(main, toolDispatcher(screen), "BASE", verifier = Verifier(FakeModel(), null))

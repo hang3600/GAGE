@@ -1,8 +1,8 @@
 package com.gage.assistant.task
 
 import com.gage.core.agent.TaskState
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSummary
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSummary
 import com.gage.core.remote.RemoteTask
 import com.gage.core.remote.RunExportLookup
 import com.gage.core.remote.RunRecordExport

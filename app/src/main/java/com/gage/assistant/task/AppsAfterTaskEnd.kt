@@ -2,7 +2,7 @@ package com.gage.assistant.task
 
 import android.util.Log
 import com.gage.assistant.cap.phone.shell.AppsAfterTask
-import com.gage.core.uistate.AfterTaskMarks
+import com.gage.core.screen.uistate.AfterTaskMarks
 import com.gage.assistant.shell.IGageShell
 
 /**

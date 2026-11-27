@@ -1,10 +1,10 @@
 package com.gage.assistant.task
 
 import com.gage.core.agent.TaskState
-import com.gage.core.knowledge.GuideCatalog
-import com.gage.core.memory.MemoryExtractor
-import com.gage.core.memory.MemoryKind
-import com.gage.core.memory.MemorySource
+import com.gage.core.learn.knowledge.GuideCatalog
+import com.gage.core.learn.memory.MemoryExtractor
+import com.gage.core.learn.memory.MemoryKind
+import com.gage.core.learn.memory.MemorySource
 import com.gage.assistant.settings.MemorySwitches
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -16,7 +16,7 @@ class RunLearningMemoryTest {
     private val catalog = GuideCatalog.loadBundled()
     private val extractJson = """{"ops":[{"op":"add","kind":"preference","content":"用户点外卖不要香菜","quote":"以后都不要香菜"}]}"""
 
-    private fun aftermath(utterances: List<String>, saved: List<com.gage.core.memory.Change> = emptyList()) = RunAftermath(
+    private fun aftermath(utterances: List<String>, saved: List<com.gage.core.learn.memory.Change> = emptyList()) = RunAftermath(
         "conv-1", "run-1", "点外卖", TaskState.Succeeded("ok"), utterances, saved, listOf("x"), emptySet(), knownTools(), events = { emptyList() },
     )
 
@@ -76,14 +76,14 @@ class RunLearningMemoryTest {
     // 这次任务用工具读过通知:和读过网页一样,不自动从用户这次说的话里提取记忆
     @Test fun aRunThatReadNotificationsIsNotMinedForMemory() {
         val model = TextModel(extractJson)
-        val read = com.gage.core.record.RunEvent.Activity(0, 1, "observe", com.gage.core.general.NOTICES_READ)
+        val read = com.gage.core.run.record.RunEvent.Activity(0, 1, "observe", com.gage.core.general.NOTICES_READ)
         runBlocking {
             RunLearning(MemorySwitches(), memoryStore(), MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("好,就按他说的,以后都不要香菜")).copy(events = { listOf(read) }))
         }
         assertTrue(model.requests.isEmpty())
         // 别的只读工具不受影响
-        val other = com.gage.core.record.RunEvent.Activity(0, 1, "observe", "history_read")
+        val other = com.gage.core.run.record.RunEvent.Activity(0, 1, "observe", "history_read")
         runBlocking {
             RunLearning(MemorySwitches(), memoryStore(), MapSkills(), catalog, MemoryExtractor(model), null, { "d" })
                 .learn(aftermath(listOf("点外卖,以后都不要香菜")).copy(events = { listOf(other) }))
@@ -96,20 +96,20 @@ class RunLearningMemoryTest {
     @Test fun aRunGivenNotificationContextIsNotMinedForMemory() = runBlocking {
         fun run(observed: String?): Int {
             val store = memoryStore()
-            val utterances = com.gage.core.memory.UserUtterances()
-            val events = mutableListOf<com.gage.core.record.RunEvent>()
+            val utterances = com.gage.core.learn.memory.UserUtterances()
+            val events = mutableListOf<com.gage.core.run.record.RunEvent>()
             val screen = java.lang.reflect.Proxy.newProxyInstance(
-                com.gage.core.uistate.ScreenPort::class.java.classLoader, arrayOf(com.gage.core.uistate.ScreenPort::class.java),
+                com.gage.core.screen.uistate.ScreenPort::class.java.classLoader, arrayOf(com.gage.core.screen.uistate.ScreenPort::class.java),
             ) { _, m, _ ->
                 when {
-                    m.name == "getAppAccess" -> com.gage.core.access.AppAccessPolicy.ALLOW
+                    m.name == "getAppAccess" -> com.gage.core.device.access.AppAccessPolicy.ALLOW
                     m.returnType == Boolean::class.javaPrimitiveType -> false
                     else -> error("Unexpected screen access: ${m.name}")
                 }
-            } as com.gage.core.uistate.ScreenPort
+            } as com.gage.core.screen.uistate.ScreenPort
             val dispatcher = com.gage.core.assembly.toolDispatcher(screen, memory = store, utterances = utterances)
             val agent = com.gage.core.agent.AgentLoop(TextModel("好的"), dispatcher, "base", memory = store, observed = observed,
-                sink = object : com.gage.core.record.RunSink { override fun event(e: com.gage.core.record.RunEvent) { events += e } })
+                sink = object : com.gage.core.run.record.RunSink { override fun event(e: com.gage.core.run.record.RunEvent) { events += e } })
             val goal = "好,就按他说的,以后都不要香菜"
             val end = runBlocking { agent.run(goal, emptyList()) }
             assertTrue(end is TaskState.Succeeded)

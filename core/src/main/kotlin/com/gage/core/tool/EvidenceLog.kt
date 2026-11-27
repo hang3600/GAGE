@@ -1,9 +1,9 @@
 package com.gage.core.tool
 
-import com.gage.core.observation.ObsForm
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.verify.EvidenceLedger
+import com.gage.core.screen.observation.ObsForm
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.safety.verify.EvidenceLedger
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 

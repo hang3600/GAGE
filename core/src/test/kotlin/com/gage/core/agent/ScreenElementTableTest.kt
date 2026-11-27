@@ -2,8 +2,8 @@ package com.gage.core.agent
 
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.model.*
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.testing.*
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.*

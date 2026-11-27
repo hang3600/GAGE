@@ -1,8 +1,8 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.ChannelFacts
-import com.gage.core.knowledge.KnowledgeStore
-import com.gage.core.knowledge.entry
+import com.gage.core.learn.knowledge.ChannelFacts
+import com.gage.core.learn.knowledge.KnowledgeStore
+import com.gage.core.learn.knowledge.entry
 import com.gage.core.model.Message
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part

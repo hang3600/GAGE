@@ -1,13 +1,13 @@
 package com.gage.core.action
 
-import com.gage.core.gate.ConfirmationGate
-import com.gage.core.gate.ConfirmationRequest
-import com.gage.core.risk.IrrevAction
-import com.gage.core.gate.Irreversible
-import com.gage.core.gate.IrreversibleDetector
-import com.gage.core.gate.Permit
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.interfaces
+import com.gage.core.safety.gate.ConfirmationGate
+import com.gage.core.safety.gate.ConfirmationRequest
+import com.gage.core.safety.gate.IrrevAction
+import com.gage.core.safety.gate.Irreversible
+import com.gage.core.safety.gate.IrreversibleDetector
+import com.gage.core.safety.gate.Permit
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.interfaces
 import com.gage.core.tool.ToolDispatcher
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

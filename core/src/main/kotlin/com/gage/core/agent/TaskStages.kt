@@ -1,12 +1,12 @@
 package com.gage.core.agent
 
-import com.gage.core.knowledge.KnowledgeEntry
+import com.gage.core.learn.knowledge.KnowledgeEntry
 import com.gage.core.model.Author
 import com.gage.core.model.ChatModel
 import com.gage.core.model.Message
 import com.gage.core.model.Part
 import com.gage.core.model.Role
-import com.gage.core.observation.PlaceKind
+import com.gage.core.screen.observation.PlaceKind
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ToolExecution

@@ -1,7 +1,7 @@
 package com.gage.core.tool
 
 import com.gage.core.net.UrlHost
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.Place
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject

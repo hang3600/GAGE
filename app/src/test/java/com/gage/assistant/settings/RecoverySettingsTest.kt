@@ -1,9 +1,9 @@
 package com.gage.assistant.settings
 
 import android.content.SharedPreferences
-import com.gage.core.shell.RecoveryCapability
-import com.gage.core.shell.RecoveryConsent
-import com.gage.core.shell.RestoreOutcome
+import com.gage.core.device.shell.RecoveryCapability
+import com.gage.core.device.shell.RecoveryConsent
+import com.gage.core.device.shell.RestoreOutcome
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue

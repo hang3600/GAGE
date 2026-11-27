@@ -12,7 +12,7 @@ import com.gage.core.proactive.TriagePlan
 import com.gage.core.proactive.TriagePlanner
 import com.gage.core.proactive.TriageResult
 import com.gage.core.proactive.TriageTarget
-import com.gage.core.usage.ProactiveBudget
+import com.gage.core.model.usage.ProactiveBudget
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart

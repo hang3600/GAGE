@@ -1,16 +1,16 @@
 package com.gage.core.action
 
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.guard.OperationGuards
 import com.gage.core.model.Part
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.execute
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals

@@ -1,6 +1,6 @@
 package com.gage.core.cap.web
 
-import com.gage.core.uistate.PageDialog
+import com.gage.core.screen.uistate.PageDialog
 
 /** 页面弹框的回话:浏览器等着这一句才让页面接着跑。各实现只会被调用一次。 */
 interface DialogReply {

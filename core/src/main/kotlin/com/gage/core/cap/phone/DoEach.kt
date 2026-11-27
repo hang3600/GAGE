@@ -11,8 +11,8 @@ import com.gage.core.tool.ToolContext
 import com.gage.core.tool.ToolDef
 import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Verb
-import com.gage.core.uistate.session
-import com.gage.core.uistate.screenAttempt
+import com.gage.core.screen.uistate.session
+import com.gage.core.screen.uistate.screenAttempt
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject

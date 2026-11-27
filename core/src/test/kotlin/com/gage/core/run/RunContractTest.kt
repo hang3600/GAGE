@@ -11,8 +11,8 @@ import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.StopReason
 import com.gage.core.model.ToolSpec
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.tool.FakeScreen
 import com.gage.core.assembly.toolDispatcher
 import kotlinx.coroutines.runBlocking

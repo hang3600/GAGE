@@ -1,6 +1,6 @@
 package com.gage.assistant.cap.phone.shell
 
-import com.gage.core.uistate.SystemAction
+import com.gage.core.screen.uistate.SystemAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

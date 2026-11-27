@@ -1,6 +1,6 @@
 package com.gage.core.agent
 
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 
 /**
  * GAGE 自己写进对话的一轮「通知提醒」(主动能力):用户点开提醒时,GAGE 把挑出来的几条通知列成一条消息。

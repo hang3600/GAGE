@@ -1,8 +1,8 @@
 package com.gage.core.agent
 
-import com.gage.core.guard.DIAGNOSTIC_VERBS
-import com.gage.core.observation.Place
-import com.gage.core.observation.PlaceKind
+import com.gage.core.safety.guard.DIAGNOSTIC_VERBS
+import com.gage.core.screen.observation.Place
+import com.gage.core.screen.observation.PlaceKind
 import com.gage.core.prompt.Feedback
 import com.gage.core.tool.Verb
 

@@ -1,6 +1,6 @@
 package com.gage.core.cap.phone.sms
 
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ScreenSnapshot
 
 /** Only status crosses the host boundary. SMS text, sender, account and code stay on device. */
 interface SmsLoginPort {

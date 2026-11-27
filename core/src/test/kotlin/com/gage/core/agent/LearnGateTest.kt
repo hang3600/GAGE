@@ -1,6 +1,6 @@
 package com.gage.core.agent
 
-import com.gage.core.userscreen.UserScreenMessage
+import com.gage.core.screen.user.UserScreenMessage
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

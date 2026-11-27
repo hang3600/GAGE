@@ -6,9 +6,9 @@ import android.content.ContentUris
 import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.CalendarContract
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.SystemAction
-import com.gage.core.uistate.SystemActionResult
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.SystemAction
+import com.gage.core.screen.uistate.SystemActionResult
 import java.util.TimeZone
 
 /**

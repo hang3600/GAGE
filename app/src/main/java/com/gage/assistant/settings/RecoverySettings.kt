@@ -2,12 +2,12 @@ package com.gage.assistant.settings
 
 import android.content.Context
 import android.content.SharedPreferences
-import com.gage.core.shell.A11yLoss
-import com.gage.core.shell.A11yLossRecord
-import com.gage.core.shell.RecoveryCapability
-import com.gage.core.shell.RecoveryConsent
-import com.gage.core.shell.RecoveryConsentStore
-import com.gage.core.shell.RestoreOutcome
+import com.gage.core.device.shell.A11yLoss
+import com.gage.core.device.shell.A11yLossRecord
+import com.gage.core.device.shell.RecoveryCapability
+import com.gage.core.device.shell.RecoveryConsent
+import com.gage.core.device.shell.RecoveryConsentStore
+import com.gage.core.device.shell.RestoreOutcome
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

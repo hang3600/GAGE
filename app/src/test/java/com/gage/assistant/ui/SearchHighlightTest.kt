@@ -2,6 +2,7 @@ package com.gage.assistant.ui
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.gage.assistant.chat.ui.matchRanges
 
 class SearchHighlightTest {
     @Test fun findsEveryOccurrenceIgnoringCase() {

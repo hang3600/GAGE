@@ -1,6 +1,6 @@
 package com.gage.core.cap.web
 
-import com.gage.core.record.Redactor
+import com.gage.core.run.record.Redactor
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive

@@ -8,7 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.assistant.ChineseUi
 import com.gage.assistant.GageApp
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.assistant.record.RunStore
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -21,6 +21,9 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
 import java.util.concurrent.TimeUnit
+import com.gage.assistant.settings.ui.models.use
+import com.gage.assistant.task.ui.RunTimelineScreen
+import com.gage.assistant.task.ui.RunTimelineViewModel
 
 @RunWith(AndroidJUnit4::class)
 class OtlpSendDeviceTest {

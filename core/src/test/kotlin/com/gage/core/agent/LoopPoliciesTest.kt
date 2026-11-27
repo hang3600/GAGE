@@ -1,9 +1,9 @@
 package com.gage.core.agent
 
-import com.gage.core.observation.Place
+import com.gage.core.screen.observation.Place
 import com.gage.core.tool.placeAfter
-import com.gage.core.guard.GuardVerdict
-import com.gage.core.guard.Severity
+import com.gage.core.safety.guard.GuardVerdict
+import com.gage.core.safety.guard.Severity
 import com.gage.core.model.ModelError
 import com.gage.core.model.ToolSpec
 import com.gage.core.prompt.Feedback

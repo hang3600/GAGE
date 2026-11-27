@@ -55,10 +55,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gage.assistant.R
 import com.gage.assistant.i18n.tr
-import com.gage.assistant.ui.ChatCopy
-import com.gage.assistant.ui.Spinner
-import com.gage.assistant.ui.VoiceCopy
-import com.gage.assistant.ui.VoiceWave
+import com.gage.assistant.chat.ui.ChatCopy
+import com.gage.assistant.chat.ui.Spinner
+import com.gage.assistant.voice.ui.VoiceCopy
+import com.gage.assistant.voice.ui.VoiceWave
 import com.gage.assistant.ui.theme.GageIcons
 import com.gage.assistant.ui.theme.GageTheme
 import com.gage.assistant.voice.HoldToTalk
@@ -481,7 +481,7 @@ private fun Panel(talk: CapsuleTalk, state: HoldToTalk.State, below: Boolean) {
             val modifier = Modifier.fillMaxWidth().padding(top = 10.dp).heightIn(min = 52.dp).alpha(if (cancel) 0.4f else 1f)
             if (heard.isEmpty()) Text(ghost, modifier, style = style, color = c.ink3, maxLines = 5, overflow = TextOverflow.Ellipsis)
             // 字太多时去掉前面说完的整句,最新的字一直看得见(和输入框同一套)
-            else com.gage.assistant.ui.HeardText(listening?.stable.orEmpty(), listening?.tail.orEmpty(), style, maxLines = 5, modifier)
+            else com.gage.assistant.voice.ui.HeardText(listening?.stable.orEmpty(), listening?.tail.orEmpty(), style, maxLines = 5, modifier)
         }
         if (!converting) {
             Box(Modifier.fillMaxWidth().padding(top = 8.dp), contentAlignment = Alignment.Center) {

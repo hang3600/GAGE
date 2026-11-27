@@ -1,9 +1,9 @@
 package com.gage.core.action
 
-import com.gage.core.risk.IrrevAction
-import com.gage.core.gate.Irreversible
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.safety.gate.IrrevAction
+import com.gage.core.safety.gate.Irreversible
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import org.junit.Assert.assertEquals

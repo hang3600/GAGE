@@ -1,7 +1,7 @@
 package com.gage.assistant.settings
 
 import com.gage.assistant.about.Diagnostics
-import com.gage.core.chatgpt.SignInException
+import com.gage.core.model.chatgpt.SignInException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job

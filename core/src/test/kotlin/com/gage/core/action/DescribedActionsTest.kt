@@ -2,19 +2,19 @@ package com.gage.core.action
 
 import com.gage.core.assembly.toolDispatcher
 import com.gage.core.cap.web.FakeWebPort
-import com.gage.core.gate.ConfirmationGate
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.gate.ConfirmationGate
+import com.gage.core.safety.guard.OperationGuards
 import com.gage.core.model.Part
-import com.gage.core.record.RunSink
-import com.gage.core.risk.IrrevAction
+import com.gage.core.run.record.RunSink
+import com.gage.core.safety.gate.IrrevAction
 import com.gage.core.testing.button
 import com.gage.core.testing.field
 import com.gage.core.tool.FakeScreen
 import com.gage.core.tool.execute
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.PageDialog
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.PageDialog
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -41,7 +41,7 @@ private class Shop : ScreenPort by FakeScreen() {
 
 /** 按描述指目标:先在此刻那一屏里换成编号,之后判定、审批、执行和按编号的一样;对不上就不做。 */
 class DescribedActionsTest {
-    private val sink = object : RunSink { override fun event(e: com.gage.core.record.RunEvent) {} }
+    private val sink = object : RunSink { override fun event(e: com.gage.core.run.record.RunEvent) {} }
 
     private fun executor(tools: com.gage.core.tool.ToolDispatcher) =
         ActionExecutor(tools, OperationGuards(), ConfirmationGate(), gate = {}, recorder = ActionRecorder(sink))

@@ -1,9 +1,9 @@
 package com.gage.core.agent
 
-import com.gage.core.observation.Observation
+import com.gage.core.screen.observation.Observation
 import com.gage.core.run.SKIPPED_FOR_NEW_MESSAGE
-import com.gage.core.guard.OperationGuards
-import com.gage.core.guard.GuardVerdict
+import com.gage.core.safety.guard.OperationGuards
+import com.gage.core.safety.guard.GuardVerdict
 import com.gage.core.action.ActionExecutor
 import com.gage.core.action.ActionOutcome
 import com.gage.core.action.Origin
@@ -11,8 +11,8 @@ import com.gage.core.model.Part
 import com.gage.core.model.ToolSpec
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.record.Redactor
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.Redactor
+import com.gage.core.run.record.RunEvent
 import com.gage.core.tool.ToolDispatcher
 import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Until
@@ -46,7 +46,7 @@ private const val TIMEOUT_S = "timeout_s"
 private val STEP_FIELDS = setOf("tool", "args", EXPECT, EXPECT_GONE, EXPECT_APP, WAIT_STABLE, TIMEOUT_S)
 
 /** 应用访问被挡:批里要停下,并把执行入口的说明原样带给模型。 */
-private fun appAccessDenied(code: String) = com.gage.core.access.AppAccessDenied.isAppAccessCode(code)
+private fun appAccessDenied(code: String) = com.gage.core.device.access.AppAccessDenied.isAppAccessCode(code)
 
 /** 一批里的一步;[until] 是做完之后、接着做之前要等到的样子,没给为 null。 */
 data class BatchStep(val tool: String, val argsJson: String, val until: Until? = null)

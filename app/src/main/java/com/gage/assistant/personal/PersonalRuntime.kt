@@ -6,7 +6,7 @@ import com.gage.assistant.GageApp
 import com.gage.assistant.capsule.previewFrames
 import com.gage.assistant.capsule.sameFrame
 import com.gage.core.agent.TaskState
-import com.gage.core.memory.*
+import com.gage.core.learn.memory.*
 import com.gage.core.model.ModelRole
 import com.gage.core.model.ModelSession
 import com.gage.core.personal.*

@@ -6,7 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.gage.assistant.cap.phone.a11y.DeviceSupport.TEST_PACKAGE
 import com.gage.assistant.cap.phone.shell.AsciiTextKeys
 import com.gage.core.assembly.toolDispatcher
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.UiElement
 import com.gage.assistant.shell.IGageShell
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking

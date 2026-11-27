@@ -2,14 +2,14 @@ package com.gage.core.general
 
 import com.gage.core.agent.NoticeTurn
 import com.gage.core.agent.Turn
-import com.gage.core.observation.ObsKind
-import com.gage.core.observation.Observation
-import com.gage.core.observation.Trust
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.ObsKind
+import com.gage.core.screen.observation.Observation
+import com.gage.core.screen.observation.Trust
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunRecords
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunRecords
 import com.gage.core.tool.AgentTool
 import com.gage.core.tool.Args
 import com.gage.core.tool.Concurrency
@@ -184,7 +184,7 @@ internal object HistoryRead : AgentTool {
 
     /**
      * 一轮的结果。通知提醒那一轮([NoticeTurn])列的是别的 App、别人写的字:套上不可信标记再给,并标上 [NOTICE]——
-     * 模型据此知道这一轮不是用户说的;记运行记录时据此不记它的内容([com.gage.core.record.Redactor.result])。
+     * 模型据此知道这一轮不是用户说的;记运行记录时据此不记它的内容([com.gage.core.run.record.Redactor.result])。
      */
     private fun outcome(t: Turn, max: Int): String = clip(t.outcome, max).let { if (NoticeTurn.isNotice(t)) NoticeTurn.untrusted(it) else it }
 

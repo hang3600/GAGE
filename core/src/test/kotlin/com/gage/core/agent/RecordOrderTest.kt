@@ -1,7 +1,7 @@
 package com.gage.core.agent
 
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

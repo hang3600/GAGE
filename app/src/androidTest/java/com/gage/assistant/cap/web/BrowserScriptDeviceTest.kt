@@ -1,7 +1,7 @@
 package com.gage.assistant.cap.web
 
 import com.gage.assistant.runAction
-import com.gage.core.guard.OperationGuards
+import com.gage.core.safety.guard.OperationGuards
 import android.net.LocalSocket
 import android.net.LocalSocketAddress
 import android.os.Process
@@ -20,10 +20,10 @@ import com.gage.core.cap.web.cdp.CdpSession
 import com.gage.core.cap.web.cdp.CdpStream
 import com.gage.core.cap.web.cdp.CdpTransport
 import com.gage.core.cap.web.cdp.evaluate
-import com.gage.core.gate.ConfirmationGate
+import com.gage.core.safety.gate.ConfirmationGate
 import com.gage.core.model.Part
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.cap.web.SCRIPT_MAX_ACTIONS
 import com.gage.core.tool.ToolDispatcher
 import com.gage.assistant.cap.web.cdp.WebDevtools

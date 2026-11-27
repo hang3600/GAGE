@@ -1,9 +1,9 @@
 package com.gage.assistant.memory
 
-import com.gage.core.memory.MemoryItem
-import com.gage.core.memory.MemoryKind
-import com.gage.core.memory.MemorySource
-import com.gage.core.memory.MemoryStatus
+import com.gage.core.learn.memory.MemoryItem
+import com.gage.core.learn.memory.MemoryKind
+import com.gage.core.learn.memory.MemorySource
+import com.gage.core.learn.memory.MemoryStatus
 import com.gage.assistant.settings.AesGcmKeyCipher
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals

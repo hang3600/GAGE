@@ -2,7 +2,7 @@ package com.gage.assistant.task
 
 import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.TaskState
-import com.gage.core.record.RunEvent
+import com.gage.core.run.record.RunEvent
 import com.gage.core.run.InputReceipt
 import com.gage.core.run.RunInbox
 import java.util.UUID

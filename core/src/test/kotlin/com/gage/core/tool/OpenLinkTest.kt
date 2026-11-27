@@ -1,13 +1,13 @@
 package com.gage.core.tool
 
-import com.gage.core.gate.IrreversibleDetector
-import com.gage.core.gate.needsCheck
-import com.gage.core.knowledge.Link
+import com.gage.core.safety.gate.IrreversibleDetector
+import com.gage.core.safety.gate.needsCheck
+import com.gage.core.learn.knowledge.Link
 import com.gage.core.model.Part
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.ScreenPort
-import com.gage.core.uistate.ScreenSnapshot
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenSnapshot
+import com.gage.core.screen.uistate.UiElement
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean

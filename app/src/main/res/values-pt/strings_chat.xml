@@ -255,7 +255,7 @@
     <string name="chat_branch_retry">Perguntar de novo daqui</string>
     <string name="chat_branch_attachments_readd">Anexe novamente os arquivos que quiser incluir</string>
     <string name="chat_attach_unavailable">Não foi possível adicionar: %1$s. Verifique se os arquivos estão disponíveis e dentro do limite de tamanho.</string>
-    <string name="chat_attach_too_large">%1$s: excede o limite de 200 MiB</string>
+    <string name="chat_attach_too_large">%1$s: excede o limite de %2$s</string>
     <string name="chat_attach_low_device_space">%1$s: espaço insuficiente no celular; libere espaço e tente novamente</string>
     <string name="chat_attach_workspace_limit">%1$s: o armazenamento do espaço de trabalho atingiu o limite; remova arquivos do espaço de trabalho e tente novamente</string>
     <string name="chat_attach_io_error">%1$s: não foi possível ler ou copiar; verifique se o arquivo está disponível e tente novamente</string>
@@ -313,7 +313,7 @@
     <string name="chat_example_schedule_title">Defina um lembrete diário</string>
     <string name="chat_example_pdf">Resuma o PDF que eu enviar em um resumo curto.</string>
     <string name="chat_example_schedule">Toda manhã às 8h, lembre-me de ver o tempo.</string>
-    <string name="chat_empty_value">Diga em uma frase, e eu uso seus apps, navego na web e concluo a tarefa.</string>
+    <string name="chat_empty_value">Diga uma vez e eu resolvo no seu celular</string>
     <string name="saved_task_save">Salvar como tarefa</string>
     <string name="task_field_add">Adicionar campo</string>
     <string name="task_field_name">Nome do campo</string>
@@ -326,4 +326,37 @@
     <string name="chat_audio">Audio</string>
     <string name="chat_audio_play">Play</string>
     <string name="chat_audio_stop">Stop</string>
+    <string name="plus_sub_album">Escolher das suas fotos, várias permitidas</string>
+    <string name="plus_sub_files">Documentos, PDFs, arquivos</string>
+    <string name="plus_sub_device">Explorar pastas neste telefone</string>
+    <string name="plus_clipboard">Área de transferência</string>
+    <string name="plus_sub_clipboard">Colar o que você acabou de copiar</string>
+    <string name="plus_sub_teach">Mostre uma vez e o GAGE aprende</string>
+    <string name="plus_sub_skills">Usar uma habilidade neste turno</string>
+    <string name="plus_sub_tasks">Preencher uma tarefa salva na entrada</string>
+    <string name="plus_sub_browser">Navegador integrado</string>
+    <string name="plus_skills_empty">Ainda não há habilidades pessoais. As que o GAGE aprender com tarefas concluídas aparecerão aqui.</string>
+    <string name="plus_clipboard_empty">Nada para colar da área de transferência</string>
+    <string name="plus_skill_directive">Usar a habilidade “%1$s”: </string>
+    <string name="plus_reuse">Salvos</string>
+    <string name="plus_reuse_hint">Frases · listas · fluxos</string>
+    <string name="plus_reuse_phrases">Frases salvas</string>
+    <string name="drawer_calls">Chamadas IA</string>
+    <!-- 空对话滚动条里的灵感示例;点了填进输入框 -->
+    <string name="chat_idea_maps">Me leve à cafeteria mais próxima</string>
+    <string name="chat_idea_camera">Abra a câmera e tire uma foto</string>
+    <string name="chat_idea_sms">Mande para a mãe: cheguei em casa</string>
+    <string name="chat_idea_news">Pesquise as notícias de tecnologia de hoje</string>
+    <string name="chat_idea_dark">Ative o modo escuro</string>
+    <string name="chat_idea_music">Toque uma música relaxante</string>
+    <string name="chat_idea_email">O que dizem meus últimos e-mails?</string>
+    <string name="chat_idea_screenshot">Encontre minha captura de tela mais recente</string>
+    <string name="chat_idea_meeting">Adicione uma reunião amanhã às 15h</string>
+    <!-- 空对话推广卡上的一句话说明;完整提示词点了才填进输入框 -->
+    <string name="chat_example_github_star_blurb">Apoie o projeto de código aberto GAGE</string>
+    <string name="chat_example_follow_blurb">Siga o autor e entre no chat</string>
+    <string name="chat_example_group_summary_blurb">Resuma as mensagens não lidas de hoje</string>
+    <string name="chat_example_share_title">Compartilhe o GAGE com um amigo</string>
+    <string name="chat_example_share_blurb">Indique para quem vai usar</string>
+    <string name="chat_example_share">Compartilhe o link do projeto GAGE https://github.com/gage/assistant com um amigo e diga que ele opera o celular por você.</string>
 </resources>

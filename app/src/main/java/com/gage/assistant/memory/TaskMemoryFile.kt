@@ -1,8 +1,8 @@
 package com.gage.assistant.memory
 
 import android.security.keystore.UserNotAuthenticatedException
-import com.gage.core.memory.TaskMemory
-import com.gage.core.memory.TaskMemoryPersistence
+import com.gage.core.learn.memory.TaskMemory
+import com.gage.core.learn.memory.TaskMemoryPersistence
 import com.gage.assistant.settings.KeyCipher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

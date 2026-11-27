@@ -2,6 +2,8 @@ package com.gage.assistant.ui
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import com.gage.assistant.skills.ui.readingSections
+import com.gage.assistant.skills.ui.skillPreviewBody
 
 class SkillPreviewTest {
     @Test fun railSkillDisplaysItsMarkdownBodyWithoutTheFileHeader() {

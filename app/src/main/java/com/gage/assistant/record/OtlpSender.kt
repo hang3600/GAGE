@@ -1,6 +1,6 @@
 package com.gage.assistant.record
 
-import com.gage.core.trace.TraceArchive
+import com.gage.core.run.trace.TraceArchive
 import com.gage.core.net.LocalHosts
 import io.opentelemetry.proto.collector.trace.v1.ExportTraceServiceResponse
 import kotlinx.coroutines.Dispatchers

@@ -1,7 +1,7 @@
 package com.gage.assistant.task
 
-import com.gage.core.child.ChildPhase
-import com.gage.core.child.ChildRecord
+import com.gage.core.run.ChildPhase
+import com.gage.core.run.ChildRecord
 import java.nio.file.Files
 import org.junit.Assert.assertEquals
 import org.junit.Test

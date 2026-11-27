@@ -1,7 +1,7 @@
 package com.gage.core.cap.phone
 
 import com.gage.core.model.Part
-import com.gage.core.observation.Untrusted
+import com.gage.core.screen.observation.Untrusted
 import com.gage.core.prompt.Feedback
 import com.gage.core.prompt.Prompts
 import com.gage.core.tool.ArgError
@@ -13,8 +13,8 @@ import com.gage.core.tool.ToolExecution
 import com.gage.core.tool.Verb
 import com.gage.core.tool.int
 import com.gage.core.tool.str
-import com.gage.core.uistate.UiTreeNode
-import com.gage.core.uistate.toPx
+import com.gage.core.screen.uistate.UiTreeNode
+import com.gage.core.screen.uistate.toPx
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -22,10 +22,10 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.put
-import com.gage.core.uistate.action
-import com.gage.core.uistate.lastOrSnapshot
-import com.gage.core.uistate.screen
-import com.gage.core.uistate.session
+import com.gage.core.screen.uistate.action
+import com.gage.core.screen.uistate.lastOrSnapshot
+import com.gage.core.screen.uistate.screen
+import com.gage.core.screen.uistate.session
 
 /** 按界面实际内容推进，直到找到目标或内容停止变化。 */
 internal object PhoneFind : PhoneTool {

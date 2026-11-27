@@ -3,8 +3,8 @@ package com.gage.core.agent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.awaitCancellation
-import com.gage.core.decision.DecisionModel
-import com.gage.core.decision.DecisionChoice
+import com.gage.core.model.decision.DecisionModel
+import com.gage.core.model.decision.DecisionChoice
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals

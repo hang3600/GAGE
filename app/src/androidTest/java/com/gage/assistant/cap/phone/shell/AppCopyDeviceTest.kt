@@ -3,7 +3,7 @@ package com.gage.assistant.cap.phone.shell
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.gage.assistant.cap.phone.a11y.DeviceSupport
-import com.gage.core.uistate.ActionResult
+import com.gage.core.screen.uistate.ActionResult
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals

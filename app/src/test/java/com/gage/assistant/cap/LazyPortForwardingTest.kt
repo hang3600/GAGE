@@ -3,7 +3,7 @@ package com.gage.assistant.cap
 import com.gage.assistant.cap.phone.a11y.LazyPhoneScreen
 import com.gage.assistant.cap.web.LazyWebPort
 import com.gage.core.cap.web.WebPort
-import com.gage.core.uistate.ScreenPort
+import com.gage.core.screen.uistate.ScreenPort
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.lang.reflect.Method

@@ -1,24 +1,24 @@
 package com.gage.core.tool
 
-import com.gage.core.observation.ObsKind
+import com.gage.core.screen.observation.ObsKind
 import com.gage.core.agent.AgentLoop
 import com.gage.core.agent.BatchRunner
 import com.gage.core.agent.FakeModel
-import com.gage.core.gate.ConfirmationGate
+import com.gage.core.safety.gate.ConfirmationGate
 import com.gage.core.model.ModelReply
 import com.gage.core.model.Part
 import com.gage.core.model.Role
 import com.gage.core.model.StopReason
-import com.gage.core.uistate.ActionResult
-import com.gage.core.uistate.UiElement
+import com.gage.core.screen.uistate.ActionResult
+import com.gage.core.screen.uistate.UiElement
 import com.gage.core.cap.web.CapturedResponse
 import com.gage.core.cap.web.EvalJs
 import com.gage.core.cap.web.WaitOutcome
 import com.gage.core.cap.web.ExternalLink
 import com.gage.core.cap.web.FakeWebPort
 import com.gage.core.cap.web.PagePacing
-import com.gage.core.uistate.IdleScroll
-import com.gage.core.uistate.PlacePace
+import com.gage.core.screen.uistate.IdleScroll
+import com.gage.core.screen.uistate.PlacePace
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
@@ -40,9 +40,9 @@ import com.gage.core.action.ActionExecutor
 import com.gage.core.action.ActionRecorder
 import com.gage.core.action.Origin
 import com.gage.core.action.execution
-import com.gage.core.guard.OperationGuards
-import com.gage.core.record.RunEvent
-import com.gage.core.record.RunSink
+import com.gage.core.safety.guard.OperationGuards
+import com.gage.core.run.record.RunEvent
+import com.gage.core.run.record.RunSink
 import com.gage.core.cap.phone.PHONE
 import com.gage.core.testing.WEB_TOOLS
 
@@ -268,7 +268,7 @@ class ToolDispatcherWebTest {
     @Test fun readPageDefaultsAndCaps() = runTest {
         val web = FakeWebPort(); val t = d(web = web); t.go()
         val r = t.execute(call("web_read_page")).content
-        assertEquals(com.gage.core.observation.Untrusted.wrap("正文"), r.s("text")); assertEquals("下一页", r["links"]!!.jsonArray[0].jsonObject.s("text"))
+        assertEquals(com.gage.core.screen.observation.Untrusted.wrap("正文"), r.s("text")); assertEquals("下一页", r["links"]!!.jsonArray[0].jsonObject.s("text"))
         assertEquals("false", r.s("truncated"))
         t.execute(call("web_read_page", """{"maxChars":30000,"offset":12000}"""))
         assertEquals(listOf("readPage 12000 0", "readPage 30000 12000"), web.calls.filter { it.startsWith("readPage") })
@@ -300,7 +300,7 @@ class ToolDispatcherWebTest {
     @Test fun evalScriptCappedAt4000() = runTest {
         val web = FakeWebPort(); val t = d(web = web); t.go()
         val ok = t.execute(call("web_evaluate_js", """{"script":"${"x".repeat(4000)}"}""")).content
-        assertEquals(com.gage.core.observation.Untrusted.wrap("42"), ok.s("result"))
+        assertEquals(com.gage.core.screen.observation.Untrusted.wrap("42"), ok.s("result"))
         assertEquals("invalid_arguments", t.execute(call("web_evaluate_js", """{"script":"${"x".repeat(4001)}"}""")).content.s("error"))
         web.eval = EvalJs.Failed("devtools_unavailable", "no devtools")
         assertEquals("devtools_unavailable", t.execute(call("web_evaluate_js", """{"script":"document.title"}""")).content.s("error"))
@@ -311,7 +311,7 @@ class ToolDispatcherWebTest {
     }
 
     @Test fun siteCommandsAreOfferedOnlyForDeclaredSitesAndRunWithCheckedArgs() = runTest {
-        val catalog = com.gage.core.knowledge.testCatalog(*com.gage.core.knowledge.SiteCommandsTest.files)
+        val catalog = com.gage.core.learn.knowledge.testCatalog(*com.gage.core.learn.knowledge.SiteCommandsTest.files)
         val web = FakeWebPort().apply { tabList = listOf(com.gage.core.cap.web.TabInfo("t1", "https://www.shop.test/list", "list", true)) }
         val t = toolDispatcher(FakeScreen(), web = web, skills = catalog)
         assertTrue(t.definitions().any { it.name == "web_run_site_command" })
@@ -408,9 +408,9 @@ class ToolDispatcherWebTest {
         )
         val m = FakeModel(*(calls.map { reply(it) } + reply(call("end_not_done", """{"message":"停"}"""))).toTypedArray())
         val loop = AgentLoop(m, d(), "BASE", gate = { gated += step }, confirmations = ConfirmationGate(),
-            sink = object : com.gage.core.record.RunSink {
-                override fun event(e: com.gage.core.record.RunEvent) {
-                    if (e is com.gage.core.record.RunEvent.ToolResult) step++
+            sink = object : com.gage.core.run.record.RunSink {
+                override fun event(e: com.gage.core.run.record.RunEvent) {
+                    if (e is com.gage.core.run.record.RunEvent.ToolResult) step++
                 }
             })
         loop.run("t")
@@ -750,7 +750,7 @@ class ToolDispatcherWebTest {
         val sid = t.execute(call("web_observe")).content.s("snapshotId")
         // 停留里滚动让元素往上挪;点本身什么也没改(端口不报变没变)
         web.onIdle = { web.elements = web.elements.map { it.copy(centerY = it.centerY - 40, bounds = listOf(it.bounds[0], it.bounds[1] - 40, it.bounds[2], it.bounds[3] - 40)) } }
-        web.result = com.gage.core.uistate.ActionResult.Ok()
+        web.result = com.gage.core.screen.uistate.ActionResult.Ok()
         val tap = t.execute(call("web_tap", """{"ref":"@e1","snapshotId":"$sid"}"""))
         assertTrue(web.calls.any { it.startsWith("idle ") })
         // 动作前的样子在滚完之后重看过:点没改什么就照实说没效果;模型手里那屏的位置已不准,标成过时

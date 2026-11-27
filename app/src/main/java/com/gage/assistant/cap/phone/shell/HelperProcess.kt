@@ -15,11 +15,11 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Process
 import android.util.Log
-import com.gage.core.shell.HelperHandoff
-import com.gage.core.shell.HelperRestorePolicy
-import com.gage.core.shell.PermissionCommands
-import com.gage.core.shell.RestoreCommands
-import com.gage.core.shell.RestoreWish
+import com.gage.core.device.shell.HelperHandoff
+import com.gage.core.device.shell.HelperRestorePolicy
+import com.gage.core.device.shell.PermissionCommands
+import com.gage.core.device.shell.RestoreCommands
+import com.gage.core.device.shell.RestoreWish
 import java.io.File
 import java.lang.reflect.Proxy
 import kotlin.system.exitProcess
